@@ -30,35 +30,40 @@
       "title": "Product ecosystem",
       "order": 2,
       "minutes": 20,
-      "status": "upcoming"
+      "status": "available",
+      "file": "02-product-ecosystem.md"
     },
     {
       "id": "module-03",
       "title": "Core technologies: MCP, ACP, agents, skills",
       "order": 3,
       "minutes": 20,
-      "status": "upcoming"
+      "status": "available",
+      "file": "03-core-technologies.md"
     },
     {
       "id": "module-04",
       "title": "Privacy and independence",
       "order": 4,
       "minutes": 20,
-      "status": "upcoming"
+      "status": "available",
+      "file": "04-privacy-independence.md"
     },
     {
       "id": "module-05",
       "title": "Business value",
       "order": 5,
       "minutes": 15,
-      "status": "upcoming"
+      "status": "available",
+      "file": "05-business-value.md"
     },
     {
       "id": "module-06",
       "title": "Product direction and reflection",
       "order": 6,
       "minutes": 15,
-      "status": "upcoming"
+      "status": "available",
+      "file": "06-product-direction.md"
     }
   ]
 }
