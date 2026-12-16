@@ -16,4 +16,4 @@ Read the official site, documentation, roadmap and linked source repository. Rec
 Update this file and the [master checklist](MASTER_CHECKLIST.md) at each checkpoint.
 
 ## Learning Hub application
-Development isolated in `feat/learning-hub`. See [app implementation status](../learning-app/IMPLEMENTATION.md). Private remote deployment is gated on verified access protection. Educational and portfolio progress are unchanged.
+Development isolated in `feat/learning-hub`, draft [PR #1](https://github.com/jenozu/thunderbolt/pull/1). The protected [Learning Hub](https://thunderbolt-learning-hub.vercel.app/) is deployed; hosted build and browser checks passed at 60cdd44, and anonymous deployment privacy checks passed at bfae7b1. See [app implementation status](../learning-app/IMPLEMENTATION.md) for evidence and limitations. Educational and portfolio progress are unchanged.
