@@ -9,6 +9,7 @@ Baseline: 0123d4811f357e6b73975fc1df6bc05f391c69b8. Isolated branch feat/learnin
 - LH-04: custom SVG figures as conceptual learning illustrations, not official architecture or verified product research.
 - LH-05: retain loopback-only local option. Dedicated Vercel project created with All Deployments Vercel Authentication; verified setting before deployment. Production and automatic Git previews READY. No paid add-ons or plan changes.
 - LH-06: app-specific checks do not modify the owner's education checklist.
+- LH-07: visual overhaul on `feat/learning-hub-design` (see DESIGN.md). Self-hosted Geist/Geist Mono (OFL) under `src/fonts`; generated diagram plates; markup/CSS only, same state schema, tests unchanged.
 
 ## Implementation status
 - [x] Repository discovery and isolated branch
