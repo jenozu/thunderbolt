@@ -80,6 +80,46 @@ with sync_playwright() as p:
                 expect(page.get_by_role("navigation")).to_be_visible()
                 page.keyboard.press("Escape")
                 expect(page.get_by_role("navigation")).not_to_be_visible()
+            # Expanded curriculum: discover actual generated content; verify every route.
+            curriculum = page.evaluate("async () => (await import('/content.js')).default.sessions")
+            core = [s for s in curriculum if not s.get("optional")]
+            optional = [s for s in curriculum if s.get("optional")]
+            assert len(core) == 10 and len(optional) == 1
+            assert sum(len(m["lessons"]) for s in core for m in s["modules"]) == 45
+            page.goto(BASE + "#library")
+            expect(page.get_by_role("heading", name="Optional Track B — Product innovation and engineering")).to_be_visible()
+            page.get_by_label("Search lessons").fill("parent-child context boundaries")
+            expect(page.get_by_text("Design explicit parent-child context boundaries", exact=True).first).to_be_visible()
+            for s in curriculum:
+                for m in s["modules"]:
+                    for lesson in m["lessons"]:
+                        page.goto(BASE + "#lesson/" + lesson["id"])
+                        expect(page.get_by_role("heading", name=lesson["title"], exact=True)).to_be_visible()
+                        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (engine.name, width, lesson["id"])
+                        for image in page.locator("main img").all():
+                            image.scroll_into_view_if_needed()
+                            expect(image).to_be_visible()
+                            page.wait_for_function("(img) => img.complete && img.naturalWidth > 0", arg=image.element_handle())
+                    for exercise in m["exercises"]:
+                        page.goto(BASE + "#exercise/" + exercise["id"])
+                        expect(page.get_by_role("heading", name=exercise["title"], exact=True)).to_be_visible()
+                        expect(page.locator("[data-question]")).to_have_count(len(exercise["questions"]))
+            # Core progression must not silently continue into the optional track.
+            last = core[-1]["modules"][-1]["lessons"][-1]
+            page.goto(BASE + "#lesson/" + last["id"])
+            expect(page.get_by_role("link", name="Back to library")).to_be_visible()
+            first_optional = optional[0]["modules"][0]["lessons"][0]
+            page.goto(BASE + "#lesson/" + first_optional["id"])
+            expect(page.get_by_role("link", name="← Library", exact=False)).to_be_visible()
+            # Optional completion is persisted but does not change the core count.
+            page.get_by_role("button", name="Mark lesson complete").click()
+            page.goto(BASE + "#dashboard")
+            expect(page.get_by_text("0 of 45 lessons · 0%", exact=True).first).to_be_visible()
+            page.goto(BASE + "#lesson/" + first_optional["id"])
+            expect(page.get_by_role("button", name="Completed — undo")).to_be_visible()
+            page.get_by_role("button", name="Completed — undo").click()
+            page.screenshot(path=str(OUT / f"{engine.name}-{width}-optional-lesson.png"), full_page=True)
+            page.goto(BASE + "#library")
             page.keyboard.press("Tab")
             assert not errors, errors
             page.close()
