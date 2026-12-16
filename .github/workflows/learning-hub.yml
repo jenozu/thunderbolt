@@ -49,6 +49,7 @@ jobs:
           trap 'kill $pid || true' EXIT
           for attempt in {1..20}; do curl -fsS http://127.0.0.1:3000/ -o /dev/null && break; sleep 1; done
           python tests/browser.py
+          python tests/design_checks.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:

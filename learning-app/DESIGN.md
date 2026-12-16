@@ -24,7 +24,20 @@ Branch `feat/learning-hub-design`. Visual layer only: content pipeline, identifi
 | Motion | `--ease --t-fast --t-med`; disabled under `prefers-reduced-motion` |
 | Layout | `--header-h --sidebar-w --tabbar-h --touch` |
 
-Components: buttons (`primary`, `ghost`, `danger`), inputs/select/file, search field, `.pill[data-state]` status chips, `.status-dot`, progress meters, `.panel`, `.callout(.is-info/.is-danger)`, navigation (`.nav-item`, `.subnav`, `.tabbar`), `.module-table`, `.timeline`, `.pager`, `.rail`, `.status-track`.
+Components: buttons (`primary`, `ghost`, `danger`, `danger quiet` for destructive actions that should not compete), inputs/select/file, search field, `.pill[data-state]` status chips, `.status-dot`, progress meters, `.panel`, `.callout(.is-info/.is-danger)`, navigation (`.nav-item`, `.subnav`, `.tabbar`), `.module-table`, `.timeline`, `.pager`, `.rail`, `.status-track`, `.review-panel`, `.session-foot`, `.drawer-head`.
+
+## Refinement pass (after rendered review)
+Reviewed every view in Chromium and WebKit at 390/768/1440px in both themes (`tests/screenshots.py before|after`, output in git-ignored `test-artifacts/`), then:
+- **Dashboard balance.** Recent activity moved under the module map so the two columns end together; the right column holds state (progress, notes). On phones the continue card shows only lesson numbers for non-current steps so the current title is never truncated.
+- **Library density.** Upcoming modules collapse to single rows with one shared footnote instead of repeating "not published" five times.
+- **Reader meta.** One lesson identifier (amber mono `LESSON 1.1`) instead of two; ordered-list numerals no longer hang outside the column on phones.
+- **Exercises.** Each question is numbered once (mono `01`; the label keeps "Question 1" for screen readers). Review controls sit in a single cyan-ruled `.review-panel` with their explanation.
+- **Notes.** Delete is a quiet destructive action pushed to the far edge; 700–1080px uses a two-column form/list split so saved notes are not pushed below the fold.
+- **Article ideas.** The document title renders as a mono label, backlog items get an uppercase "Backlog item" kicker, and prose is held to 72ch.
+- **Settings.** Theme options read System / Light / Dark (stored values unchanged).
+- **Mobile shell.** The drawer has a sticky header with a 44px close button that returns focus to the menu button; the menu button is 44px; header and content respect left/right safe-area insets in landscape.
+- **Diagram plates.** `<img>`-loaded SVGs cannot use the page's web fonts, so the generator now lists native faces for every platform (SF / Segoe / Roboto, SF Mono / Cascadia / Consolas / DejaVu) instead of falling back to Courier. The narrow mobile plate now carries the full "Conceptual · not official" label. Output is written with LF line endings on every OS.
+- **Checks.** `tests/design_checks.py` (run in CI after `tests/browser.py`) asserts no horizontal scroll on every view, theme backgrounds, visible 2px keyboard focus, zero-duration transitions under reduced motion, ≥44px touch targets on phones (tab bar, menu, drawer links, controls), drawer close/focus return, and conceptual labels on every diagram.
 
 ## Constraints honoured
 - CSP unchanged: no inline styles or scripts (width utilities `.w0…w100` instead of style attributes), fonts served from the same origin.

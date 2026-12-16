@@ -4,8 +4,9 @@ Presentation attributes only (no <style>), so the files render under a strict CS
 from pathlib import Path
 from html import escape
 OUT = Path(__file__).resolve().parent.parent
-SANS = "Geist, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif"
-MONO = "'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
+# SVGs load through <img>, which cannot use the page's web fonts: list a native face per platform.
+SANS = "Geist, -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI Variable Text', 'Segoe UI', 'Helvetica Neue', Roboto, 'Noto Sans', Arial, sans-serif"
+MONO = "'Geist Mono', ui-monospace, 'SF Mono', SFMono-Regular, Menlo, 'Cascadia Mono', Consolas, 'Roboto Mono', 'DejaVu Sans Mono', 'Liberation Mono', monospace"
 BG, PANEL, GRID, EDGE, LINE, TEXT, SUB = "#0d1116", "#141a21", "#1b222b", "#26303b", "#566474", "#e8ecf0", "#9aa6b2"
 C = {"neutral": "#9aa6b2", "amber": "#f5b93d", "blue": "#6aa6ff", "violet": "#a990f5", "green": "#5fd39a", "cyan": "#5cc8e0"}
 
@@ -33,11 +34,12 @@ def plate(name, w, h, title, desc, body, fig):
             f'<marker id="a" viewBox="0 0 8 8" markerWidth="7" markerHeight="7" refX="7" refY="4" orient="auto"><path d="M0 0.8 L7 4 L0 7.2 Z" fill="{LINE}"/></marker></defs>')
     frame = (f'<rect width="{w}" height="{h}" rx="8" fill="{BG}"/><rect width="{w}" height="{h}" rx="8" fill="url(#g)" opacity=".7"/>'
              f'<rect x=".5" y=".5" width="{w-1}" height="{h-1}" rx="7.5" fill="none" stroke="{EDGE}"/>'
-             + t(20, 26, fig, 10, C["amber"], 500, "start", MONO, 1.4) + t(w - 20, 26, "CONCEPTUAL · NOT OFFICIAL" if w > 400 else "CONCEPTUAL", 10, "#6b7886", 500, "end", MONO, 1.4)
+             + t(20, 26, fig, 10 if w > 400 else 9, C["amber"], 500, "start", MONO, 1.4 if w > 400 else 0.9)
+             + t(w - 20, 26, "CONCEPTUAL · NOT OFFICIAL", 10 if w > 400 else 9, "#7d8a98", 500, "end", MONO, 1.4 if w > 400 else 0.9)
              + f'<path d="M20 38H{w-20}" stroke="{EDGE}"/>')
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-labelledby="t d">'
            f'<title id="t">{escape(title)}</title><desc id="d">{escape(desc)}</desc>{defs}{frame}{body}</svg>\n')
-    (OUT / name).write_text(svg)
+    (OUT / name).write_text(svg, encoding="utf-8", newline="\n")
 
 # workspace (desktop)
 W = 680; cx = W / 2
