@@ -20,3 +20,6 @@ Owner approved a parallel innovation goal for daily AI use and portfolio differe
 
 ## Learning Hub application
 Merged to `main` via [PR #1](https://github.com/jenozu/thunderbolt/pull/1), including the Research Workspace redesign ([PR #2](https://github.com/jenozu/thunderbolt/pull/2)). The protected [Learning Hub](https://thunderbolt-learning-hub.vercel.app/) is deployed; hosted build and browser checks passed at 60cdd44, and anonymous deployment privacy checks passed at bfae7b1. See [app implementation status](../learning-app/IMPLEMENTATION.md) for evidence and limitations. Educational and portfolio progress are unchanged.
+
+## Expanded workspace vision (2026-12-16)
+[Custom workspace specification](CUSTOM_WORKSPACE_SPEC.md) records the owner's expanded direction: reuse Voyages roadmap logic and Master Harness policies, task-linked side-by-side sessions with a pinned orchestrator, multi-monitor windows, cross-provider handoffs and verified weighted progress. Documentation only; upstream compatibility, implementation, provider access and tests remain pending. Existing Learning Hub and original portfolio scope unchanged.
