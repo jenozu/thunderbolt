@@ -1,6 +1,6 @@
 # Thunderbolt — Product Education & Growth Roadmap
 
-Owner: Andel O'Bryan | Version 1.1 | 2026-12-16
+Owner: Andel O'Bryan | Version 1.2 | 2026-12-16
 
 This is the repository edition of the agreed ten-session roadmap. Phase 0 establishes the project; sessions 1–10 cover discovery through presentation. Estimated effort: 15–20 hours, adjustable around employment; prioritize polish over volume.
 
@@ -71,3 +71,6 @@ Present positioning, writing, campaign/social samples, demo, then 90-day plan. A
 Competitor deep dives, extensive SEO, press outreach, larger calendars, public campaigns and additional integrations/videos belong after feedback or a paid scope. No unauthorized analytics access.
 
 Completion: D01–D05 accepted internally, claims checked, presentation private and polished, and next step a paid contract conversation.
+
+## Parallel Track B — Product innovation and engineering
+Owner-approved learning and portfolio goal (2026-12-16): customize Thunderbolt to address firsthand AI-workflow friction. The [innovation backlog](docs/INNOVATION_BACKLOG.md) defines ideas, validation gates, first MVP (split-screen chats and child threads) and optional D06 technical case study. Preserve Track A and D01–D05; no engineering prerequisite for the initial portfolio handoff. Substantial development is separately scoped after source/license/build validation and feedback. All proposed features must be clearly distinguished from upstream and tested capabilities.
