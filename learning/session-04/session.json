@@ -1,0 +1,26 @@
+{
+  "id": "session-04",
+  "title": "Flagship technical explainer",
+  "phase": "Phase 2 — Technical writing",
+  "description": "Develop a sourced 700–1,000-word explainer, with A01 as an evidence-dependent option.",
+  "order": 4,
+  "minutes": 120,
+  "modules": [
+    {
+      "id": "module-01",
+      "title": "Explain complex technology",
+      "order": 1,
+      "minutes": 55,
+      "status": "available",
+      "file": "01-explain-complex-technology.md"
+    },
+    {
+      "id": "module-02",
+      "title": "Draft and review the flagship article",
+      "order": 2,
+      "minutes": 65,
+      "status": "available",
+      "file": "02-draft-and-review-the-flagship-article.md"
+    }
+  ]
+}

@@ -1,9 +1,9 @@
 # Curriculum authoring checklist
-This is authoring status only, not personal progress. Baseline 826b685ed5ca4b61560b4044bfd7c57febb47de8.
-- [x] Audit repository structure, roadmap, authoring conventions and existing parser.
-- [x] Author remaining Session 1 modules and open-ended exercises.
-- [x] Add initial official-source inventory and bounded claims.
-- [ ] Confirm build, regression tests and protected preview.
-- [ ] Author Sessions 2–10, optional engineering track, glossary, instructor guide and D01–D06 scaffolding.
-- [ ] Review all diagrams, links and claims; validate mobile/desktop and privacy.
-Do not merge before owner approval.
+Authoring status only. Personal progress and deliverables unchanged.
+- [x] Audit repository, authoring conventions and parser.
+- [x] Author all six foundation modules; preserve existing Module 01.
+- [x] Author core Sessions 2–10 with two modules per session.
+- [x] Record initial official-source evidence and uncertainties.
+- [ ] Author optional engineering track, glossary and instructor materials.
+- [ ] Verify all links, diagrams, factual claims, app build, browser regressions and protected preview.
+- [ ] Final handoff and owner review. Do not merge.
