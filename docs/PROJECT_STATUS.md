@@ -17,3 +17,6 @@ Update this file and the [master checklist](MASTER_CHECKLIST.md) at each checkpo
 
 ## Innovation checkpoint (2026-12-16)
 Owner approved a parallel innovation goal for daily AI use and portfolio differentiation. [Innovation backlog](INNOVATION_BACKLOG.md) established; split-screen chats and parent-child threads proposed as first MVP. Source/build/license validation and implementation remain pending. No application code changed. Original learning session and D01–D05 priorities are unchanged.
+
+## Learning Hub application
+Merged to `main` via [PR #1](https://github.com/jenozu/thunderbolt/pull/1), including the Research Workspace redesign ([PR #2](https://github.com/jenozu/thunderbolt/pull/2)). The protected [Learning Hub](https://thunderbolt-learning-hub.vercel.app/) is deployed; hosted build and browser checks passed at 60cdd44, and anonymous deployment privacy checks passed at bfae7b1. See [app implementation status](../learning-app/IMPLEMENTATION.md) for evidence and limitations. Educational and portfolio progress are unchanged.

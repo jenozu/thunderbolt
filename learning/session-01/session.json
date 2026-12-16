@@ -1,0 +1,64 @@
+{
+  "id": "session-01",
+  "title": "Product foundations",
+  "phase": "Phase 1 — Product discovery",
+  "description": "90–120 minutes. No prerequisites. Read one module at a time; answer in your own words and seek feedback before advancing.",
+  "order": 1,
+  "minutes": 120,
+  "modules": [
+    {
+      "id": "module-01",
+      "title": "Product identity",
+      "order": 1,
+      "minutes": 15,
+      "status": "available",
+      "file": "01-product-identity.md",
+      "diagrams": {
+        "lesson-1.1": [
+          "workspace.svg"
+        ],
+        "discussion": [
+          "layers.svg",
+          "routes.svg",
+          "protocols.svg",
+          "billing.svg"
+        ]
+      }
+    },
+    {
+      "id": "module-02",
+      "title": "Product ecosystem",
+      "order": 2,
+      "minutes": 20,
+      "status": "upcoming"
+    },
+    {
+      "id": "module-03",
+      "title": "Core technologies: MCP, ACP, agents, skills",
+      "order": 3,
+      "minutes": 20,
+      "status": "upcoming"
+    },
+    {
+      "id": "module-04",
+      "title": "Privacy and independence",
+      "order": 4,
+      "minutes": 20,
+      "status": "upcoming"
+    },
+    {
+      "id": "module-05",
+      "title": "Business value",
+      "order": 5,
+      "minutes": 15,
+      "status": "upcoming"
+    },
+    {
+      "id": "module-06",
+      "title": "Product direction and reflection",
+      "order": 6,
+      "minutes": 15,
+      "status": "upcoming"
+    }
+  ]
+}
