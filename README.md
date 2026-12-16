@@ -30,3 +30,4 @@ Official starting point: https://www.thunderbolt.io/
 - [Learning hub](learning/README.md)
 - [Session 1 — Product foundations](learning/session-01/README.md)
 - [Technical article backlog](deliverables/02-technical-writing/article-ideas.md)
+- [Learning Hub web application — local setup and authoring](learning-app/README.md)

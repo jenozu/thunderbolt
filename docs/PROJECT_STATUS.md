@@ -14,3 +14,6 @@ Phase 0 foundation established. Phase 1 discovery is next. The repository was ve
 Read the official site, documentation, roadmap and linked source repository. Record exact sources, access dates, product positioning, capability status and questions. Write your own short description of what the product does. Do not treat any template as completed work.
 
 Update this file and the [master checklist](MASTER_CHECKLIST.md) at each checkpoint.
+
+## Learning Hub application
+Development isolated in `feat/learning-hub`. See [app implementation status](../learning-app/IMPLEMENTATION.md). Private remote deployment is gated on verified access protection. Educational and portfolio progress are unchanged.

@@ -1,0 +1,37 @@
+name: Learning Hub
+on:
+  push:
+    paths: ['learning-app/**', 'learning/**', 'assets/diagrams/**', 'deliverables/02-technical-writing/article-ideas.md', '.github/workflows/learning-hub.yml']
+  pull_request:
+    paths: ['learning-app/**', 'learning/**', 'assets/diagrams/**', 'deliverables/02-technical-writing/article-ideas.md', '.github/workflows/learning-hub.yml']
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: learning-app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: learning-app/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run validate
+      - run: npm run build
+      - run: npm audit --audit-level=high
+      - name: Loopback HTTP smoke test
+        run: |
+          npm start &
+          pid=$!
+          trap 'kill $pid || true' EXIT
+          for attempt in {1..20}; do curl -fsS http://127.0.0.1:3000/ -o /tmp/hub.html && break; sleep 1; done
+          grep -q 'Thunderbolt Learning Hub' /tmp/hub.html
+          curl -fsS http://127.0.0.1:3000/content.js | grep -q 'lesson-1.1'
+          curl -fsS http://127.0.0.1:3000/assets/diagrams/workspace.svg | grep -q '<svg'
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:3000/../README.md)" = 404

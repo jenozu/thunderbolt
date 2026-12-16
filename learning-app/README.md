@@ -1,0 +1,30 @@
+# Thunderbolt Learning Hub
+
+Independent personal learning app, separate from the portfolio. Version 0.1.0.
+
+## Run locally
+From a private clone of the repository, install Node.js 22 or newer. In the repository root:
+
+    cd learning-app
+    npm ci
+    npm run build
+    npm start
+
+Open http://127.0.0.1:3000. The server binds only to loopback; it does not publish the site to the LAN or internet. Stop with Ctrl+C. Rebuild after a git pull. npm run dev builds then serves; it is not a watch server.
+
+## Architecture and decisions
+The build reads learning/session-*/session.json and Markdown from the checked-out repository. It validates metadata and links, converts supported Markdown to escaped HTML, copies referenced assets, and generates dist/content.js. The client uses hash routes and versioned browser storage. No API keys, database, analytics, or external scripts. Zero runtime dependencies: the preferred Next.js/TypeScript/Tailwind stack was not used because registry access was unavailable during implementation; this is a deliberate lightweight fallback, not a full CommonMark/GFM implementation. It supports headings, paragraphs, simple lists, task-list display, tables, links, images, blockquotes, fenced code, emphasis, strikethrough, autolinks. Nested or complex Markdown needs additional parser work. Mermaid requires an accompanying SVG mapping; no arbitrary Mermaid engine is bundled.
+
+## Storage
+Key thunderbolt-learning-v1, schema version 1: theme, completion timestamps keyed by stable lesson ID, positions, last lesson, answers keyed by exercise and question IDs, note objects with stable IDs, category, scope and timestamps. Imports validate all fields before replacement and require confirmation. Version 0 migration supplies defaults. Corrupt stored data is not overwritten automatically; use Settings to download the unreadable original then import or reset. Browser storage is not synchronized, encrypted by this app, or guaranteed permanent. Export backups regularly. Markdown export is available for individual/all notes and exercise responses. Subjective exercise review is manual.
+
+## Tests
+npm run lint checks syntax, npm test runs Node unit/content tests, npm run validate builds and validates content, npm run build produces the static application. CI runs these plus npm audit and loopback HTTP smoke checks. Browser QA and hosted CI must be independently verified; no implied pass.
+
+## Security / deployment gate
+No remote deployment has been authorized by a verified all-route access control configuration. Do not connect the real repository to Vercel before establishing effective protection across production, previews, generated content.js, and every asset. Standard deployment protection may not protect all production domains. Verify with unauthenticated requests to each domain and content route; a login redirect or 401/403 is required, not a 200 page containing private material. Use Vercel Authentication if it covers every domain at no cost, otherwise keep loopback-only. Do not add a public static export or rely on noindex. The server adds noindex and restrictive CSP as defense in depth, not authentication. Never configure public hosting of dist without access protection. After access protection is established, configure Git integration from repo root, build command cd learning-app && npm ci && npm run build, output learning-app/dist, and verify every update. Relevant content changes trigger CI. No automatic remote deployment is currently configured.
+
+See [content authoring](CONTENT_AUTHORING.md) and [implementation status](IMPLEMENTATION.md).
+
+## Troubleshooting
+If the build fails, read the exact missing reference or invalid metadata error and correct the source; never bypass validation. If local storage is unavailable, export if possible and use a normal browser profile. If port 3000 is occupied, set PORT to another local port; this creates a different storage origin.
