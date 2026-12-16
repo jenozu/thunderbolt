@@ -15,3 +15,6 @@ D01 positioning, D02 writing, D03 campaign, D04 social/community, D05 demonstrat
 
 ## Success
 Five evidence-backed samples; a coherent, accessible presentation; ability to personally explain every decision; an informed discussion about paid scope. The portfolio is not an official job assignment.
+
+## Complementary innovation goal (Track B)
+Study and customize Thunderbolt as a personal AI workspace, using firsthand workflow problems as product requirements. Document ideas and acceptance criteria in the [innovation backlog](INNOVATION_BACKLOG.md). The optional D06 technical case study showcases original product design, engineering, testing and measurable workflow improvement for a private presentation to Nat. Preserve the initial D01–D05 scope, permission and cost constraints; substantial implementation is a separately scoped learning effort.
