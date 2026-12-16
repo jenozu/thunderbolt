@@ -25,3 +25,8 @@ Demonstrate firsthand product understanding, accessible technical writing, compe
 Unofficial and independent; not commissioned, endorsed or affiliated with Thunderbolt, Thunderbird, Mozilla or their affiliates. Keep samples private; no public campaign or outreach without approval. Verify technical claims, distinguish planned from available features, use synthetic data, and never commit secrets. Andel personally tests and understands the work; AI assists with research, feedback and editing.
 
 Official starting point: https://www.thunderbolt.io/
+
+## Guided learning
+- [Learning hub](learning/README.md)
+- [Session 1 — Product foundations](learning/session-01/README.md)
+- [Technical article backlog](deliverables/02-technical-writing/article-ideas.md)
