@@ -1,7 +1,7 @@
 name: Learning Hub deployment privacy
 on:
   push:
-    branches: ['feat/learning-hub', 'main']
+    branches: ['feat/learning-hub', 'feat/learning-hub-design', 'main']
     paths: ['.github/workflows/learning-hub-privacy.yml', 'vercel.json', 'learning-app/**', 'learning/**', 'assets/diagrams/**']
   workflow_dispatch:
 permissions:
@@ -14,8 +14,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for host in thunderbolt-learning-hub.vercel.app thunderbolt-learning-mo1r9jjvq-jenozus-projects.vercel.app thunderbolt-learning-hub-jenozus-projects.vercel.app thunderbolt-learning-hub-git-feat-learning-hub-jenozus-projects.vercel.app thunderbolt-learning-7mkgjeuan-jenozus-projects.vercel.app; do
-            for route in / /index.html /content.js /app.js /state.js /styles.css /assets/diagrams/workspace.svg /assets/diagrams/workspace-mobile.svg /assets/diagrams/layers.svg /assets/diagrams/routes.svg /assets/diagrams/protocols.svg /assets/diagrams/billing.svg; do
+          for host in thunderbolt-learning-hub.vercel.app thunderbolt-learning-mo1r9jjvq-jenozus-projects.vercel.app thunderbolt-learning-hub-jenozus-projects.vercel.app thunderbolt-learning-hub-git-feat-learning-hub-jenozus-projects.vercel.app thunderbolt-learning-7mkgjeuan-jenozus-projects.vercel.app thunderbolt-learning-33f8h9w94-jenozus-projects.vercel.app thunderbolt-learning-csf1utn3b-jenozus-projects.vercel.app thunderbolt-learning-hub-git-feat-learn-b4d58f-jenozus-projects.vercel.app; do
+            for route in / /index.html /content.js /app.js /state.js /styles.css /assets/diagrams/workspace.svg /assets/diagrams/workspace-mobile.svg /assets/diagrams/layers.svg /assets/diagrams/routes.svg /assets/diagrams/protocols.svg /assets/diagrams/billing.svg /fonts/Geist-Variable.woff2; do
               headers=$(mktemp)
               body=$(mktemp)
               status=$(curl --silent --show-error --max-time 20 --dump-header "$headers" --output "$body" --write-out '%{http_code}' "https://$host$route")
