@@ -52,9 +52,10 @@ Status: Phase 0 complete for repository foundation; Phase 1 ready. All remaining
 - [ ] P6.01 Build responsive static site.
 - [ ] P6.02 Integrate D01–D05 and 30/60/90-day plan.
 - [ ] P6.03 Verify accessibility, mobile layout, sources and private access.
+- [ ] P6.04 Include 2–4 reviewed explanatory diagrams where useful (see [visual communication backlog](../assets/diagrams/README.md)).
 
 ## Phase 7 — Presentation
-- [ ] P7.01 Complete claim and quality review; fix material issues.
+- [ ] P7.01 Complete claim and quality review; fix material issues; verify diagram accuracy, captions and readability.
 - [ ] P7.02 Prepare pitch and interview talking points.
 - [ ] P7.03 Share privately with permission and request contract discussion.
 - [ ] P7.04 Record handoff and next steps; stop speculative production pending feedback.
