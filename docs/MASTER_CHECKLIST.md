@@ -59,3 +59,16 @@ Status: Phase 0 complete for repository foundation; Phase 1 ready. All remaining
 - [ ] P7.02 Prepare pitch and interview talking points.
 - [ ] P7.03 Share privately with permission and request contract discussion.
 - [ ] P7.04 Record handoff and next steps; stop speculative production pending feedback.
+
+## Parallel Track B — Innovation (optional D06 portfolio supplement)
+- [x] I0.01 Record owner-approved innovation goal, proposed features and first MVP in [innovation backlog](INNOVATION_BACKLOG.md).
+- [ ] I0.02 Verify upstream source, license, architecture, supported provider access and reproducible local baseline.
+- [ ] I0.03 Decide isolated implementation repository/fork and scope.
+- [ ] I1.01 Prototype and validate split-pane interaction.
+- [ ] I1.02 Implement and test I01 split-screen conversations and tabs.
+- [ ] I1.03 Implement and test I02 parent-child conversation threads and explicit context boundaries.
+- [ ] I1.04 Document baseline/prototype comparison, test evidence and sanitized demo.
+- [ ] I2.01 Evaluate I03 reporting/context and later I04–I08 features based on evidence and feedback.
+- [ ] I2.02 Prepare optional D06 independent technical case study; include privately if ready and permission granted.
+
+Track B does not block original D01–D05 acceptance or initial presentation.
