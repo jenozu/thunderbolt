@@ -89,7 +89,7 @@ with sync_playwright() as p:
             page.goto(BASE + "#library")
             expect(page.get_by_role("heading", name="Optional Track B — Product innovation and engineering")).to_be_visible()
             page.get_by_label("Search lessons").fill("parent-child context boundaries")
-            expect(page.get_by_text("Design explicit parent-child context boundaries", exact=True).first).to_be_visible()
+            expect(page.locator("#library-results").get_by_text("Design explicit parent-child context boundaries", exact=True)).to_be_visible()
             for s in curriculum:
                 for m in s["modules"]:
                     for lesson in m["lessons"]:
