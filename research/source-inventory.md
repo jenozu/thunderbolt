@@ -15,3 +15,9 @@ Reviewed 2026-12-16; no owner observations or local tests. Live documentation ma
 | S010 | [Architecture map](https://github.com/thunderbird/thunderbolt/blob/main/docs/internals/architecture/README.md) | Starting point for upstream code investigation; no local baseline yet. |
 
 Open: deployment-specific E2EE defaults, actual supported clients on the owner's platform, adapter versions, billing and subscription eligibility, and precise upstream conversation data model. Personal testing log remains empty.
+
+Additional upstream references reviewed 2026-12-16:
+- S011 [Chat runtime](https://github.com/thunderbird/thunderbolt/blob/main/docs/internals/architecture/chat-runtime.md) — documented request lifecycle; no pinned build verified.
+- S012 [Frontend structure](https://github.com/thunderbird/thunderbolt/blob/main/docs/internals/development/frontend-structure.md) — code navigation and conventions.
+- S013 [Client auth and session](https://github.com/thunderbird/thunderbolt/blob/main/docs/internals/architecture/client-auth-and-session.md) — auth/session investigation starting point.
+Documentation discrepancy: S010 describes standalone mode and always-on content encryption while S002 describes backend sign-in and optional E2EE; verify actual version, platform, mode and server settings. No claim of unconditional protection or offline availability.
