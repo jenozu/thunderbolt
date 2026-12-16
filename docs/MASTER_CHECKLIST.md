@@ -71,4 +71,10 @@ Status: Phase 0 complete for repository foundation; Phase 1 ready. All remaining
 - [ ] I2.01 Evaluate I03 reporting/context and later I04–I08 features based on evidence and feedback.
 - [ ] I2.02 Prepare optional D06 independent technical case study; include privately if ready and permission granted.
 
+- [x] I0.04 Consolidate owner-endorsed custom workspace direction in [workspace specification](CUSTOM_WORKSPACE_SPEC.md).
+- [ ] I3.01 Validate Voyages and Master Harness reuse boundaries; implement read-only normalized project/task dashboard.
+- [ ] I3.02 Prototype task-linked sessions, persistent coordinator, tabs and detachable windows (I09).
+- [ ] I3.03 Implement weighted and raw progress, task contributions and scope-aware telemetry (I10).
+- [ ] I3.04 Demonstrate bounded cross-provider assignment/report routing and approval gates with supported adapters.
+
 Track B does not block original D01–D05 acceptance or initial presentation.
