@@ -1,0 +1,60 @@
+# Master completion checklist
+
+Status: Phase 0 complete for repository foundation; Phase 1 ready. All remaining work is unchecked unless evidence exists. This is the permanent progress tracker; update with links to completed work.
+
+## Phase 0 — Initialization
+- [x] P0.01 Create private repository (verified).
+- [x] P0.02 Establish README, roadmap, project brief, decision log and status.
+- [x] P0.03 Establish folder structure and research/evidence templates.
+- [x] P0.04 Record owner's assessment of Nat's interest and open questions.
+
+### Relationship gate (ongoing, not a claim of direct confirmation)
+- [ ] Confirm girlfriend's comfort with introduction when appropriate.
+- [ ] Confirm Nat's direct interest, preferred audience and private sample sharing permission.
+
+## Phase 1 — Product discovery
+- [ ] P1.01 Review current official website, docs, roadmap and linked repository.
+- [ ] P1.02 Explain core product, architecture, audience and differentiation in own words.
+- [ ] P1.03 Record product notes and claim evidence/status.
+- [ ] P1.04 Install/access current client and record version/platform.
+- [ ] P1.05 Connect supported model.
+- [ ] P1.06 Try supported tool integration or document blocker.
+- [ ] P1.07 Complete practical task; log steps, limitations and sanitized screenshots.
+- [ ] P1.08 Research audiences, pain points, benefits, objections and public questions.
+- [ ] P1.09 Complete D01 brief with three education opportunities.
+
+## Phase 2 — Technical writing
+- [ ] P2.01 Draft and edit 700–1,000-word explainer.
+- [ ] P2.02 Fact-check claims and seek reader feedback if feasible.
+- [ ] P2.03 Seek early private review if welcome; record feedback.
+- [ ] P2.04 Create tested getting-started guide with screenshots and pitfalls.
+- [ ] P2.05 Re-run guide where feasible; complete D02.
+
+## Phase 3 — Marketing
+- [ ] P3.01 Select audience, verified benefit, message and CTA.
+- [ ] P3.02 Write product overview.
+- [ ] P3.03 Produce graphic and 3–5 slide carousel.
+- [ ] P3.04 Explain rationale; complete D03.
+
+## Phase 4 — Social & community
+- [ ] P4.01 Research platforms and community norms.
+- [ ] P4.02 Create five sample posts and two-week calendar.
+- [ ] P4.03 Draft example replies and engagement approach.
+- [ ] P4.04 Define metrics, no invented results; complete D04.
+
+## Phase 5 — Practical demonstration
+- [ ] P5.01 Select verified workflow and prepare synthetic inputs.
+- [ ] P5.02 Test reproducible steps and verify results.
+- [ ] P5.03 Record 2–4 minute walkthrough or annotated equivalent.
+- [ ] P5.04 Review privacy and limitations; complete D05.
+
+## Phase 6 — Portfolio
+- [ ] P6.01 Build responsive static site.
+- [ ] P6.02 Integrate D01–D05 and 30/60/90-day plan.
+- [ ] P6.03 Verify accessibility, mobile layout, sources and private access.
+
+## Phase 7 — Presentation
+- [ ] P7.01 Complete claim and quality review; fix material issues.
+- [ ] P7.02 Prepare pitch and interview talking points.
+- [ ] P7.03 Share privately with permission and request contract discussion.
+- [ ] P7.04 Record handoff and next steps; stop speculative production pending feedback.

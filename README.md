@@ -1,1 +1,27 @@
-# thunderbolt
+# Thunderbolt — Product Education & Growth Portfolio
+
+Independent work samples by Andel O'Bryan for a potential technical content, product marketing and community engagement contract.
+
+**Current phase:** Phase 1 — Product discovery (ready to begin).  
+**Project status:** Foundation established; no product claims or completed portfolio samples yet.
+
+## Purpose
+
+Demonstrate firsthand product understanding, accessible technical writing, compelling marketing, and meaningful social/community engagement. The goal is a paid contract discussion, not an unpaid production campaign.
+
+## Start here
+
+- [Roadmap](ROADMAP.md) — ten working sessions and deliverable acceptance criteria.
+- [Master completion checklist](docs/MASTER_CHECKLIST.md) — project progress source of truth.
+- [Project brief](docs/PROJECT_BRIEF.md) — scope, boundaries and success criteria.
+- [Project status](docs/PROJECT_STATUS.md) — latest checkpoint and next steps.
+- [Decision log](docs/DECISION_LOG.md) — assumptions and owner decisions.
+- [Research](research/README.md) — product notes, test results and evidence.
+- [Deliverables](deliverables/README.md) — five portfolio work samples.
+- [Portfolio](portfolio/README.md) — presentation website plan.
+
+## Ground rules
+
+Unofficial and independent; not commissioned, endorsed or affiliated with Thunderbolt, Thunderbird, Mozilla or their affiliates. Keep samples private; no public campaign or outreach without approval. Verify technical claims, distinguish planned from available features, use synthetic data, and never commit secrets. Andel personally tests and understands the work; AI assists with research, feedback and editing.
+
+Official starting point: https://www.thunderbolt.io/

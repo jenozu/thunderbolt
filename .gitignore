@@ -1,0 +1,24 @@
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+credentials/
+# Dependencies and build
+node_modules/
+.next/
+out/
+dist/
+build/
+.venv/
+__pycache__/
+# Local OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+# Large recordings
+assets/video/*.mp4
+assets/video/*.mov
+assets/video/*.webm
