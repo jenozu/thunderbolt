@@ -17,4 +17,7 @@
 | D-011 | 2026-12-16 | Scope Guardian is advisory; standalone before native integration | Owner requested prototype, preserve draft PR #8; native monitoring and automatic scope mutation are not authorized. |
 | D-012 | 2026-12-16 | Conclude innovation-design workstream; defer additional implementation | Explicit owner direction. D01–D05 and firsthand learning take precedence; H0 is next only when reopened. No merge of other workstreams. |
 
+| D-013 | 2026-12-17 | Approve Learning Hub integration release and feature freeze | Explicit owner approval of PR #10; maintenance, material fixes and verification only. Preserve history and isolated Scope Guardian #8; no new features without approval. |
+| D-014 | 2026-12-17 | Resume portfolio-first coordination | Owner's takeover assignment: prioritize Phase 1 and D01–D05; approximately 80% firsthand study/portfolio, at most 20% supporting tooling. GitHub remains authoritative; no merge, production promotion, external publication or paid service without explicit approval. |
+
 Record subsequent decisions with date, rationale and whether owner-approved, proposed or pending.
