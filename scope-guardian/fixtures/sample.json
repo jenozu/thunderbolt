@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "project": "sample",
+  "revision": "r1",
+  "prdRevision": "r1",
+  "release": "v1",
+  "objective": "Ship reliable invoice importer",
+  "observedAt": 1000,
+  "goals": [
+    "Import invoices"
+  ],
+  "nonGoals": [
+    "Charts"
+  ],
+  "criteria": [
+    {
+      "id": "C1",
+      "text": "Reject malformed rows"
+    }
+  ],
+  "milestones": [
+    "Importer"
+  ],
+  "tasks": [
+    {
+      "id": "T1",
+      "title": "Validate rows",
+      "status": "in-progress",
+      "dependencies": []
+    },
+    {
+      "id": "T2",
+      "title": "Export",
+      "status": "pending",
+      "dependencies": [
+        "T1"
+      ]
+    }
+  ],
+  "blockers": [
+    {
+      "id": "B1",
+      "ref": "C1",
+      "necessary": true,
+      "evidence": "Synthetic reproduction"
+    }
+  ],
+  "decisions": [],
+  "deferred": [],
+  "evidence": [],
+  "activeTask": "T1",
+  "preferences": {}
+}

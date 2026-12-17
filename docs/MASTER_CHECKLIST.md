@@ -84,6 +84,7 @@ Status: Phase 0 complete for repository foundation; Phase 1 ready. All remaining
 
 - [x] I0.08 Capture Scope Guardian I12 in [specification](SCOPE_GUARDIAN_SPEC.md).
 - [ ] I3.06 Build and verify standalone Scope Guardian engine and demo.
+  - Prototype checkpoint: [implementation, demo and limitations](../scope-guardian/README.md); 28 deterministic engine scenarios passed in implementation-time JS execution. Full acceptance and hosted CI remain to be verified.
 - [ ] I3.07 Integrate with verified native Thunderbolt task/session interfaces.
 
 Track B does not block original D01–D05 acceptance or initial presentation.
