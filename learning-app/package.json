@@ -11,7 +11,7 @@
     "start": "node serve.mjs",
     "dev": "node build.mjs && node serve.mjs",
     "test": "node --test",
-    "lint": "node --check build.mjs && node --check serve.mjs && node --check src/app.js && node --check src/state.js && node --check src/studio-model.js && node --check src/studio.js",
+    "lint": "node --check build.mjs && node --check serve.mjs && node --check src/app.js && node --check src/state.js && node --check src/studio-model.js && node --check src/studio.js && node --check src/publisher-model.js && node --check src/publisher.js",
     "validate": "node build.mjs"
   }
 }
