@@ -1,7 +1,7 @@
 import * as M from './studio-model.js';
 const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let catalog=[],catalogError='';
-try{const res=await fetch(new URL('./studio-opportunities.md',import.meta.url));if(!res.ok)throw Error('Catalog unavailable');catalog=M.parseCatalog(await res.text());}catch(err){catalogError=err.message;}
+import catalog from './studio-catalog.js';
+const catalogError='';
 let loaded=M.load(localStorage),state=loaded.data,warning=loaded.warning,filters={},hub={},refresh=()=>{},notify=()=>{};
 const all=()=>[...catalog,...state.personal];
 const find=id=>all().find(o=>o.id===id);
