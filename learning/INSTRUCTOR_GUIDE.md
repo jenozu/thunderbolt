@@ -18,3 +18,6 @@ Use a handoff with date, current stable lesson ID, questions attempted, concepts
 When product behavior changes, verify official sources, release notes and exact versions; log access date and evidence. Update affected Markdown and source register together on an isolated branch; preserve IDs, use additive questions, run validation and regression tests, review protected preview, and request approval before merging. If official documents disagree, label the discrepancy and narrow the claim. Never invent personal tests, provider entitlement, official roadmap delivery or employment affiliation.
 ## Teaching examples
 For a model/harness confusion, ask who computes the next token and who selects the tool. For a privacy confusion, draw the device, inference and sync boundaries. For a marketing claim, ask what test could disprove it. For engineering, ask what state identity a delayed callback carries. Use only synthetic examples.
+
+## Track C continuity
+Read `learning/track-c/INVENTORY.md`, the exact module and `CHECKLIST.md` before teaching. Track C is independent and may be studied in any order. Separate desk research from personally verified behavior, keep missing pages and version discrepancies visible, and never mark investigations or video stages complete for the learner. Consult MAINTENANCE.md before publishing claims.

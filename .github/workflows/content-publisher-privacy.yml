@@ -1,0 +1,43 @@
+name: Content Publisher preview privacy
+on:
+  push:
+    branches: ['feat/content-publisher-checkpoint']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  anonymous:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Reject anonymous access to Publisher preview and private assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          for host in thunderbolt-learning-hub-git-feat-conte-97f1c2-jenozus-projects.vercel.app; do
+            for route in / /index.html /content.js /app.js /studio-catalog.js /studio-model.js /studio.js /studio.css /studio-opportunities.md /publisher.js /publisher-model.js; do
+              h=$(mktemp)
+              b=$(mktemp)
+              status=$(curl --silent --show-error --max-time 20 --dump-header "$h" --output "$b" --write-out '%{http_code}' "https://$host$route")
+              if grep -qiE 'Can You Use Your Existing AI Subscriptions|thunderbolt-studio-v1|export function studioView|export function publisherView|export function calendarExport|lesson-1\.1' "$b"; then
+                echo "Private application marker in anonymous response"
+                rm -f "$h" "$b"
+                exit 1
+              fi
+              printf '%s %s %s\n' "$status" "$host" "$route"
+              case "$status" in
+                401|403) ;;
+                302|303|307|308)
+                  python3 - "$h" <<'PY'
+          import sys
+          from urllib.parse import urlsplit
+          lines = open(sys.argv[1], encoding="utf-8", errors="replace").read().splitlines()
+          loc = next((line.split(":", 1)[1].strip() for line in lines if line.lower().startswith("location:")), "")
+          u = urlsplit(loc)
+          assert u.scheme == "https" and u.hostname == "vercel.com" and (u.path in ("/sso-api", "/login", "/sso", "/auth") or u.path.startswith("/auth/")), "Unexpected redirect"
+          PY
+                  ;;
+                *) echo "Expected authentication denial"; exit 1 ;;
+              esac
+              rm -f "$h" "$b"
+            done
+          done
