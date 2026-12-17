@@ -1,5 +1,7 @@
 # Master completion checklist
 
+**Current focus:** [Portfolio-first priorities and workstream register](PROJECT_FOCUS.md). Phase 1 firsthand learning and D01–D05 take precedence over optional tooling and innovation.
+
 Status: Phase 0 complete for repository foundation; Phase 1 ready. All remaining work is unchecked unless evidence exists. This is the permanent progress tracker; update with links to completed work.
 
 ## Phase 0 — Initialization
