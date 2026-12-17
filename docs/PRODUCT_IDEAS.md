@@ -75,13 +75,13 @@ Retain title, message order, visible roles (user, assistant, visible tool output
 
 Suggested implementation order: TXT and Markdown without attachments; optional attachment packaging; PDF rendering and layout; optional selected scope/import/handoff enhancements. This is a proposed later workstream, not an authorization to build now.
 
-## Learning Hub integration — proposal only, pending owner approval
+## Learning Hub integration — owner-approved Ideas Lab
 
 The Learning Hub is for studying Thunderbolt; the ideas register is for future product design. Avoid mixing ideas into lessons, official docs, library navigation or learning completion counts.
 
 Recommended approach: a single secondary navigation link labelled Ideas Lab (or Innovation), leading to its own compact page with a searchable list of short idea cards/rows, tags (Workspace, Orchestration, Progress, Portability), status and optional priority. Clicking an entry opens detail in a separate view or collapsible panel; link the canonical repository specification and related lessons only where useful. No additional dashboards or idea cards on the learning homepage by default. Keep learning and innovation progress separate. Start read-only and GitHub-backed; the repository remains the source of truth, with one record per ID. Use explicit metadata and build validation if the list is later rendered in the protected Learning Hub. Ensure private deployment protection still covers any new route and data asset. Do not add a second database, editing UI or public feed for the first version.
 
-Alternative: one lightweight link under an existing Resources/More area that opens this GitHub document, requiring no new app route. The owner should choose between the two before changes to the Learning Hub.
+Alternative: one lightweight link under an existing Resources/More area that opens this GitHub document, requiring no new app route. Owner selected the dedicated Ideas Lab page on 2026-12-16. The implementation is read-only, generated from this register; detailed workspace specifications remain linked. No underlying proposed feature is implemented by displaying its idea.
 
 ## New idea intake
 
