@@ -5,11 +5,13 @@ const str=x=>typeof x==='string';
 const id=x=>str(x)&&/^[a-zA-Z0-9./-]+$/.test(x)&&!['__proto__','constructor','prototype'].includes(x);
 const time=x=>str(x)&&Number.isFinite(Date.parse(x));
 const map=(x,fn)=>obj(x)&&Object.entries(x).every(([k,v])=>id(k)&&fn(v));
-export const categories=['Technical concept','Question','Product observation','Marketing opportunity','Article idea','Personal reflection','Testing observation'];
+export const videoStages=['Idea identified','Research and fact-checking','Personal understanding','Hands-on verification','Script and storyboard','Recording and editing','Review-ready'];
+export const categories=['Technical concept','Question','Product observation','Marketing opportunity','Article idea','Personal reflection','Testing observation','Video idea'];
 export function validate(x){
  if(!obj(x))throw Error('Invalid backup');
  if(x.version===0)x={...empty(),...x,version:1};
- if(x.version!==1||!['system','light','dark'].includes(x.theme)||!map(x.completed,time)||!map(x.positions,v=>Number.isFinite(v)&&v>=0)||!(x.last===null||id(x.last))||!map(x.answers,v=>obj(v)&&['draft','answered','submitted','reviewed'].includes(v.status)&&map(v.values,str))||!Array.isArray(x.notes)||!x.notes.every(n=>obj(n)&&id(n.id)&&str(n.title)&&str(n.body)&&categories.includes(n.category)&&str(n.scope)&&time(n.created)&&time(n.modified))||new Set(x.notes.map(n=>n.id)).size!==x.notes.length)throw Error('Invalid or unsupported learning data');
+ if(x.docVisits!==undefined&&(!Array.isArray(x.docVisits)||x.docVisits.length>30||!x.docVisits.every(id)))throw Error('Invalid documentation history');
+ if(x.version!==1||!['system','light','dark'].includes(x.theme)||!map(x.completed,time)||!map(x.positions,v=>Number.isFinite(v)&&v>=0)||!(x.last===null||id(x.last))||!map(x.answers,v=>obj(v)&&['draft','answered','submitted','reviewed'].includes(v.status)&&map(v.values,str))||!Array.isArray(x.notes)||!x.notes.every(n=>obj(n)&&id(n.id)&&str(n.title)&&str(n.body)&&categories.includes(n.category)&&(n.stage===undefined||(n.category==='Video idea'&&videoStages.includes(n.stage)))&&str(n.scope)&&time(n.created)&&time(n.modified))||new Set(x.notes.map(n=>n.id)).size!==x.notes.length)throw Error('Invalid or unsupported learning data');
  return x;
 }
 export function load(storage){try{const raw=storage.getItem(KEY);return {data:raw?validate(JSON.parse(raw)):empty(),warning:''};}catch{return {data:empty(),warning:'Saved data could not be read. It has not been overwritten; export or reset deliberately before saving.'};}}
