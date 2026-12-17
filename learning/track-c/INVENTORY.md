@@ -1,6 +1,6 @@
 # Official documentation inventory
 
-Desk audit: 2026-12-16. Live, unversioned pages; release association unknown. All 30 sidebar entries were opened successfully. Every sidebar page has an initial educational treatment; exhaustive section-by-section verification remains pending. Sidebar discovery is not proof of exhaustive nested or orphaned pages. Titles reflect retrieved pages. Existing A/B overlap is preliminary (not a full crosswalk).
+Desk audit: 2026-12-16. Live, unversioned pages; release association unknown. All 30 sidebar entries were opened successfully. Every sidebar page has an authored educational treatment, with source access rechecked on 2026-12-16. Selected critical claims were reviewed against live docs and pinned upstream source; not a full line-by-line security or implementation audit. Sidebar discovery is not proof of exhaustive nested or orphaned pages. Titles reflect retrieved pages. Each lesson now includes an explicit link to a related existing A/B module; the relationship indicates context rather than equivalent coverage.
 
 | ID | Category | Page / official URL | Audience / difficulty | Prerequisite | A/B overlap | Module | Authoring / verification |
 |---|---|---|---|---|---|---|---|
@@ -35,4 +35,10 @@ Desk audit: 2026-12-16. Live, unversioned pages; release association unknown. Al
 | DOC-029 | Administer | [Devices and Accounts](https://www.thunderbolt.io/docs/admin/devices/) | Engineer / administrator / Advanced | Product overview and relevant terminology | Track B architecture; exact crosswalk pending | module-05 | Initial lesson authored; related documentation desk-reviewed |
 | DOC-030 | Administer | [Security and Privacy](https://www.thunderbolt.io/docs/admin/security-and-privacy/) | Engineer / administrator / Advanced | Product overview and relevant terminology | Track B architecture; exact crosswalk pending | module-05 | Initial lesson authored; related documentation desk-reviewed |
 
-Initial authored coverage: 30/30 indexed sidebar pages (100%). Depth varies; this is page-level initial coverage, not complete technical verification. Nested/orphaned pages and full version mapping remain unenumerated. No source-code or personal verification completed.
+Indexed authored coverage: 30/30 accessible sidebar pages (100%). The upstream public docs tree has one additional non-indexed candidate, import-chatgpt.md, whose public route was unavailable; its pinned repository material is covered as supplementary context in lesson 2.2. Thus 30/31 public-route candidates were accessible (96.8%); no known candidate lacks educational treatment. Developer-internal docs are supporting sources, not additional public curriculum pages. Sitemap endpoints unavailable; cannot rule out unlinked web-only pages. No personal verification completed.
+
+## Difficulty estimates
+- Foundational: 5 lessons × 15 minutes = 75 minutes.
+- Intermediate: 10 lessons × 20 minutes = 200 minutes.
+- Advanced: 15 lessons × 30 minutes = 450 minutes.
+Total 725 minutes (12h 5m). Hands-on owner study may take longer. See [source review](SOURCE_REVIEW.md).

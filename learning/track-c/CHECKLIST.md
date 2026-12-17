@@ -18,3 +18,10 @@
 ## Third checkpoint
 - Initial CI (49943624894): lint/unit (9 passing)/build succeeded; browser failed on changed existing Notes label. Restored original label for Notes, retained Video brief label only in Video Ideas; added browser checks for Track C progress isolation, navigation, SVG, video CRUD and screenshots at established viewports. New tests not yet verified on exact commit.
 - Vercel at 10c3111: READY preview, project authentication enabled for all deployments; direct anonymous probes and authenticated visual inspection not yet performed.
+
+## Bounded completion pass
+- [x] Read PROJECT_FOCUS.md; reconcile current main including Ideas Lab, retarget draft PR #4.
+- [x] Reopen all 30 sidebar links, compare upstream docs tree at pinned commit, record one unavailable public import route and cover repository material in 2.2. Sitemap unavailable.
+- [x] Review priority MCP/ACP, export, E2EE and deployment claims; fix obsolete discrepancy entries. Preserve release-specific and firsthand verification gaps.
+- [x] Link every lesson to related existing A/B module; add four conceptual SVGs and difficulty estimates. No new workstream.
+- [ ] Confirm final hosted browser, design and privacy gates, visual inspection and preview. Do not merge without approval.

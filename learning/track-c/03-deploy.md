@@ -7,13 +7,23 @@
 - Explain the concept and distinguish it from related system responsibilities.
 - Identify trust boundaries, configuration dependencies and evidence needed for verification.
 ### Explanation and technical deep dive
-The guide describes a frontend, API, PostgreSQL, PowerSync and identity provider. Requirements also names an admin service, showing that source pages may reflect different snapshots. Compose is a single-host evaluation path; Kubernetes uses a cluster and Helm; Pulumi provisions AWS infrastructure. Deployment templates do not guarantee redundancy or suitability for production.
+The current self-hosting and requirements guides both distinguish the frontend, main API, private admin server, PostgreSQL, PowerSync and identity provider. The FAQ's shorter component list omits the admin server; prefer the detailed deployment pages when drawing the network. Compose is a single-host evaluation path; Kubernetes uses a cluster and Helm; Pulumi provisions AWS infrastructure. Deployment templates do not guarantee redundancy or suitability for production.
 ### Safe practical investigation
 Draw a conceptual stack for a fictional five-person team. Label browser, API, database, sync and identity, then annotate which services need private access. Compare single-host failure with a cluster; deploy nothing. Prerequisite: read the source; expected outcome: a labelled paper model and unresolved questions. Verify by comparing each connection or statement to the source. If a claim cannot be corroborated, mark it unknown. No paid services or real business data.
 ### Assessment
 Why does adding backend replicas not automatically make the database highly available?
 ### Educational opportunity
 Draft an explainer for a technical learner using your synthetic example. Verify behavior firsthand before recording or publishing.
+
+### Intermediate — service boundaries
+The web client is the interface, the main API coordinates sign-in and service requests, the private admin server manages organization controls, PostgreSQL stores backend records, PowerSync replicates eligible data and the identity provider authenticates users. Stateless service replicas and persistent state have different availability requirements. Use the [Requirements](https://www.thunderbolt.io/docs/self-hosting/requirements/) guide for the target-specific network and database prerequisites.
+![Conceptual service topology, with a separate private admin surface](../../assets/diagrams/doc-deployment.svg)
+Documentation-derived architecture. The diagram is a learning model, not a firewall configuration.
+### Safety
+Bundled identity-provider configurations are for evaluation. Rotate published defaults before exposure and choose a supported production identity setup; do not treat the demo identity provider as a durable production account store.
+
+### Related study
+[Source, licensing and architecture](../track-b/01-source-licensing-and-architecture.md) — related introductory or engineering context, not a claim of equivalent coverage.
 
 ## Lesson 3.2 — Infrastructure requirements and failure domains
 ### Source and verification
@@ -30,6 +40,9 @@ Why would a working embedded database not establish that multi-device replicatio
 ### Educational opportunity
 Draft an explainer for a technical learner using your synthetic example. Verify behavior firsthand before recording or publishing.
 
+### Related study
+[Source, licensing and architecture](../track-b/01-source-licensing-and-architecture.md) — related introductory or engineering context, not a claim of equivalent coverage.
+
 ## Lesson 3.3 — Single-host services and safe evaluation
 ### Source and verification
 [Docker Compose](https://www.thunderbolt.io/docs/self-hosting/docker-compose/); reviewed 2026-12-16; live unversioned documentation. Intermediate. Desk review; no firsthand tests. Related: [official index](https://www.thunderbolt.io/docs/) and earlier lessons in this category.
@@ -44,6 +57,9 @@ Make a paper map of six containers. Assign fictional hostnames and separate brow
 Why is a successful local evaluation insufficient evidence of safe public access?
 ### Educational content opportunity
 Develop a technical explainer based on the synthetic scenario, separating documented behavior from general principles and any later hands-on evidence.
+
+### Related study
+[Source, licensing and architecture](../track-b/01-source-licensing-and-architecture.md) — related introductory or engineering context, not a claim of equivalent coverage.
 
 ## Lesson 3.4 — Helm, ingress, replicas and persistent state
 ### Source and verification
@@ -60,6 +76,9 @@ Why might blindly scaling a stateful identity or sync component cause problems r
 ### Educational content opportunity
 Develop a technical explainer based on the synthetic scenario, separating documented behavior from general principles and any later hands-on evidence.
 
+### Related study
+[Source, licensing and architecture](../track-b/01-source-licensing-and-architecture.md) — related introductory or engineering context, not a claim of equivalent coverage.
+
 ## Lesson 3.5 — Infrastructure as code and cloud responsibility
 ### Source and verification
 [AWS with Pulumi](https://www.thunderbolt.io/docs/self-hosting/pulumi/); reviewed 2026-12-16; live unversioned documentation. Advanced. Desk review; no firsthand tests. Related: [official index](https://www.thunderbolt.io/docs/) and earlier lessons in this category.
@@ -74,6 +93,9 @@ Compare two hypothetical architecture plans, one on managed containers and one o
 Why can changing a Fargate-specific variable fail to change an EKS deployment?
 ### Educational content opportunity
 Develop a technical explainer based on the synthetic scenario, separating documented behavior from general principles and any later hands-on evidence.
+
+### Related study
+[Source, licensing and architecture](../track-b/01-source-licensing-and-architecture.md) — related introductory or engineering context, not a claim of equivalent coverage.
 
 ## Lesson 3.6 — Anonymous hosted agent and isolation
 ### Source and verification
@@ -90,6 +112,9 @@ Why is removing sign-in a cost and abuse-control decision, not merely a user-int
 ### Educational content opportunity
 Develop a technical explainer based on the synthetic scenario, separating documented behavior from general principles and any later hands-on evidence.
 
+### Related study
+[Source, licensing and architecture](../track-b/01-source-licensing-and-architecture.md) — related introductory or engineering context, not a claim of equivalent coverage.
+
 ## Lesson 3.7 — Version pinning, migrations and rollback
 ### Source and verification
 [Upgrading](https://www.thunderbolt.io/docs/self-hosting/upgrading/); reviewed 2026-12-16; live unversioned documentation. Advanced. Desk review; no firsthand tests. Related: [official index](https://www.thunderbolt.io/docs/) and earlier lessons in this category.
@@ -104,6 +129,9 @@ Given a fake version A to B migration that adds a required database field, write
 Why might restarting the old container image after a migration leave the application broken?
 ### Educational content opportunity
 Develop a technical explainer based on the synthetic scenario, separating documented behavior from general principles and any later hands-on evidence.
+
+### Related study
+[Source, licensing and architecture](../track-b/01-source-licensing-and-architecture.md) — related introductory or engineering context, not a claim of equivalent coverage.
 
 ## Lesson 3.8 — Recovery scope and encrypted state
 ### Source and verification
@@ -120,6 +148,9 @@ Why would restoring only chat tables fail to restore readable encrypted history?
 ### Educational content opportunity
 Develop a technical explainer based on the synthetic scenario, separating documented behavior from general principles and any later hands-on evidence.
 
+### Related study
+[Source, licensing and architecture](../track-b/01-source-licensing-and-architecture.md) — related introductory or engineering context, not a claim of equivalent coverage.
+
 ## Lesson 3.9 — Liveness, readiness and dependency probes
 ### Source and verification
 [Monitoring](https://www.thunderbolt.io/docs/self-hosting/monitoring/); reviewed 2026-12-16; live unversioned documentation. Advanced. Desk review; no firsthand tests. Related: [official index](https://www.thunderbolt.io/docs/) and earlier lessons in this category.
@@ -134,6 +165,9 @@ Given synthetic statuses: API healthy, DB healthy, sync timeout, model not confi
 Why should a monitoring system avoid treating every non-200 response as the same outage?
 ### Educational content opportunity
 Develop a technical explainer based on the synthetic scenario, separating documented behavior from general principles and any later hands-on evidence.
+
+### Related study
+[Source, licensing and architecture](../track-b/01-source-licensing-and-architecture.md) — related introductory or engineering context, not a claim of equivalent coverage.
 
 ## Exercise 01 — Deploy comprehension
 1. Why does adding backend replicas not automatically make the database highly available?

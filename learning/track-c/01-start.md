@@ -15,6 +15,9 @@ If the model changes but the workspace remains the same, which responsibilities 
 ### Educational opportunity
 Draft an explainer for a technical learner using your synthetic example. Verify behavior firsthand before recording or publishing.
 
+### Related study
+[Product identity](../session-01/01-product-identity.md) — related introductory or engineering context, not a claim of equivalent coverage.
+
 ## Lesson 1.2 — Cost, offline behavior and data boundaries
 ### Source and verification
 [FAQ](https://www.thunderbolt.io/docs/faq/); accessed 2026-12-16; live documentation, release unknown. Foundational. Desk research only; not personally tested. Related sources: [Introduction](https://www.thunderbolt.io/docs/), [FAQ](https://www.thunderbolt.io/docs/faq/), [Customize](https://www.thunderbolt.io/docs/customize/), [Connections](https://www.thunderbolt.io/docs/using/connections/), [Requirements](https://www.thunderbolt.io/docs/self-hosting/requirements/). Review exact claims before publication.
@@ -30,6 +33,9 @@ Why might a local database still contain readable information even if server-sid
 ### Educational opportunity
 Draft an explainer for a technical learner using your synthetic example. Verify behavior firsthand before recording or publishing.
 
+### Related study
+[Privacy and independence](../session-01/04-privacy-independence.md) — related introductory or engineering context, not a claim of equivalent coverage.
+
 ## Lesson 1.3 — Diagnose the boundary before changing settings
 ### Source and verification
 [Troubleshooting](https://www.thunderbolt.io/docs/troubleshooting/); accessed 2026-12-16; live documentation, release unknown. Intermediate. Desk research only; not personally tested. Related sources: [Introduction](https://www.thunderbolt.io/docs/), [FAQ](https://www.thunderbolt.io/docs/faq/), [Customize](https://www.thunderbolt.io/docs/customize/), [Connections](https://www.thunderbolt.io/docs/using/connections/), [Requirements](https://www.thunderbolt.io/docs/self-hosting/requirements/). Review exact claims before publication.
@@ -44,6 +50,9 @@ On paper, diagnose a fake case: health passes, chat fails, other devices sync. P
 What evidence would distinguish failed inference from failed authentication?
 ### Educational opportunity
 Draft an explainer for a technical learner using your synthetic example. Verify behavior firsthand before recording or publishing.
+
+### Related study
+[Setup and model routes](../session-02/01-setup-and-model-routes.md) — related introductory or engineering context, not a claim of equivalent coverage.
 
 ## Exercise 01 — Start Here comprehension
 1. If the model changes but the workspace remains the same, which responsibilities remain with the workspace?

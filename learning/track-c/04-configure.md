@@ -15,6 +15,9 @@ Why can changing a runtime environment variable fail to change a frontend settin
 ### Educational content opportunity
 Develop a technical explainer based on the synthetic scenario, separating documented behavior from general principles and any later hands-on evidence.
 
+### Related study
+[Source, licensing and architecture](../track-b/01-source-licensing-and-architecture.md) — related introductory or engineering context, not a claim of equivalent coverage.
+
 ## Lesson 4.2 — OIDC, SAML and sign-in sessions
 ### Source and verification
 [Authentication](https://www.thunderbolt.io/docs/self-hosting/authentication/); reviewed 2026-12-16; live unversioned documentation. Advanced. Desk review; no firsthand tests. Related: [official index](https://www.thunderbolt.io/docs/) and earlier lessons in this category.
@@ -29,6 +32,14 @@ Draw a conceptual redirect from browser to fictional identity provider, callback
 Why would a correct login page not prove the callback, session or organization access policy is working?
 ### Educational content opportunity
 Develop a technical explainer based on the synthetic scenario, separating documented behavior from general principles and any later hands-on evidence.
+
+### Foundational — three separate decisions
+Authentication establishes who is signing in. Authorization decides which operation that authenticated identity may perform. Provisioning creates or changes account records and can happen before the first login. The identity provider and the application may each hold a session; signing out of the application does not necessarily end the provider session. Avoid matching accounts solely by a mutable email address.
+![Sign-in trust flow and distinct provisioning path](../../assets/diagrams/doc-identity.svg)
+General conceptual explanation based on the Authentication and Provisioning guides; actual issuer, claims and policy depend on configuration.
+
+### Related study
+[Privacy and independence](../session-01/04-privacy-independence.md) — related introductory or engineering context, not a claim of equivalent coverage.
 
 ## Lesson 4.3 — Provisioning and stable identity matching
 ### Source and verification
@@ -45,6 +56,9 @@ Why is matching provisioned accounts by mutable email potentially unsafe, and wh
 ### Educational content opportunity
 Develop a technical explainer based on the synthetic scenario, separating documented behavior from general principles and any later hands-on evidence.
 
+### Related study
+[Privacy and independence](../session-01/04-privacy-independence.md) — related introductory or engineering context, not a claim of equivalent coverage.
+
 ## Lesson 4.4 — Inference routes and billing boundaries
 ### Source and verification
 [Models](https://www.thunderbolt.io/docs/self-hosting/models/); accessed 2026-12-16; live documentation, release unknown. Intermediate. Desk research only; not personally tested. Related sources: [Introduction](https://www.thunderbolt.io/docs/), [FAQ](https://www.thunderbolt.io/docs/faq/), [Customize](https://www.thunderbolt.io/docs/customize/), [Connections](https://www.thunderbolt.io/docs/using/connections/), [Requirements](https://www.thunderbolt.io/docs/self-hosting/requirements/). Review exact claims before publication.
@@ -59,6 +73,9 @@ Make a paper flow diagram of a synthetic chat routed to a local model, a cloud p
 How could a chat that once used a confidential model later expose its context to a standard provider?
 ### Educational opportunity
 Draft an explainer for a technical learner using your synthetic example. Verify behavior firsthand before recording or publishing.
+
+### Related study
+[Setup and model routes](../session-02/01-setup-and-model-routes.md) — related introductory or engineering context, not a claim of equivalent coverage.
 
 ## Exercise 01 — Configure comprehension
 1. How could a chat that once used a confidential model later expose its context to a standard provider?
