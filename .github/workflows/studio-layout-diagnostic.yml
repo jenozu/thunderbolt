@@ -1,0 +1,31 @@
+name: Studio layout diagnostic
+on:
+  push:
+    branches: ['feat/content-studio']
+    paths: ['learning-app/tests/studio_layout_diagnostic.py']
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: learning-app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci && npm run build
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps webkit
+      - run: |
+          node serve.mjs &
+          pid=$!
+          trap 'kill $pid || true' EXIT
+          for attempt in {1..20}; do curl -fsS http://127.0.0.1:3000/ -o /dev/null && break; sleep 1; done
+          python tests/studio_layout_diagnostic.py
