@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { parseCatalog } from './src/studio-model.js';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const app = path.dirname(fileURLToPath(import.meta.url));
@@ -46,5 +47,5 @@ export function loadContent(base=root,out=null){
  return {version:'0.1.0',sessions,articles};
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
- const out=path.join(app,'dist');fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out);fs.cpSync(path.join(app,'src'),out,{recursive:true});const content=loadContent(root,out);fs.writeFileSync(path.join(out,'content.js'),'export default '+JSON.stringify(content)+';\n');console.log('Built '+content.sessions.length+' sessions; '+content.sessions.flatMap(s=>s.modules.flatMap(m=>m.lessons)).length+' lessons.');
+ const out=path.join(app,'dist');fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out);fs.cpSync(path.join(app,'src'),out,{recursive:true});const studio=parseCatalog(read(path.join(app,'src','studio-opportunities.md')));fs.writeFileSync(path.join(out,'studio-catalog.js'),'export default '+JSON.stringify(studio)+';\n');fs.rmSync(path.join(out,'studio-opportunities.md'));const content=loadContent(root,out);fs.writeFileSync(path.join(out,'content.js'),'export default '+JSON.stringify(content)+';\n');console.log('Built '+content.sessions.length+' sessions; '+content.sessions.flatMap(s=>s.modules.flatMap(m=>m.lessons)).length+' lessons.');
 }
