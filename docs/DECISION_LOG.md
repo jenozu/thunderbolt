@@ -11,4 +11,10 @@
 | D-006 | 2026-12-16 | Add parallel innovation track and optional technical portfolio case study | Owner-approved goal: learn by customizing Thunderbolt for daily AI use and showcasing product/engineering creativity to Nat. Original curriculum and portfolio remain intact. |
 | D-007 | 2026-12-16 | Prioritize split-screen chats and parent-child threads | Proposed first MVP; validate source/license/build and context boundaries before committing implementation scope. |
 
+| D-008 | 2026-12-16 | Maintain a project-first workspace with Voyages/Master Harness adapters | Owner-endorsed direction; reuse candidate modules, preserve authoritative project files, no wholesale repository merge. Implementation deferred. |
+| D-009 | 2026-12-16 | Ideas Lab is a separate read-only catalog | Owner approved separate navigation; GitHub idea register remains canonical, proposals do not count as learning or implementation completion. |
+| D-010 | 2026-12-16 | Preserve export portability, weighted progress, stable task/session naming and human-controlled orchestration | Owner requested these features; proposed technical defaults remain subject to validation. Manual naming usable now. |
+| D-011 | 2026-12-16 | Scope Guardian is advisory; standalone before native integration | Owner requested prototype, preserve draft PR #8; native monitoring and automatic scope mutation are not authorized. |
+| D-012 | 2026-12-16 | Conclude innovation-design workstream; defer additional implementation | Explicit owner direction. D01–D05 and firsthand learning take precedence; H0 is next only when reopened. No merge of other workstreams. |
+
 Record subsequent decisions with date, rationale and whether owner-approved, proposed or pending.

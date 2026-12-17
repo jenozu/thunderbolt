@@ -27,7 +27,10 @@ Merged to `main` via [PR #1](https://github.com/jenozu/thunderbolt/pull/1), incl
 [Custom workspace specification](CUSTOM_WORKSPACE_SPEC.md) records the owner's expanded direction: reuse Voyages roadmap logic and Master Harness policies, task-linked side-by-side sessions with a pinned orchestrator, multi-monitor windows, cross-provider handoffs and verified weighted progress. Documentation only; upstream compatibility, implementation, provider access and tests remain pending. Existing Learning Hub and original portfolio scope unchanged.
 
 ## Scope Guardian (2026-12-16)
-[Scope Guardian I12](SCOPE_GUARDIAN_SPEC.md) is documented and registered in Ideas Lab. Standalone implementation and native integration remain pending; no actual guardian agent has been built.
+[Scope Guardian I12](SCOPE_GUARDIAN_SPEC.md) is documented and registered in Ideas Lab. An isolated standalone prototype exists in [draft PR #8](https://github.com/jenozu/thunderbolt/pull/8), separate from main. Acceptance of that prototype and native integration remain open; the Learning Hub only displays its concept.
 
 ## Structured conversation naming (2026-12-16)
 I13 captures the owner's requirement for meaningful phase/task titles, stable conversation references and reliable retrieval. The [manual naming standard and future integration specification](CONVERSATION_NAMING_SPEC.md) is available now; native naming/search integration remains pending.
+
+## Innovation workstream closure (2026-12-16)
+Owner requested consolidation without new implementation. W05/W09–W11 are checkpointed: all I01–I13 are retained and individually described in [Ideas Lab source](PRODUCT_IDEAS.md), with full technical specifications and next-phase gates linked from [innovation backlog](INNOVATION_BACKLOG.md). W07 prototype remains with its assigned agent in draft PR #8. No PR merges or application implementation in this checkpoint. H0 architecture/licensing/session/auth/attachment feasibility is the next innovation phase only upon explicit reopening; H1 remains the first engineering candidate. Resume original Phase 1/Session 1, then Session 2, D01 and D02 per Project Focus. Manual conversation naming can be used now. No educational or implementation completion inferred.
