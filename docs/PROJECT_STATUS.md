@@ -1,5 +1,7 @@
 # Project status — 2026-12-16
 
+**Current focus:** [Portfolio-first priorities and workstream register](PROJECT_FOCUS.md). Phase 1 firsthand learning and D01–D05 take precedence over optional tooling and innovation.
+
 ## Checkpoint
 Phase 0 foundation established. Phase 1 discovery is next. The repository was verified private and initially contained only a minimal README.
 
