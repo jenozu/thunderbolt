@@ -44,7 +44,7 @@ export function loadWordBank(base,sessions){
   if(t.legacy)legacyUsed.add(t.term);
   ensure(!t.source||/^https:\/\//.test(t.source),'Invalid word bank source');
   const needles=[t.term,t.expansion].filter(Boolean);
-  const matches=lessons.filter(l=>needles.some(n=>{const escaped=n.replace(/[.*+?^${}()|[\]\\]/g,'\\export function loadContent(base=root,out=null){');return new RegExp('(^|[^a-z0-9])'+escaped+'(?=$|[^a-z0-9])','i').test(l.title+' '+l.text);}));
+  const matches=lessons.filter(l=>needles.some(n=>{const escaped=n.replace(/[.*+?^$()|[\]\\]/g,'\\$&').replace(/[{}]/g,'\\$&');return new RegExp('(^|[^a-z0-9])'+escaped+'(?=$|[^a-z0-9])',n===n.toUpperCase()?'':'i').test(l.title+' '+l.text);}));
   return {...t,definition,lessons:matches.map(l=>({id:l.id,title:l.title}))};
  });
  for(const term of legacy.keys())if(term!=='Term'&&term!=='---')ensure(legacyUsed.has(term),'Legacy glossary term not mapped: '+term);
