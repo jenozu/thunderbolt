@@ -1,0 +1,26 @@
+{
+  "id": "session-09",
+  "title": "Professional portfolio development",
+  "phase": "Phase 6 — Portfolio",
+  "description": "Organize personally completed D01–D05 and prepare a credible contribution plan.",
+  "order": 9,
+  "minutes": 120,
+  "modules": [
+    {
+      "id": "module-01",
+      "title": "Evidence-backed case studies",
+      "order": 1,
+      "minutes": 55,
+      "status": "available",
+      "file": "01-evidence-backed-case-studies.md"
+    },
+    {
+      "id": "module-02",
+      "title": "Contribution plan and self-assessment",
+      "order": 2,
+      "minutes": 65,
+      "status": "available",
+      "file": "02-contribution-plan-and-self-assessment.md"
+    }
+  ]
+}

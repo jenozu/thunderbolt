@@ -1,0 +1,51 @@
+{
+  "id": "track-b",
+  "title": "Optional Track B — Product innovation and engineering",
+  "phase": "Optional extension — independent of Sessions 1–10",
+  "description": "Study upstream architecture and plan independent improvements; no implementation. Includes a glossary for either track. Optional progress does not affect core completion.",
+  "order": 11,
+  "minutes": 310,
+  "optional": true,
+  "modules": [
+    {
+      "id": "module-01",
+      "title": "Source, licensing and architecture",
+      "order": 1,
+      "minutes": 70,
+      "status": "available",
+      "file": "01-source-licensing-and-architecture.md"
+    },
+    {
+      "id": "module-02",
+      "title": "Conversation runtime and context",
+      "order": 2,
+      "minutes": 65,
+      "status": "available",
+      "file": "02-conversation-runtime-and-context.md"
+    },
+    {
+      "id": "module-03",
+      "title": "Product requirements and split-screen prototype",
+      "order": 3,
+      "minutes": 75,
+      "status": "available",
+      "file": "03-product-requirements-and-split-screen-prototype.md"
+    },
+    {
+      "id": "module-04",
+      "title": "Threading, validation and contribution",
+      "order": 4,
+      "minutes": 80,
+      "status": "available",
+      "file": "04-threading-validation-and-contribution.md"
+    },
+    {
+      "id": "module-05",
+      "title": "Reference library and glossary",
+      "order": 5,
+      "minutes": 20,
+      "status": "available",
+      "file": "05-reference-library-and-glossary.md"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "session-02",
+  "title": "Hands-on testing",
+  "phase": "Phase 1 — Product discovery",
+  "description": "Build an evidence trail using a supported client and synthetic data. No paid calls or live business information.",
+  "order": 2,
+  "minutes": 120,
+  "modules": [
+    {
+      "id": "module-01",
+      "title": "Setup and model routes",
+      "order": 1,
+      "minutes": 60,
+      "status": "available",
+      "file": "01-setup-and-model-routes.md"
+    },
+    {
+      "id": "module-02",
+      "title": "Integrations and evidence",
+      "order": 2,
+      "minutes": 60,
+      "status": "available",
+      "file": "02-integrations-and-evidence.md"
+    }
+  ]
+}
