@@ -106,7 +106,10 @@ with sync_playwright() as p:
             expect(page.get_by_role("heading", name="Structured conversation naming and retrieval", exact=True)).to_be_visible()
             expect(page.get_by_role("link", name="Read source specification")).to_have_attribute("href", "https://github.com/jenozu/thunderbolt/blob/main/docs/CONVERSATION_NAMING_SPEC.md")
             page.get_by_role("link", name="Back to Ideas Lab").click()
-            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            expect(page.get_by_role("heading", name="Ideas Lab", exact=True)).to_be_visible()
+            expect(page.locator("#idea-results .idea-row")).to_have_count(idea_count)
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (engine.name, width, "Ideas Lab", page.evaluate("({scroll:document.documentElement.scrollWidth,viewport:innerWidth,items:[...document.querySelectorAll(\"main *\")].filter(e=>e.clientWidth && e.scrollWidth>e.clientWidth+1).slice(0,10).map(e=>[e.tagName,e.className,e.scrollWidth,e.clientWidth])})"))
+            assert page.evaluate("[...document.querySelectorAll(\".idea-copy > .pill\")].every(e=>e.getBoundingClientRect().width<=e.parentElement.getBoundingClientRect().width)")
             page.screenshot(path=str(OUT / f"{engine.name}-{width}-ideas.png"), full_page=True)
             page.goto(BASE + "#library")
             if width <= 820:

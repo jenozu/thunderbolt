@@ -567,3 +567,7 @@ button.danger.quiet:hover{border-color:color-mix(in srgb,var(--red) 50%,transpar
 /* Ideas Lab: compact index, independently navigable details. */
 .ideas-toolbar{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;align-items:end;margin-bottom:16px;max-width:880px}
 .ideas-toolbar>div{min-width:0}.ideas-toolbar select{width:100%;min-height:44px}.idea-list{display:grid;gap:10px;max-width:880px}.idea-row{display:flex;align-items:center;justify-content:space-between;gap:16px;text-decoration:none;color:var(--text);min-width:0;padding:18px}.idea-row:hover{border-color:var(--accent)}.idea-copy{min-width:0;overflow-wrap:anywhere}.idea-meta{font-size:12px;color:var(--muted);margin-bottom:5px}.idea-row h2{font-size:17px;line-height:1.35;margin:0 0 6px}.idea-row p{font-size:14px;color:var(--muted);margin:0 0 10px}.idea-row>.i{flex-shrink:0}.idea-count,.idea-source{font-size:13px}.idea-detail .prose{overflow-wrap:anywhere}.idea-detail .prose li input{vertical-align:middle}@media(max-width:600px){.ideas-toolbar{grid-template-columns:minmax(0,1fr);gap:12px}.idea-row{padding:14px}.idea-row h2{font-size:16px}}
+
+/* Ideas Lab status copy is authored in the register and may exceed a mobile row.
+   Wrap the status itself, retaining every word and the shared pill style elsewhere. */
+.idea-copy>.pill{display:inline-block;max-width:100%;white-space:normal;overflow-wrap:anywhere}
