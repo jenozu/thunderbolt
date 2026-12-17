@@ -140,3 +140,6 @@ No code has been modified by this specification, and no feasibility claim consti
 
 ## 10. Scope Guardian (I12)
 Optional advisory component for release alignment, idea triage, sustained drift detection, focus modes and next-task suggestions. The owner approves scope changes; the orchestrator executes. Standalone engine first, native event integration later. See [Scope Guardian specification](SCOPE_GUARDIAN_SPEC.md).
+
+## 11. Structured conversation naming and retrieval (I13)
+Use canonical task IDs and descriptive phase/task names at assignment creation; stable conversation identity remains independent of titles. Group by named phases, link multiple role sessions to tasks, retain aliases, support exact-ID-first search and authorized text retrieval, and export portable references. Include this metadata in task-linked workspace design and agent handoff contracts. See [naming and retrieval specification](CONVERSATION_NAMING_SPEC.md).

@@ -82,7 +82,7 @@ with sync_playwright() as p:
                 page.get_by_role("link", name="Ideas Lab", exact=True).click()
                 page.keyboard.press("Escape")
             idea_count = page.evaluate("async () => (await import('/content.js')).default.ideas.length")
-            assert idea_count >= 12
+            assert idea_count >= 13
             expect(page.locator("#idea-results .idea-row")).to_have_count(idea_count)
             page.get_by_label("Search ideas").fill("I11")
             expect(page.locator("#idea-results .idea-row")).to_have_count(1)
@@ -100,6 +100,11 @@ with sync_playwright() as p:
             page.get_by_role("link", name="I12", exact=False).click()
             expect(page.get_by_role("heading", name="Scope Guardian and intelligent idea prioritization", exact=True)).to_be_visible()
             expect(page.get_by_role("link", name="Read source specification")).to_have_attribute("href", "https://github.com/jenozu/thunderbolt/blob/main/docs/SCOPE_GUARDIAN_SPEC.md")
+            page.get_by_role("link", name="Back to Ideas Lab").click()
+            page.get_by_label("Search ideas").fill("I13")
+            page.get_by_role("link", name="I13", exact=False).click()
+            expect(page.get_by_role("heading", name="Structured conversation naming and retrieval", exact=True)).to_be_visible()
+            expect(page.get_by_role("link", name="Read source specification")).to_have_attribute("href", "https://github.com/jenozu/thunderbolt/blob/main/docs/CONVERSATION_NAMING_SPEC.md")
             page.get_by_role("link", name="Back to Ideas Lab").click()
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
             page.screenshot(path=str(OUT / f"{engine.name}-{width}-ideas.png"), full_page=True)

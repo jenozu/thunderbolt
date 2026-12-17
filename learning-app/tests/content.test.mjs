@@ -11,3 +11,5 @@ test('Ideas Lab loads canonical ideas without modifying curriculum',()=>{const c
 test('idea register rejects duplicates and missing rows',()=>{const row='| I01 | Idea | Summary | Proposed |';const h='## Ideas from the workspace design conversation\n';assert.throws(()=>parseIdeas(h+row+'\n'+row));assert.throws(()=>parseIdeas(h));assert.equal(parseIdeas(h+row)[0].id,'I01');});
 
 test('Scope Guardian has a dedicated proposed idea detail',()=>{const i=loadContent().ideas.find(x=>x.id==='I12');assert.ok(i);assert.equal(i.category,'Project management');assert.match(i.body,/Brainstorming/);assert.match(i.body,/SCOPE_GUARDIAN_SPEC.md/);});
+
+test('Conversation naming has canonical idea detail and source specification',()=>{const i=loadContent().ideas.find(x=>x.id==='I13');assert.ok(i);assert.equal(i.category,'Workspace');assert.match(i.body,/A04/);assert.match(i.body,/CONVERSATION_NAMING_SPEC.md/);});

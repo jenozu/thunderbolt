@@ -23,10 +23,11 @@ Related: [Innovation backlog](INNOVATION_BACKLOG.md) · [Custom workspace specif
 | I09 | Clickable task-linked conversations | Click A04/B08-like task bars to open an associated conversation on the right of the pinned orchestrator, or detach to a second monitor; retain session history and task identity. | Proposed |
 | I10 | Weighted progress and telemetry | Show project, phase, task and sidebar bars, raw counts, each task's percentage-point contribution, verified credit, scope-aware history and activity. | Proposed |
 | I11 | Conversation portability and export | Download actual readable chat content as TXT, Markdown or PDF, with or without attachments; avoid dependency on inaccessible share URLs. | Owner-requested; future implementation |
-
 | I12 | Scope Guardian and intelligent idea prioritization | Detect sustained project drift, evaluate new ideas against release goals and preserve future opportunities without suppressing creativity. | Owner-requested; implementation planned |
 
-I01–I10 are detailed in the [workspace specification](CUSTOM_WORKSPACE_SPEC.md). I11 and I12 are described below. All entries are proposed independent improvements, not verified upstream omissions or shipping claims. The owner described friction based on personal experience; investigate existing Thunderbolt capabilities before building.
+| I13 | Structured conversation naming and retrieval | Name agent chats using canonical phase/task IDs, group by named phase, retain stable references and find past work reliably through indexed metadata and accessible text. | Owner-requested; proposed |
+
+I01–I10 are detailed in the [workspace specification](CUSTOM_WORKSPACE_SPEC.md). I11–I13 are described below. All entries are proposed independent improvements, not verified upstream omissions or shipping claims. The owner described friction based on personal experience; investigate existing Thunderbolt capabilities before building.
 
 ## I11 — Conversation portability and export
 
@@ -90,6 +91,18 @@ Evaluate new ideas against goals, urgency, user value, effort, dependencies, ris
 ### Implementation
 
 Start with a standalone local engine, CLI/demo, synthetic scenarios and read-only Master Harness adapters. Integrate with native Thunderbolt sessions later when supported interfaces exist. See the [Scope Guardian specification](SCOPE_GUARDIAN_SPEC.md) for requirements and acceptance criteria.
+
+## I13 — Structured conversation naming and retrieval
+
+### Motivation
+
+Long histories and generic titles make past conversations difficult to find. Use named phases and stable task IDs as a foundational navigation and reference system.
+
+### Proposed experience
+
+Automatically suggest titles such as A04 — Contextual Runtime or B08 — Windows Acceptance when assigning work. Keep the coordinator pinned, group conversations by named phase and task, and link reviews and fixes to their original assignment. Search exact IDs, titles, aliases, metadata and authorized transcript text. Preserve stable conversation references even when titles change. Reuse the original roadmap IDs rather than inventing a second scheme.
+
+Read the [Conversation Naming & Retrieval specification](CONVERSATION_NAMING_SPEC.md) for the manual naming standard, agent instruction, search design and acceptance criteria.
 
 ## Learning Hub integration — owner-approved Ideas Lab
 

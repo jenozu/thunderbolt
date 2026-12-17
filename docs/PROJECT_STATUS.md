@@ -26,3 +26,6 @@ Merged to `main` via [PR #1](https://github.com/jenozu/thunderbolt/pull/1), incl
 
 ## Scope Guardian (2026-12-16)
 [Scope Guardian I12](SCOPE_GUARDIAN_SPEC.md) is documented and registered in Ideas Lab. Standalone implementation and native integration remain pending; no actual guardian agent has been built.
+
+## Structured conversation naming (2026-12-16)
+I13 captures the owner's requirement for meaningful phase/task titles, stable conversation references and reliable retrieval. The [manual naming standard and future integration specification](CONVERSATION_NAMING_SPEC.md) is available now; native naming/search integration remains pending.

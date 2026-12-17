@@ -86,4 +86,7 @@ Status: Phase 0 complete for repository foundation; Phase 1 ready. All remaining
 - [ ] I3.06 Build and verify standalone Scope Guardian engine and demo.
 - [ ] I3.07 Integrate with verified native Thunderbolt task/session interfaces.
 
+- [x] I0.09 Document I13 phase/task naming and retrieval standard in [specification](CONVERSATION_NAMING_SPEC.md).
+- [ ] I3.08 Implement structured conversation identity, naming and phase grouping with task-linked sessions; verify search, aliases and portable references.
+
 Track B does not block original D01–D05 acceptance or initial presentation.
