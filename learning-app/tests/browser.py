@@ -204,6 +204,27 @@ with sync_playwright() as p:
             expect(page.locator(".studio-figure svg")).to_have_count(5)
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
             page.screenshot(path=str(OUT / f"{engine.name}-{width}-studio-visuals.png"), full_page=True)
+            # Publisher remains manual: no credentials or platform request.
+            page.goto(BASE + "#studio/publisher")
+            expect(page.get_by_role("heading", name="Publisher", exact=True)).to_be_visible()
+            page.get_by_role("button", name="Create post", exact=True).first.click()
+            page.get_by_label("Internal title").fill("Synthetic social post")
+            page.get_by_label("Post text / caption").fill("A private educational test")
+            page.get_by_label("Proposed publication time (device local)").fill("2099-01-10T09:00")
+            page.get_by_role("button", name="Save changes", exact=True).click()
+            page.once("dialog", lambda dialog: dialog.accept())
+            page.get_by_role("button", name="Approve post", exact=True).click()
+            page.once("dialog", lambda dialog: dialog.accept())
+            page.get_by_role("button", name="Schedule manual reminder", exact=True).click()
+            expect(page.get_by_role("heading", name="Synthetic social post", exact=True)).to_be_visible()
+            page.reload()
+            expect(page.get_by_text("LinkedIn · Scheduled manually", exact=True)).to_be_visible()
+            page.goto(BASE + "#studio/publisher")
+            expect(page.get_by_role("link", name="Synthetic social post", exact=True)).to_be_visible()
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            with page.expect_download():
+                page.get_by_role("button", name="Export calendar reminders").click()
+            page.screenshot(path=str(OUT / f"{engine.name}-{width}-studio-publisher.png"), full_page=True)
             page.goto(BASE + "#studio/data")
             with page.expect_download() as studio_download:
                 page.get_by_role("button", name="Export Studio JSON").click()
@@ -211,9 +232,11 @@ with sync_playwright() as p:
             page.once("dialog", lambda dialog: dialog.accept())
             page.get_by_role("button", name="Reset Studio data").click()
             assert page.evaluate("JSON.parse(localStorage.getItem('thunderbolt-studio-v1')).drafts.length") == 0
+            assert page.evaluate("JSON.parse(localStorage.getItem('thunderbolt-studio-v1')).posts.length") == 0
             page.once("dialog", lambda dialog: dialog.accept())
             page.get_by_label("Import Studio JSON or a draft JSON").set_input_files(str(studio_backup))
             page.wait_for_function("JSON.parse(localStorage.getItem('thunderbolt-studio-v1')).drafts.length === 1")
+            assert page.evaluate("JSON.parse(localStorage.getItem('thunderbolt-studio-v1')).posts.length") == 1
             assert page.evaluate("JSON.parse(localStorage.getItem('thunderbolt-learning-v1')).notes.length") == 1
             page.goto(BASE + "#library")
             page.keyboard.press("Tab")
