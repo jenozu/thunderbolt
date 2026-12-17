@@ -96,6 +96,13 @@ with sync_playwright() as p:
                         page.goto(BASE + "#lesson/" + lesson["id"])
                         expect(page.get_by_role("heading", name=lesson["title"], exact=True)).to_be_visible()
                         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (engine.name, width, lesson["id"])
+                        # Optional discussion diagrams are intentionally collapsed by default.
+                        # Exercise the actual disclosure control before checking all images.
+                        discussion = page.locator("main details.discussion")
+                        if discussion.count():
+                            expect(discussion).not_to_have_attribute("open", "")
+                            discussion.locator("summary").click()
+                            expect(discussion).to_have_attribute("open", "")
                         for image in page.locator("main img").all():
                             image.scroll_into_view_if_needed()
                             expect(image).to_be_visible()
