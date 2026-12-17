@@ -23,11 +23,71 @@ Related: [Innovation backlog](INNOVATION_BACKLOG.md) · [Custom workspace specif
 | I09 | Clickable task-linked conversations | Click A04/B08-like task bars to open an associated conversation on the right of the pinned orchestrator, or detach to a second monitor; retain session history and task identity. | Proposed |
 | I10 | Weighted progress and telemetry | Show project, phase, task and sidebar bars, raw counts, each task's percentage-point contribution, verified credit, scope-aware history and activity. | Proposed |
 | I11 | Conversation portability and export | Download actual readable chat content as TXT, Markdown or PDF, with or without attachments; avoid dependency on inaccessible share URLs. | Owner-requested; future implementation |
-| I12 | Scope Guardian and intelligent idea prioritization | Detect sustained project drift, evaluate new ideas against release goals and preserve future opportunities without suppressing creativity. | Owner-requested; implementation planned |
+| I12 | Scope Guardian and intelligent idea prioritization | Detect sustained project drift, evaluate new ideas against release goals and preserve future opportunities without suppressing creativity. | Standalone draft PR #8; native integration deferred |
 
-| I13 | Structured conversation naming and retrieval | Name agent chats using canonical phase/task IDs, group by named phase, retain stable references and find past work reliably through indexed metadata and accessible text. | Owner-requested; proposed |
+| I13 | Structured conversation naming and retrieval | Name agent chats using canonical phase/task IDs, group by named phase, retain stable references and find past work reliably through indexed metadata and accessible text. | Manual standard available; native implementation deferred |
 
-I01–I10 are detailed in the [workspace specification](CUSTOM_WORKSPACE_SPEC.md). I11–I13 are described below. All entries are proposed independent improvements, not verified upstream omissions or shipping claims. The owner described friction based on personal experience; investigate existing Thunderbolt capabilities before building.
+All thirteen ideas have individual detail sections below. The [workspace specification](CUSTOM_WORKSPACE_SPEC.md) is the detailed engineering design; the [innovation backlog](INNOVATION_BACKLOG.md) holds priority and restart gates. As of the 2026-12-16 workstream closure, W05 is maintenance/capture only and W09–W11 implementation is deferred under [Project Focus](PROJECT_FOCUS.md). All entries are proposed independent improvements, not verified upstream omissions or shipping claims. The owner described friction based on personal experience; investigate existing Thunderbolt capabilities before building.
+
+## I01 — Split-screen conversations and tabs
+
+Keep the master coordinator pinned while opening a worker conversation beside it. Each pane has independent drafts, scroll state, message streaming, cancellation and errors. Allow resize, pin, reorder and close without deleting sessions. A usable single-pane fallback and restart recovery are part of the first proposed demonstrator.
+
+**Target:** H1, after H0 architecture and local baseline validation. See [workspace specification](CUSTOM_WORKSPACE_SPEC.md) and [first demonstrator acceptance criteria](INNOVATION_BACKLOG.md).
+
+## I02 — Parent-child threads
+
+Start a named child from an explicit parent message and retain stable parent/message identity, independent subsequent history and a scoped context snapshot. Keep exploration separate from the main conversation. Do not silently inherit unrelated context or automatically merge histories.
+
+**Target:** H1 with I01. See [workspace specification](CUSTOM_WORKSPACE_SPEC.md).
+
+## I03 — Context inheritance and reporting
+
+Allow an explicitly selected context snapshot and a reviewed report-to-parent action. Preserve source thread, relevant message references and evidence; do not overwrite earlier messages. The owner reviews what crosses provider or project boundaries.
+
+**Target:** H1 follow-up and H5 handoff proof. See [workspace specification](CUSTOM_WORKSPACE_SPEC.md).
+
+## I04 — Transparent project memory
+
+Make project goals, decisions, evidence, approved scope and selected context visible and traceable. Resume from authoritative project files and durable session links, not AI recollection alone. Keep one canonical task source per project and separate projects/providers.
+
+**Target:** H2 read model, later persistence and integration. See [workspace specification](CUSTOM_WORKSPACE_SPEC.md).
+
+## I05 — Cross-provider agent orchestration
+
+Replace manual copying between coordinator and worker with a bounded assignment/report exchange. Route through supported provider adapters (candidate ACP transport; MCP for tools/resources, not a complete orchestration engine). A first proof uses two supported agents, one task and one returned report; keep manual or assisted approval, provenance, isolated branches, budget/turn/time limits, cancellation and loop prevention. No automatic merge or assumption of consumer chat access or transferable subscriptions.
+
+**Target:** H5 after verified sessions and task linkage; H6 adapts Master Harness policies. See [workspace specification](CUSTOM_WORKSPACE_SPEC.md).
+
+## I06 — Project-first command centre
+
+Show named phases, task dependencies, ready/active/blocked/review states, approvals, decisions and evidence rather than requiring endless chat scrolling. Reuse candidate Voyages checklist logic and Master Harness task contracts through adapters, not a wholesale merge. The treasure-map visual is optional; initially use a simple read-only dashboard with explicit source revision and freshness.
+
+**Target:** H2 after H0 and stable task identity. See [workspace specification](CUSTOM_WORKSPACE_SPEC.md).
+
+## I07 — Reusable workflows
+
+Capture versioned, user-approved assignment, build, independent review, deterministic checks and handoff patterns. Preserve human gates, default-branch policy and least privilege. Autonomous execution is optional, bounded and explicitly approved; no paid services without permission.
+
+**Target:** H6–H7, after the simple H5 handoff demonstration. See [workspace specification](CUSTOM_WORKSPACE_SPEC.md).
+
+## I08 — Custom UI
+
+Use a calm, accessible desktop workspace with keyboard navigation, clear labels, sensible panel sizes and optional visual identity. Prioritize functionality and avoid adding unrelated controls to the Learning Hub.
+
+**Target:** incremental alongside approved workspace stages, not a separate active redesign. See [workspace specification](CUSTOM_WORKSPACE_SPEC.md).
+
+## I09 — Clickable task-linked conversations
+
+Select a roadmap task to open its existing session beside the coordinator, or explicitly create/link one if absent. Support role-specific sessions, tab persistence, a stable task/session binding and future detachable windows for dual monitors. Closing a pane is not deletion; opening the same task does not create duplicate sessions or dispatch work.
+
+**Target:** H2/H4, with I13 identity foundations in H1. See [workspace specification](CUSTOM_WORKSPACE_SPEC.md) and [conversation naming standard](CONVERSATION_NAMING_SPEC.md).
+
+## I10 — Weighted progress and telemetry
+
+Show raw task counts and separately calculated weighted completion at project, phase and task levels. Expose each task's maximum and earned percentage-point contribution, verified evidence, reopening and revision-aware history. No double counting parent/child tasks or credit from AI claims alone. Complexity is a possible estimate input, not measured effort. Show scope changes separately from completed work.
+
+**Target:** H3 after the H2 canonical read model. See [workspace specification](CUSTOM_WORKSPACE_SPEC.md).
 
 ## I11 — Conversation portability and export
 
@@ -111,6 +171,12 @@ The Learning Hub is for studying Thunderbolt; the ideas register is for future p
 Recommended approach: a single secondary navigation link labelled Ideas Lab (or Innovation), leading to its own compact page with a searchable list of short idea cards/rows, tags (Workspace, Orchestration, Progress, Portability), status and optional priority. Clicking an entry opens detail in a separate view or collapsible panel; link the canonical repository specification and related lessons only where useful. No additional dashboards or idea cards on the learning homepage by default. Keep learning and innovation progress separate. Start read-only and GitHub-backed; the repository remains the source of truth, with one record per ID. Use explicit metadata and build validation if the list is later rendered in the protected Learning Hub. Ensure private deployment protection still covers any new route and data asset. Do not add a second database, editing UI or public feed for the first version.
 
 Alternative: one lightweight link under an existing Resources/More area that opens this GitHub document, requiring no new app route. Owner selected the dedicated Ideas Lab page on 2026-12-16. The implementation is read-only, generated from this register; detailed workspace specifications remain linked. No underlying proposed feature is implemented by displaying its idea.
+
+## Workstream checkpoint — 2026-12-16
+
+The owner approved closure of the innovation-design workstream for now. This read-only Ideas Lab is an index of proposed opportunities, not a new implementation queue. Preserve the standalone Scope Guardian prototype on [draft PR #8](https://github.com/jenozu/thunderbolt/pull/8) under its separate workstream; native integration is deferred. Use the manual conversation naming standard immediately. No new workspace implementation is authorized.
+
+When the owner reopens Track B, start with H0 architecture, license, session storage/attachment boundaries, window lifecycle, supported provider authentication and reproducible isolated baseline. H1 (split panes, child threads and stable naming/session identity) is the first implementation candidate only after H0 is accepted. Export (I11), task-linked navigation, orchestration and later enhancements remain separate gated work. See the [backlog restart plan](INNOVATION_BACKLOG.md) and [portfolio-first focus](PROJECT_FOCUS.md).
 
 ## New idea intake
 

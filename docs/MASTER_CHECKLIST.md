@@ -91,4 +91,6 @@ Status: Phase 0 complete for repository foundation; Phase 1 ready. All remaining
 - [x] I0.09 Document I13 phase/task naming and retrieval standard in [specification](CONVERSATION_NAMING_SPEC.md).
 - [ ] I3.08 Implement structured conversation identity, naming and phase grouping with task-linked sessions; verify search, aliases and portable references.
 
+- [x] I0.10 Consolidate I01–I13 idea details, decisions and deferred restart gates in [Ideas Lab source](PRODUCT_IDEAS.md) and [innovation backlog](INNOVATION_BACKLOG.md); documentation-only closure.
+
 Track B does not block original D01–D05 acceptance or initial presentation.
