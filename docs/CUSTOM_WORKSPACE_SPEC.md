@@ -143,3 +143,6 @@ Optional advisory component for release alignment, idea triage, sustained drift 
 
 ## 11. Structured conversation naming and retrieval (I13)
 Use canonical task IDs and descriptive phase/task names at assignment creation; stable conversation identity remains independent of titles. Group by named phases, link multiple role sessions to tasks, retain aliases, support exact-ID-first search and authorized text retrieval, and export portable references. Include this metadata in task-linked workspace design and agent handoff contracts. See [naming and retrieval specification](CONVERSATION_NAMING_SPEC.md).
+
+## 12. Closure and resumption gate (2026-12-16)
+This specification is preserved, not authorized for implementation. [Project Focus](PROJECT_FOCUS.md) prioritizes D01–D05 and firsthand study. [Innovation backlog](INNOVATION_BACKLOG.md) is the consolidated restart plan: H0 upstream/license/build/session/auth/attachment review first when explicitly reopened; H1 split panes and parent-child linkage with I13 stable conversation identity from outset. I11 [portable export](PRODUCT_IDEAS.md) remains a separately gated increment; H5 cross-agent exchange follows task/session foundations. I12 standalone prototype is preserved in draft PR #8, with native integration deferred. No changes to existing source, other agents' branches, or release scope are implied.
