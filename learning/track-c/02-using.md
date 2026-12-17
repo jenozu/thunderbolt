@@ -1,5 +1,35 @@
 # Module 2 — Using Thunderbolt
 
+## Lesson 2.1 — Navigate the workspace by responsibility
+### Source and verification
+[Overview](https://www.thunderbolt.io/docs/using/); reviewed 2026-12-16; live unversioned documentation. Foundational. Desk review; no firsthand tests. Related: [official index](https://www.thunderbolt.io/docs/) and earlier lessons in this category.
+### Learning objectives
+- Explain the relevant components, responsibilities and practical trade-offs.
+- Recognize configuration-dependent behavior and identify evidence needed for verification.
+### Technical explanation
+A conversation remembers its selected agent and, for the native assistant, its model. Projects group conversations and durable instructions; skills supply reusable instructions; connections expose additional tools. The Using overview distinguishes these controls from one another and documents follow-ups rather than editing a sent message or regenerating a successful response.
+### Practical investigation (conceptual)
+For a fake order-entry workflow, choose the appropriate surface for standing instructions, one-off conversation, reusable formatting, and external lookup. Explain why a project is not itself a tool. Prerequisite: read the linked source and the earlier foundation lessons if unfamiliar. Expected observation: a reasoned model with explicit assumptions. Verify each product-specific claim against the source and record any mismatch as unknown. No paid infrastructure, real data or credentials.
+### Knowledge check
+Which settings affect the built-in assistant only, and why might they not affect an external agent?
+### Educational content opportunity
+Develop a technical explainer based on the synthetic scenario, separating documented behavior from general principles and any later hands-on evidence.
+
+## Lesson 2.2 — Chat context, attachments and model switching
+### Source and verification
+[Chat](https://www.thunderbolt.io/docs/using/chat/); reviewed 2026-12-16; live unversioned documentation. Foundational. Desk review; no firsthand tests. Related: [official index](https://www.thunderbolt.io/docs/) and earlier lessons in this category.
+### Learning objectives
+- Explain the relevant components, responsibilities and practical trade-offs.
+- Recognize configuration-dependent behavior and identify evidence needed for verification.
+### Technical explanation
+The Chat page describes per-conversation model/agent selection, history shared on switching agents, and client-side document extraction. For scans without a text layer, the documented extraction path lacks OCR. Older attached documents are represented by extracted text rather than retransmitting original bytes each time. File handling varies by capability; a provider or agent still receives input. Chat says data exports include attachments; FAQ says they do not. Treat export behavior as unresolved until tested on a pinned version.
+### Practical investigation (conceptual)
+Create two harmless text files and a pretend scanned PDF. Predict what information the assistant could access, then plan a test using a personal instance only. Record results yourself; never use customer documents. Prerequisite: read the linked source and the earlier foundation lessons if unfamiliar. Expected observation: a reasoned model with explicit assumptions. Verify each product-specific claim against the source and record any mismatch as unknown. No paid infrastructure, real data or credentials.
+### Knowledge check
+Why could switching an agent change the privacy boundary even when the chat interface looks unchanged?
+### Educational content opportunity
+Develop a technical explainer based on the synthetic scenario, separating documented behavior from general principles and any later hands-on evidence.
+
 ## Lesson 2.3 — Project instructions and cross-chat context
 ### Source and verification
 [Projects](https://www.thunderbolt.io/docs/using/projects/); accessed 2026-12-16; live documentation, release unknown. Intermediate. Desk research only; not personally tested. Related sources: [Introduction](https://www.thunderbolt.io/docs/), [FAQ](https://www.thunderbolt.io/docs/faq/), [Customize](https://www.thunderbolt.io/docs/customize/), [Connections](https://www.thunderbolt.io/docs/using/connections/), [Requirements](https://www.thunderbolt.io/docs/self-hosting/requirements/). Review exact claims before publication.
@@ -14,6 +44,21 @@ Design a synthetic inventory project with instructions to use fake SKU data. Wri
 Why is project membership insufficient evidence that an assistant read an earlier chat?
 ### Educational opportunity
 Draft an explainer for a technical learner using your synthetic example. Verify behavior firsthand before recording or publishing.
+
+## Lesson 2.4 — Saved memory versus conversation retrieval
+### Source and verification
+[Memory](https://www.thunderbolt.io/docs/using/memory/); reviewed 2026-12-16; live unversioned documentation. Intermediate. Desk review; no firsthand tests. Related: [official index](https://www.thunderbolt.io/docs/) and earlier lessons in this category.
+### Learning objectives
+- Explain the relevant components, responsibilities and practical trade-offs.
+- Recognize configuration-dependent behavior and identify evidence needed for verification.
+### Technical explanation
+The Memory guide distinguishes a compact shared text record from searching prior conversations. The latter uses the local keyword index rather than semantic similarity; deleted chats are excluded. The settings are independent, and project retrieval has its own scope. A model without tools may receive saved memory but cannot update it or retrieve chats. Compaction can discard details; the guide describes a reviewable manual compact option.
+### Practical investigation (conceptual)
+Invent a preference for fictional metric measurements and an earlier order-number discussion. Specify which belongs in durable memory and which should be retrieved from history. Plan a harmless search with alternate wording. Prerequisite: read the linked source and the earlier foundation lessons if unfamiliar. Expected observation: a reasoned model with explicit assumptions. Verify each product-specific claim against the source and record any mismatch as unknown. No paid infrastructure, real data or credentials.
+### Knowledge check
+Why can a model know a stored preference yet fail to recall a past discussion?
+### Educational content opportunity
+Develop a technical explainer based on the synthetic scenario, separating documented behavior from general principles and any later hands-on evidence.
 
 ## Lesson 2.5 — Reusable instructions and skill discovery
 ### Source and verification
@@ -48,6 +93,36 @@ Draft an explainer for a technical learner using your synthetic example. Verify 
 ![Conceptual MCP tool and ACP agent routes](../../assets/diagrams/doc-mcp-acp.svg)
 General conceptual explanation, with Thunderbolt-specific route distinctions from Connections. Not a verified source-code architecture.
 
+## Lesson 2.7 — Local indexing and command discovery
+### Source and verification
+[Search and the Command Palette](https://www.thunderbolt.io/docs/using/search/); reviewed 2026-12-16; live unversioned documentation. Foundational. Desk review; no firsthand tests. Related: [official index](https://www.thunderbolt.io/docs/) and earlier lessons in this category.
+### Learning objectives
+- Explain the relevant components, responsibilities and practical trade-offs.
+- Recognize configuration-dependent behavior and identify evidence needed for verification.
+### Technical explanation
+The documented palette searches local indexed content and runs navigation commands. It ranks titles above matching body text, and matches terms rather than embedding similarity. It excludes credentials but indexes connection URLs, so placing secrets in URLs is unsafe. It finds only records present on that device and does not index attachments or tool results.
+### Practical investigation (conceptual)
+Create a paper index of three fake shipment chats. Compare a prefix query, a paraphrase, and a query containing two terms. Explain how incomplete sync affects the result set. Prerequisite: read the linked source and the earlier foundation lessons if unfamiliar. Expected observation: a reasoned model with explicit assumptions. Verify each product-specific claim against the source and record any mismatch as unknown. No paid infrastructure, real data or credentials.
+### Knowledge check
+What is the difference between a search failing to match and the underlying record being absent?
+### Educational content opportunity
+Develop a technical explainer based on the synthetic scenario, separating documented behavior from general principles and any later hands-on evidence.
+
+## Lesson 2.8 — Speech-to-text, inference and text-to-speech
+### Source and verification
+[Voice](https://www.thunderbolt.io/docs/using/voice/); reviewed 2026-12-16; live unversioned documentation. Intermediate. Desk review; no firsthand tests. Related: [official index](https://www.thunderbolt.io/docs/) and earlier lessons in this category.
+### Learning objectives
+- Explain the relevant components, responsibilities and practical trade-offs.
+- Recognize configuration-dependent behavior and identify evidence needed for verification.
+### Technical explanation
+Voice has distinct speech transcription, ordinary chat inference, and speech synthesis stages. The guide describes a clip sent after an utterance, cancellation when the speaker interrupts, and separate custom speech-provider settings as a preview. The default speech service needs the relevant backend provider configuration. A custom endpoint has its own network, browser security and credential boundaries.
+### Practical investigation (conceptual)
+Diagram a hypothetical spoken request to summarize a fake order list. Mark the audio, transcript and spoken response as different data types. Predict how a failed speech endpoint differs from a failed chat model. Prerequisite: read the linked source and the earlier foundation lessons if unfamiliar. Expected observation: a reasoned model with explicit assumptions. Verify each product-specific claim against the source and record any mismatch as unknown. No paid infrastructure, real data or credentials.
+### Knowledge check
+Why might typed chat work while voice fails, even when both use the same selected chat model?
+### Educational content opportunity
+Develop a technical explainer based on the synthetic scenario, separating documented behavior from general principles and any later hands-on evidence.
+
 ## Lesson 2.9 — Device-first storage and synchronization
 ### Source and verification
 [Apps and Sync](https://www.thunderbolt.io/docs/using/apps-and-sync/); accessed 2026-12-16; live documentation, release unknown. Advanced. Desk research only; not personally tested. Related sources: [Introduction](https://www.thunderbolt.io/docs/), [FAQ](https://www.thunderbolt.io/docs/faq/), [Customize](https://www.thunderbolt.io/docs/customize/), [Connections](https://www.thunderbolt.io/docs/using/connections/), [Requirements](https://www.thunderbolt.io/docs/self-hosting/requirements/). Review exact claims before publication.
@@ -62,6 +137,21 @@ Sketch two synthetic devices editing a project title while disconnected. Identif
 Why does successful synchronization not prove that a provider never received the prompt?
 ### Educational opportunity
 Draft an explainer for a technical learner using your synthetic example. Verify behavior firsthand before recording or publishing.
+
+## Lesson 2.10 — Embedded browser is a distinct trust boundary
+### Source and verification
+[In-App Browser](https://www.thunderbolt.io/docs/features/webview/); reviewed 2026-12-16; live unversioned documentation. Intermediate. Desk review; no firsthand tests. Related: [official index](https://www.thunderbolt.io/docs/) and earlier lessons in this category.
+### Learning objectives
+- Explain the relevant components, responsibilities and practical trade-offs.
+- Recognize configuration-dependent behavior and identify evidence needed for verification.
+### Technical explanation
+The browser panel is experimental, tested on macOS with Windows expected but not validated in the source, and absent on Linux. It opens one item in an isolated browsing session and connects to the website directly, not through the model/MCP relay. A private session does not hide the network address or make sign-in safe; the guide recommends using a normal browser for sensitive pages.
+### Practical investigation (conceptual)
+Draw a conversation beside a public documentation page. Identify which traffic goes to the page origin versus the AI provider. Compare a normal browser tab and panel without logging in. Prerequisite: read the linked source and the earlier foundation lessons if unfamiliar. Expected observation: a reasoned model with explicit assumptions. Verify each product-specific claim against the source and record any mismatch as unknown. No paid infrastructure, real data or credentials.
+### Knowledge check
+Why does a fresh cookie session not imply network anonymity?
+### Educational content opportunity
+Develop a technical explainer based on the synthetic scenario, separating documented behavior from general principles and any later hands-on evidence.
 
 ## Lesson 2.11 — Model, agent, skill and preference customization
 ### Source and verification
@@ -84,3 +174,9 @@ Draft an explainer for a technical learner using your synthetic example. Verify 
 3. Why would an MCP server configured for the native assistant not necessarily be available to an external ACP agent?
 4. Why does successful synchronization not prove that a provider never received the prompt?
 5. Why is changing a model different from switching the agent answering the conversation?
+6. Which settings affect the built-in assistant only, and why might they not affect an external agent?
+7. Why could switching an agent change the privacy boundary even when the chat interface looks unchanged?
+8. Why can a model know a stored preference yet fail to recall a past discussion?
+9. What is the difference between a search failing to match and the underlying record being absent?
+10. Why might typed chat work while voice fails, even when both use the same selected chat model?
+11. Why does a fresh cookie session not imply network anonymity?

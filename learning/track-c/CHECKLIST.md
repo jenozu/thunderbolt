@@ -9,3 +9,8 @@
 - [ ] Deepen all lessons, add multiple difficulty levels, additional diagrams, labs and video briefs; improve topic filtering and recent-visit tracking; verify all claims.
 - [ ] Run complete quality, privacy, Chromium/WebKit and visual checks on exact head; verify Vercel Authentication and preview. No production promotion.
 - [ ] Reconcile PR #3 final browser failure without weakening assertions; owner approval before merge.
+
+## Second checkpoint
+- [x] Add initial educational lessons for all 17 remaining sidebar entries (30/30 initial coverage), with safe conceptual investigations and questions.
+- [x] Record attachment-export discrepancy; expand storage regression coverage.
+- [ ] Full source-section coverage, nested page audit, deep protocol/source checks and browser/preview gates remain open. Earlier checklist is retained as historical checkpoint.

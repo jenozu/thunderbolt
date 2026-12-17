@@ -7,3 +7,5 @@
 | DI-03 | [Connections](https://www.thunderbolt.io/docs/using/connections/) describes direct, proxy and peer-to-peer routes in several sections. | New users may confuse test reachability and actual chat routing. | Add a conditional routing matrix and annotated conceptual explainer. | Medium; pedagogical suggestion, not an objective defect. |
 
 Private only; do not submit upstream or contact maintainers.
+
+DI-04 — [Chat](https://www.thunderbolt.io/docs/using/chat/) describes including attachments in exports; [FAQ](https://www.thunderbolt.io/docs/faq/) describes excluding them. Learners and administrators planning recovery may reach different conclusions. Clarify export format and applicable versions, validate with harmless files on a pinned release, and add an export/recovery matrix. High confidence in observed wording difference; actual behavior unknown.

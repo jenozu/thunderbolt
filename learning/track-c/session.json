@@ -4,7 +4,7 @@
   "phase": "Independent documentation study",
   "description": "Source-linked, unofficial technical study; initial reviewed lessons and a tracked coverage backlog. No personal product verification claimed.",
   "order": 12,
-  "minutes": 300,
+  "minutes": 725,
   "optional": true,
   "modules": [
     {
@@ -19,7 +19,7 @@
       "id": "module-02",
       "title": "Using Thunderbolt",
       "order": 2,
-      "minutes": 120,
+      "minutes": 225,
       "status": "available",
       "file": "02-using.md"
     },
@@ -27,7 +27,7 @@
       "id": "module-03",
       "title": "Deploy",
       "order": 3,
-      "minutes": 50,
+      "minutes": 250,
       "status": "available",
       "file": "03-deploy.md"
     },
@@ -35,7 +35,7 @@
       "id": "module-04",
       "title": "Configure",
       "order": 4,
-      "minutes": 20,
+      "minutes": 110,
       "status": "available",
       "file": "04-configure.md"
     },
@@ -43,7 +43,7 @@
       "id": "module-05",
       "title": "Administer",
       "order": 5,
-      "minutes": 60,
+      "minutes": 90,
       "status": "available",
       "file": "05-administer.md"
     }

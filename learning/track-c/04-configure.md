@@ -1,5 +1,50 @@
 # Module 4 — Configure
 
+## Lesson 4.1 — Runtime settings, build settings and administrative boundaries
+### Source and verification
+[Configuration](https://www.thunderbolt.io/docs/self-hosting/configuration/); reviewed 2026-12-16; live unversioned documentation. Advanced. Desk review; no firsthand tests. Related: [official index](https://www.thunderbolt.io/docs/) and earlier lessons in this category.
+### Learning objectives
+- Explain the relevant components, responsibilities and practical trade-offs.
+- Recognize configuration-dependent behavior and identify evidence needed for verification.
+### Technical explanation
+The settings reference describes environment variables validated when the API starts, alongside frontend build configuration. Public app/API URLs influence redirects; identity and sync secrets have different purposes. The admin API runs separately and should remain on a private network. A setting that enables a feature is not sufficient proof of a working dependency or secure deployment.
+### Practical investigation (conceptual)
+Make a fictional configuration matrix with columns purpose, runtime/build scope, secret/nonsecret, dependency, verification and restart/rebuild. Use placeholders, never real values. Prerequisite: read the linked source and the earlier foundation lessons if unfamiliar. Expected observation: a reasoned model with explicit assumptions. Verify each product-specific claim against the source and record any mismatch as unknown. No paid infrastructure, real data or credentials.
+### Knowledge check
+Why can changing a runtime environment variable fail to change a frontend setting baked into an existing image?
+### Educational content opportunity
+Develop a technical explainer based on the synthetic scenario, separating documented behavior from general principles and any later hands-on evidence.
+
+## Lesson 4.2 — OIDC, SAML and sign-in sessions
+### Source and verification
+[Authentication](https://www.thunderbolt.io/docs/self-hosting/authentication/); reviewed 2026-12-16; live unversioned documentation. Advanced. Desk review; no firsthand tests. Related: [official index](https://www.thunderbolt.io/docs/) and earlier lessons in this category.
+### Learning objectives
+- Explain the relevant components, responsibilities and practical trade-offs.
+- Recognize configuration-dependent behavior and identify evidence needed for verification.
+### Technical explanation
+Authentication proves identity, not automatic authorization to every operation. OIDC generally uses an identity provider and token claims; SAML exchanges signed assertions. Thunderbolt documents these SSO options and email-code sign-in as a separate primary mode, with frontend build mode and backend settings aligned. Existing identity-provider realms can retain old settings across upgrades. Public issuer and internal discovery addresses have separate roles.
+### Practical investigation (conceptual)
+Draw a conceptual redirect from browser to fictional identity provider, callback to app API and session issuance. Mark trust validation and user access checks; use no real issuer or client secret. Prerequisite: read the linked source and the earlier foundation lessons if unfamiliar. Expected observation: a reasoned model with explicit assumptions. Verify each product-specific claim against the source and record any mismatch as unknown. No paid infrastructure, real data or credentials.
+### Knowledge check
+Why would a correct login page not prove the callback, session or organization access policy is working?
+### Educational content opportunity
+Develop a technical explainer based on the synthetic scenario, separating documented behavior from general principles and any later hands-on evidence.
+
+## Lesson 4.3 — Provisioning and stable identity matching
+### Source and verification
+[Provisioning (SCIM)](https://www.thunderbolt.io/docs/self-hosting/provisioning/); reviewed 2026-12-16; live unversioned documentation. Advanced. Desk review; no firsthand tests. Related: [official index](https://www.thunderbolt.io/docs/) and earlier lessons in this category.
+### Learning objectives
+- Explain the relevant components, responsibilities and practical trade-offs.
+- Recognize configuration-dependent behavior and identify evidence needed for verification.
+### Technical explanation
+SCIM is a general standard for exchanging identity lifecycle records; it is separate from interactive SSO. Thunderbolt documents connection-scoped identifiers and matching a provisioned external ID to an SSO claim, not relying on email. Suspension, deletion and reactivation differ; removal may revoke access without deleting account data. The documentation distinguishes provider mappings derived from vendor docs from a tested Keycloak configuration.
+### Practical investigation (conceptual)
+Model three fictional employees joining, changing email, being suspended and leaving. Map immutable IDs to SSO claims and describe the expected lifecycle without invoking any administrative API. Prerequisite: read the linked source and the earlier foundation lessons if unfamiliar. Expected observation: a reasoned model with explicit assumptions. Verify each product-specific claim against the source and record any mismatch as unknown. No paid infrastructure, real data or credentials.
+### Knowledge check
+Why is matching provisioned accounts by mutable email potentially unsafe, and why is SCIM deletion not necessarily deletion of stored data?
+### Educational content opportunity
+Develop a technical explainer based on the synthetic scenario, separating documented behavior from general principles and any later hands-on evidence.
+
 ## Lesson 4.4 — Inference routes and billing boundaries
 ### Source and verification
 [Models](https://www.thunderbolt.io/docs/self-hosting/models/); accessed 2026-12-16; live documentation, release unknown. Intermediate. Desk research only; not personally tested. Related sources: [Introduction](https://www.thunderbolt.io/docs/), [FAQ](https://www.thunderbolt.io/docs/faq/), [Customize](https://www.thunderbolt.io/docs/customize/), [Connections](https://www.thunderbolt.io/docs/using/connections/), [Requirements](https://www.thunderbolt.io/docs/self-hosting/requirements/). Review exact claims before publication.
@@ -19,3 +64,6 @@ Draft an explainer for a technical learner using your synthetic example. Verify 
 1. How could a chat that once used a confidential model later expose its context to a standard provider?
 3. Identify one version-dependent claim and describe how to verify it without changing a production system.
 2. Explain how you would design a safe, synthetic demonstration.
+4. Why can changing a runtime environment variable fail to change a frontend setting baked into an existing image?
+5. Why would a correct login page not prove the callback, session or organization access policy is working?
+6. Why is matching provisioned accounts by mutable email potentially unsafe, and why is SCIM deletion not necessarily deletion of stored data?
