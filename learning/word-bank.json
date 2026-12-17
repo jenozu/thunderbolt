@@ -15,7 +15,8 @@
       "model-provider"
     ],
     "source": "https://www.thunderbolt.io/docs/",
-    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+    "relevance": "Used to understand and evaluate the output of the selected model; it is a general AI concept, not a distinct Thunderbolt feature.",
+    "standard": "https://developers.google.com/machine-learning/glossary"
   },
   {
     "id": "prompt",
@@ -33,7 +34,8 @@
       "agent"
     ],
     "source": "https://www.thunderbolt.io/docs/",
-    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+    "relevance": "Used to understand and evaluate the output of the selected model; it is a general AI concept, not a distinct Thunderbolt feature.",
+    "standard": "https://developers.google.com/machine-learning/glossary"
   },
   {
     "id": "hallucination",
@@ -51,7 +53,8 @@
       "baseline"
     ],
     "source": "https://www.thunderbolt.io/docs/",
-    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+    "relevance": "Used to understand and evaluate the output of the selected model; it is a general AI concept, not a distinct Thunderbolt feature.",
+    "standard": "https://developers.google.com/machine-learning/glossary"
   },
   {
     "id": "model",
@@ -69,7 +72,8 @@
       "inference"
     ],
     "source": "https://www.thunderbolt.io/docs/",
-    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+    "relevance": "Used to understand and evaluate the output of the selected model; it is a general AI concept, not a distinct Thunderbolt feature.",
+    "standard": "https://developers.google.com/machine-learning/glossary"
   },
   {
     "id": "llm",
@@ -79,7 +83,7 @@
     "difficulty": "Beginner",
     "legacy": true,
     "example": "Generate a draft email.",
-    "technical": "It predicts tokens from context using learned parameters.",
+    "technical": "Many generative language models estimate likely next tokens using learned parameters. Not every language model is designed for next-token generation.",
     "misconception": "It is not inherently a search engine or database.",
     "analogy": "A language pattern engine.",
     "related": [
@@ -87,7 +91,9 @@
       "inference"
     ],
     "source": "https://www.thunderbolt.io/docs/",
-    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+    "relevance": "Helps explain the behavior and limits of the selected model. The actual limit and behavior depend on the provider and configuration.",
+    "standard": "https://developers.google.com/machine-learning/glossary",
+    "reversePrompt": "A trained model that generates or transforms language-like sequences."
   },
   {
     "id": "token",
@@ -105,7 +111,8 @@
       "context-window"
     ],
     "source": "https://www.thunderbolt.io/docs/",
-    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+    "relevance": "Helps explain the behavior and limits of the selected model. The actual limit and behavior depend on the provider and configuration.",
+    "standard": "https://developers.google.com/machine-learning/glossary"
   },
   {
     "id": "context-window",
@@ -123,7 +130,8 @@
       "conversation-state"
     ],
     "source": "https://www.thunderbolt.io/docs/",
-    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+    "relevance": "Helps explain the behavior and limits of the selected model. The actual limit and behavior depend on the provider and configuration.",
+    "standard": "https://developers.google.com/machine-learning/glossary"
   },
   {
     "id": "model-provider",
@@ -141,7 +149,8 @@
       "inference"
     ],
     "source": "https://www.thunderbolt.io/docs/self-hosting/models/",
-    "relevance": "Documented: configured providers and managed catalogs are available according to deployment."
+    "relevance": "Documented: Thunderbolt can use configured provider endpoints or a deployment-managed model catalog. Provider-specific charges and limits remain distinct from the workspace.",
+    "standard": "https://developers.google.com/machine-learning/glossary"
   },
   {
     "id": "local-model",
@@ -159,7 +168,8 @@
       "inference"
     ],
     "source": "https://www.thunderbolt.io/docs/self-hosting/models/",
-    "relevance": "Documented: local inference endpoints are supported, subject to configuration and connectivity."
+    "relevance": "Documented: local inference endpoints are supported, subject to configuration and connectivity.",
+    "standard": "https://developers.google.com/machine-learning/glossary"
   },
   {
     "id": "cloud-model",
@@ -177,7 +187,8 @@
       "privacy-boundary"
     ],
     "source": "https://www.thunderbolt.io/docs/self-hosting/models/",
-    "relevance": "Documented: remote model endpoints are supported; consider where prompts and results travel."
+    "relevance": "Documented: remote model endpoints are supported; consider where prompts and results travel.",
+    "standard": "https://developers.google.com/machine-learning/glossary"
   },
   {
     "id": "streaming",
@@ -195,7 +206,8 @@
       "conversation-state"
     ],
     "source": "https://www.thunderbolt.io/docs/",
-    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+    "relevance": "Helps explain the behavior and limits of the selected model. The actual limit and behavior depend on the provider and configuration.",
+    "standard": "https://developers.google.com/machine-learning/glossary"
   },
   {
     "id": "context",
@@ -213,7 +225,8 @@
       "prompt"
     ],
     "source": "https://www.thunderbolt.io/docs/",
-    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+    "relevance": "Helps explain the behavior and limits of the selected model. The actual limit and behavior depend on the provider and configuration.",
+    "standard": "https://developers.google.com/machine-learning/glossary"
   },
   {
     "id": "agent",
@@ -231,7 +244,8 @@
       "tool"
     ],
     "source": "https://www.thunderbolt.io/docs/using/connections",
-    "relevance": "Documented: users may use the built-in assistant or a configured compatible external agent."
+    "relevance": "Documented: users may use the built-in assistant or a configured compatible external agent.",
+    "standard": "https://agentclientprotocol.com/get-started/introduction"
   },
   {
     "id": "harness",
@@ -249,7 +263,8 @@
       "context"
     ],
     "source": "https://www.thunderbolt.io/docs/using/connections",
-    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+    "relevance": "Helps distinguish the workspace, model and agent runtime. Do not infer an implementation detail from this general definition.",
+    "standard": "https://agentclientprotocol.com/get-started/introduction"
   },
   {
     "id": "conversation-state",
@@ -267,7 +282,8 @@
       "streaming"
     ],
     "source": "https://www.thunderbolt.io/docs/using/connections",
-    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+    "relevance": "Helps distinguish the workspace, model and agent runtime. Do not infer an implementation detail from this general definition.",
+    "standard": "https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture"
   },
   {
     "id": "session",
@@ -285,7 +301,8 @@
       "conversation-state"
     ],
     "source": "https://www.thunderbolt.io/docs/using/connections",
-    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+    "relevance": "Helps distinguish the workspace, model and agent runtime. Do not infer an implementation detail from this general definition.",
+    "standard": "https://agentclientprotocol.com/get-started/introduction"
   },
   {
     "id": "tool",
@@ -303,7 +320,8 @@
       "mcp"
     ],
     "source": "https://www.thunderbolt.io/docs/using/connections",
-    "relevance": "Documented: MCP tools may be available to the built-in assistant on compatible models."
+    "relevance": "Documented: enabled MCP server tools can be invoked by the built-in assistant on tool-capable models. The server-level enable/disable control is distinct from external-agent approval requests.",
+    "standard": "https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture"
   },
   {
     "id": "skill",
@@ -320,8 +338,9 @@
       "tool",
       "agent"
     ],
-    "source": "https://www.thunderbolt.io/docs/using/skills/",
-    "relevance": "Documented: reusable instructions can guide assistant workflows; handling by external agents depends on the agent."
+    "source": "https://www.thunderbolt.io/docs/using/connections",
+    "relevance": "Documented: enabled instruction bundles guide the built-in assistant on supported models. Their full text is passed to external agents at session setup; how those agents apply it is agent-dependent.",
+    "standard": "https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture"
   },
   {
     "id": "tool-call",
@@ -331,7 +350,7 @@
     "difficulty": "Beginner",
     "definition": "A request to execute a particular capability.",
     "example": "Look up a SKU with quantity as output.",
-    "technical": "A structured invocation contains a tool name and arguments; results or errors return to the caller.",
+    "technical": "An invocation carries the tool name and input arguments; results or errors return to the caller. Validation and permissions depend on the tool and runtime.",
     "misconception": "A requested action may fail or be denied.",
     "analogy": "A work order.",
     "related": [
@@ -339,7 +358,8 @@
       "authorization"
     ],
     "source": "https://www.thunderbolt.io/docs/using/connections",
-    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+    "relevance": "Useful when distinguishing reusable instructions from executable tools and their access controls.",
+    "standard": "https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture"
   },
   {
     "id": "mcp",
@@ -349,7 +369,7 @@
     "difficulty": "Intermediate",
     "legacy": true,
     "example": "Connect a stock lookup server.",
-    "technical": "A host coordinates clients that exchange protocol messages with servers.",
+    "technical": "A host manages connections through clients. Servers may expose tools, resources and prompts, depending on supported protocol capabilities.",
     "misconception": "MCP is neither a model nor a guarantee of access.",
     "analogy": "A standardized socket for accessories.",
     "related": [
@@ -357,8 +377,9 @@
       "tool"
     ],
     "source": "https://www.thunderbolt.io/docs/using/connections",
-    "relevance": "Documented: the built-in assistant can consume tools from compatible MCP servers; external agents bring their own tools.",
-    "standard": "https://modelcontextprotocol.io/docs/learn/architecture"
+    "relevance": "Documented: Thunderbolt consumes MCP tools for its built-in assistant when the selected model supports them; it does not publish an MCP server. External agents use their own tools.",
+    "standard": "https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture",
+    "reversePrompt": "The protocol for exposing external tools, resources and reusable prompts to compatible AI applications."
   },
   {
     "id": "acp",
@@ -368,7 +389,7 @@
     "difficulty": "Intermediate",
     "legacy": true,
     "example": "Use a chat interface to send a coding task to an agent.",
-    "technical": "The protocol covers sessions, messages and supported agent interactions.",
+    "technical": "A client and compatible agent negotiate capabilities, manage sessions and exchange prompt turns, progress updates and permission interactions where supported.",
     "misconception": "ACP here does not mean Agent Communication Protocol or a subscription bridge.",
     "analogy": "A shared remote-control language.",
     "related": [
@@ -376,8 +397,9 @@
       "agent"
     ],
     "source": "https://www.thunderbolt.io/docs/using/connections",
-    "relevance": "Documented: chats may be routed to compatible external agents over ACP; compatibility and permissions still matter.",
-    "standard": "https://agentclientprotocol.com/get-started/introduction"
+    "relevance": "Documented: an external compatible agent can answer a Thunderbolt chat, using its own model and tools. Compatibility, sign-in and billing depend on the agent.",
+    "standard": "https://agentclientprotocol.com/get-started/introduction",
+    "reversePrompt": "The protocol for driving a compatible external coding agent from a client, including sessions and prompt turns."
   },
   {
     "id": "protocol",
@@ -394,8 +416,9 @@
       "mcp",
       "acp"
     ],
-    "source": "https://modelcontextprotocol.io/docs/learn/architecture",
-    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+    "source": "https://www.thunderbolt.io/docs/using/connections",
+    "relevance": "Useful when comparing MCP capability exchange with ACP client-agent communication; compatibility depends on protocol and implementation version.",
+    "standard": "https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture"
   },
   {
     "id": "mcp-server",
@@ -414,7 +437,7 @@
     ],
     "source": "https://www.thunderbolt.io/docs/using/connections",
     "relevance": "Documented: connected MCP servers expose tools to the built-in assistant when the selected model supports them.",
-    "standard": "https://modelcontextprotocol.io/docs/learn/architecture"
+    "standard": "https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture"
   },
   {
     "id": "transport",
@@ -431,8 +454,9 @@
       "protocol",
       "http"
     ],
-    "source": "https://modelcontextprotocol.io/docs/learn/architecture",
-    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+    "source": "https://www.thunderbolt.io/docs/using/connections",
+    "relevance": "Useful when comparing MCP capability exchange with ACP client-agent communication; compatibility depends on protocol and implementation version.",
+    "standard": "https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture"
   },
   {
     "id": "api",
@@ -450,7 +474,9 @@
       "authentication"
     ],
     "source": "https://www.thunderbolt.io/docs/using/connections",
-    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+    "relevance": "Relevant when configuring and troubleshooting model endpoints or tool connections; actual behavior depends on the chosen service.",
+    "standard": "https://developer.mozilla.org/en-US/docs/Glossary/API",
+    "reversePrompt": "An interface describing how software components request operations and exchange data."
   },
   {
     "id": "endpoint",
@@ -468,7 +494,8 @@
       "http"
     ],
     "source": "https://www.thunderbolt.io/docs/using/connections",
-    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+    "relevance": "Relevant when configuring and troubleshooting model endpoints or tool connections; actual behavior depends on the chosen service.",
+    "standard": "https://developer.mozilla.org/en-US/docs/Glossary"
   },
   {
     "id": "integration",
@@ -486,7 +513,8 @@
       "tool"
     ],
     "source": "https://www.thunderbolt.io/docs/using/connections",
-    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+    "relevance": "Relevant when configuring and troubleshooting model endpoints or tool connections; actual behavior depends on the chosen service.",
+    "standard": "https://developer.mozilla.org/en-US/docs/Glossary"
   },
   {
     "id": "api-key",
@@ -504,7 +532,8 @@
       "authentication"
     ],
     "source": "https://www.thunderbolt.io/docs/self-hosting/models/",
-    "relevance": "Documented: user-supplied provider credentials remain on the device where added; confirm provider billing separately."
+    "relevance": "Documented: a model-provider key supplied by a user is stored on the device that added it and is not synced. Requests may still send credentials to the provider or via a configured proxy.",
+    "standard": "https://developer.mozilla.org/en-US/docs/Glossary"
   },
   {
     "id": "json",
@@ -522,7 +551,8 @@
       "database"
     ],
     "source": "https://www.thunderbolt.io/docs/using/connections",
-    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+    "relevance": "Relevant when configuring and troubleshooting model endpoints or tool connections; actual behavior depends on the chosen service.",
+    "standard": "https://www.rfc-editor.org/rfc/rfc8259"
   },
   {
     "id": "frontend",
@@ -540,7 +570,8 @@
       "ui"
     ],
     "source": "https://github.com/thunderbird/thunderbolt/blob/main/docs/internals/architecture/README.md",
-    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+    "relevance": "Useful for reading the upstream architecture and source code in Track B; not an end-user feature claim.",
+    "standard": "https://developer.mozilla.org/en-US/docs/Glossary"
   },
   {
     "id": "backend",
@@ -558,7 +589,8 @@
       "database"
     ],
     "source": "https://github.com/thunderbird/thunderbolt/blob/main/docs/internals/architecture/README.md",
-    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+    "relevance": "Useful for reading the upstream architecture and source code in Track B; not an end-user feature claim.",
+    "standard": "https://developer.mozilla.org/en-US/docs/Glossary"
   },
   {
     "id": "ui",
@@ -576,7 +608,8 @@
       "ux"
     ],
     "source": "https://github.com/thunderbird/thunderbolt/blob/main/docs/internals/architecture/README.md",
-    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+    "relevance": "Useful for reading the upstream architecture and source code in Track B; not an end-user feature claim.",
+    "standard": "https://developer.mozilla.org/en-US/docs/Glossary"
   },
   {
     "id": "ux",
@@ -594,7 +627,8 @@
       "technical-communication"
     ],
     "source": "https://github.com/thunderbird/thunderbolt/blob/main/docs/internals/architecture/README.md",
-    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+    "relevance": "Useful for reading the upstream architecture and source code in Track B; not an end-user feature claim.",
+    "standard": "https://developer.mozilla.org/en-US/docs/Glossary"
   },
   {
     "id": "git",
@@ -613,7 +647,7 @@
     ],
     "source": "https://github.com/thunderbird/thunderbolt/blob/main/docs/internals/architecture/README.md",
     "relevance": "Used in the private engineering learning track to inspect and record upstream source changes; not a Thunderbolt end-user feature.",
-    "standard": "https://git-scm.com/docs"
+    "standard": "https://git-scm.com/docs/gitglossary"
   },
   {
     "id": "repository",
@@ -632,7 +666,7 @@
     ],
     "source": "https://github.com/thunderbird/thunderbolt/blob/main/docs/internals/architecture/README.md",
     "relevance": "Used in the private engineering learning track to inspect and record upstream source changes; not a Thunderbolt end-user feature.",
-    "standard": "https://git-scm.com/docs"
+    "standard": "https://git-scm.com/docs/gitglossary"
   },
   {
     "id": "commit",
@@ -651,7 +685,7 @@
     ],
     "source": "https://github.com/thunderbird/thunderbolt/blob/main/docs/internals/architecture/README.md",
     "relevance": "Used in the private engineering learning track to inspect and record upstream source changes; not a Thunderbolt end-user feature.",
-    "standard": "https://git-scm.com/docs"
+    "standard": "https://git-scm.com/docs/gitglossary"
   },
   {
     "id": "fork",
@@ -670,7 +704,7 @@
     ],
     "source": "https://github.com/thunderbird/thunderbolt/blob/main/docs/internals/architecture/README.md",
     "relevance": "Used in the private engineering learning track to inspect and record upstream source changes; not a Thunderbolt end-user feature.",
-    "standard": "https://git-scm.com/docs"
+    "standard": "https://git-scm.com/docs/gitglossary"
   },
   {
     "id": "runtime",
@@ -688,7 +722,8 @@
       "backend"
     ],
     "source": "https://github.com/thunderbird/thunderbolt/blob/main/docs/internals/architecture/README.md",
-    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+    "relevance": "Useful for reading the upstream architecture and source code in Track B; not an end-user feature claim.",
+    "standard": "https://developer.mozilla.org/en-US/docs/Glossary"
   },
   {
     "id": "client",
@@ -706,7 +741,7 @@
       "protocol"
     ],
     "source": "https://www.thunderbolt.io/docs/using/connections",
-    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior.",
+    "relevance": "Useful when troubleshooting a model endpoint, agent or MCP connection. The exact transport and routing depend on configuration.",
     "standard": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview"
   },
   {
@@ -725,7 +760,7 @@
       "backend"
     ],
     "source": "https://www.thunderbolt.io/docs/using/connections",
-    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior.",
+    "relevance": "Useful when troubleshooting a model endpoint, agent or MCP connection. The exact transport and routing depend on configuration.",
     "standard": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview"
   },
   {
@@ -744,18 +779,18 @@
       "endpoint"
     ],
     "source": "https://www.thunderbolt.io/docs/using/connections",
-    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior.",
-    "standard": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview"
+    "relevance": "Useful when troubleshooting a model endpoint, agent or MCP connection. The exact transport and routing depend on configuration.",
+    "standard": "https://developer.mozilla.org/en-US/docs/Glossary/HTTP"
   },
   {
     "id": "https",
     "term": "HTTPS",
-    "expansion": "HTTP Secure",
+    "expansion": "Hypertext Transfer Protocol Secure",
     "category": "Networking",
     "difficulty": "Beginner",
     "definition": "HTTP protected using TLS.",
     "example": "Open a secure sign-in page.",
-    "technical": "TLS provides transport confidentiality and integrity with certificate-based identity checks.",
+    "technical": "HTTP uses a TLS-protected transport (including QUIC for HTTP/3) to protect traffic and authenticate the server, subject to certificate validation.",
     "misconception": "It does not establish end-to-end encryption of stored data.",
     "analogy": "A sealed delivery tunnel.",
     "related": [
@@ -763,8 +798,8 @@
       "tls"
     ],
     "source": "https://www.thunderbolt.io/docs/using/connections",
-    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior.",
-    "standard": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview"
+    "relevance": "Useful when troubleshooting a model endpoint, agent or MCP connection. The exact transport and routing depend on configuration.",
+    "standard": "https://developer.mozilla.org/en-US/docs/Glossary/HTTP"
   },
   {
     "id": "tls",
@@ -774,7 +809,7 @@
     "difficulty": "Beginner",
     "definition": "A protocol that protects information in transit.",
     "example": "Secure a browser-to-server connection.",
-    "technical": "Cryptographic handshakes establish authenticated encrypted channels.",
+    "technical": "Cryptographic handshakes establish encrypted channels with integrity protection and endpoint authentication, typically of the server.",
     "misconception": "The receiving service can still read the data.",
     "analogy": "A protected courier route.",
     "related": [
@@ -782,7 +817,8 @@
       "end-to-end-encryption"
     ],
     "source": "https://www.thunderbolt.io/docs/using/connections",
-    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+    "relevance": "Useful when troubleshooting a model endpoint, agent or MCP connection. The exact transport and routing depend on configuration.",
+    "standard": "https://developer.mozilla.org/en-US/docs/Glossary/TLS"
   },
   {
     "id": "websocket",
@@ -800,7 +836,8 @@
       "streaming"
     ],
     "source": "https://www.thunderbolt.io/docs/using/connections",
-    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+    "relevance": "Useful when troubleshooting a model endpoint, agent or MCP connection. The exact transport and routing depend on configuration.",
+    "standard": "https://www.rfc-editor.org/rfc/rfc6455"
   },
   {
     "id": "deployment",
@@ -844,9 +881,9 @@
     "expansion": "",
     "category": "Infrastructure and deployment",
     "difficulty": "Intermediate",
-    "definition": "A packaged application process with isolated dependencies.",
+    "definition": "An isolated running process, or group of processes, created from a packaged application image.",
     "example": "Run a backend using Docker.",
-    "technical": "Containers share a host kernel while isolating process resources.",
+    "technical": "Typical OS-level containers isolate process resources while sharing a kernel; some runtimes add virtual-machine isolation.",
     "misconception": "A container is not necessarily a virtual machine.",
     "analogy": "A standardized shipping container.",
     "related": [
@@ -854,7 +891,8 @@
       "deployment"
     ],
     "source": "https://www.thunderbolt.io/docs/",
-    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+    "relevance": "Relevant to running a self-hosted installation; consult the deployment-specific documentation before configuring it.",
+    "standard": "https://docs.docker.com/get-started/"
   },
   {
     "id": "docker",
@@ -872,7 +910,8 @@
       "docker-compose"
     ],
     "source": "https://www.thunderbolt.io/docs/self-hosting/docker-compose/",
-    "relevance": "Documented: a single-host container deployment is one option."
+    "relevance": "Documented: a single-host container deployment is one option.",
+    "standard": "https://docs.docker.com/get-started/"
   },
   {
     "id": "docker-compose",
@@ -890,7 +929,8 @@
       "kubernetes"
     ],
     "source": "https://www.thunderbolt.io/docs/self-hosting/docker-compose/",
-    "relevance": "Documented: the Compose template is a single-host deployment path."
+    "relevance": "Documented: the Compose template is a single-host deployment path.",
+    "standard": "https://docs.docker.com/compose/"
   },
   {
     "id": "kubernetes",
@@ -908,7 +948,8 @@
       "deployment"
     ],
     "source": "https://www.thunderbolt.io/docs/self-hosting/kubernetes/",
-    "relevance": "Documented: a Kubernetes deployment path is available."
+    "relevance": "Documented: a Kubernetes deployment path is available.",
+    "standard": "https://kubernetes.io/docs/concepts/overview/"
   },
   {
     "id": "infrastructure-as-code",
@@ -926,7 +967,11 @@
       "self-hosting"
     ],
     "source": "https://www.thunderbolt.io/docs/self-hosting/pulumi/",
-    "relevance": "Documented: Pulumi templates support an AWS deployment path."
+    "relevance": "Documented: Pulumi templates support an AWS deployment path.",
+    "aliases": [
+      "IaC"
+    ],
+    "standard": ""
   },
   {
     "id": "monitoring",
@@ -943,8 +988,8 @@
       "deployment",
       "baseline"
     ],
-    "source": "https://www.thunderbolt.io/docs/",
-    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+    "source": "https://www.thunderbolt.io/docs/self-hosting/monitoring/",
+    "relevance": "Relevant to running a self-hosted installation; consult the deployment-specific documentation before configuring it."
   },
   {
     "id": "database",
@@ -962,7 +1007,8 @@
       "postgresql"
     ],
     "source": "https://www.thunderbolt.io/docs/",
-    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+    "relevance": "Useful when reasoning about device storage, synchronization and deployment backups. The actual database and storage behavior depend on the architecture.",
+    "standard": "https://www.postgresql.org/about/"
   },
   {
     "id": "sqlite",
@@ -972,14 +1018,14 @@
     "difficulty": "Beginner",
     "definition": "An embedded relational database engine.",
     "example": "Keep records on a device.",
-    "technical": "SQLite operates on local database files without a separate database server.",
+    "technical": "SQLite is an in-process SQL database engine; a local database file is a common persistent storage mode, not the only mode.",
     "misconception": "It is not a hosted PostgreSQL instance.",
     "analogy": "A personal filing cabinet.",
     "related": [
       "database",
       "local-first"
     ],
-    "source": "https://www.thunderbolt.io/docs/",
+    "source": "https://www.thunderbolt.io/docs/using/apps-and-sync/",
     "relevance": "The upstream architecture is discussed in Track B; SQLite is a general storage technology, not a claim about every build.",
     "standard": "https://www.sqlite.org/about.html"
   },
@@ -989,7 +1035,7 @@
     "expansion": "",
     "category": "Data storage and databases",
     "difficulty": "Beginner",
-    "definition": "An open-source relational database server.",
+    "definition": "An open-source object-relational database system.",
     "example": "Store backend records.",
     "technical": "It provides SQL queries, transactions and access controls.",
     "misconception": "It is not automatically a synchronization service.",
@@ -998,7 +1044,7 @@
       "database",
       "sql"
     ],
-    "source": "https://www.thunderbolt.io/docs/",
+    "source": "https://www.thunderbolt.io/docs/self-hosting/requirements/",
     "relevance": "Track B investigates the backend data layer; verify the pinned upstream architecture for implementation details.",
     "standard": "https://www.postgresql.org/about/"
   },
@@ -1018,7 +1064,8 @@
       "postgresql"
     ],
     "source": "https://www.thunderbolt.io/docs/",
-    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+    "relevance": "Useful when reasoning about device storage, synchronization and deployment backups. The actual database and storage behavior depend on the architecture.",
+    "standard": "https://www.postgresql.org/about/"
   },
   {
     "id": "local-first",
@@ -1054,7 +1101,10 @@
       "database"
     ],
     "source": "https://www.thunderbolt.io/docs/using/apps-and-sync/",
-    "relevance": "Documented: optional sync shares data between devices; examine configuration and encryption scope."
+    "relevance": "Documented: optional sync shares data between devices; examine configuration and encryption scope.",
+    "aliases": [
+      "Synchronization"
+    ]
   },
   {
     "id": "backup",
@@ -1071,8 +1121,8 @@
       "database",
       "sync"
     ],
-    "source": "https://www.thunderbolt.io/docs/",
-    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+    "source": "https://www.thunderbolt.io/docs/self-hosting/backup/",
+    "relevance": "Useful when reasoning about device storage, synchronization and deployment backups. The actual database and storage behavior depend on the architecture."
   },
   {
     "id": "authentication",
@@ -1090,7 +1140,8 @@
       "sso"
     ],
     "source": "https://www.thunderbolt.io/docs/self-hosting/authentication/",
-    "relevance": "Documented: deployments choose OIDC, SAML or email codes as their primary sign-in route."
+    "relevance": "Documented: deployments choose OIDC, SAML or email codes as their primary sign-in route.",
+    "standard": "https://csrc.nist.gov/glossary/term/authentication"
   },
   {
     "id": "authorization",
@@ -1108,17 +1159,18 @@
       "oauth"
     ],
     "source": "https://www.thunderbolt.io/docs/",
-    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+    "relevance": "Relevant to sign-in, connection access and administrative policies; a valid identity does not imply unrestricted permissions.",
+    "standard": "https://csrc.nist.gov/glossary/term/authorization"
   },
   {
     "id": "oauth",
     "term": "OAuth",
-    "expansion": "OAuth 2.0 authorization framework",
+    "expansion": "",
     "category": "Authentication and authorization",
     "difficulty": "Intermediate",
     "definition": "A framework for delegated access to a service.",
     "example": "Grant limited calendar access.",
-    "technical": "An authorization server issues tokens with defined access properties.",
+    "technical": "An authorization server issues an access token representing delegated permissions. The official name is OAuth 2.0; it is not an authentication protocol on its own.",
     "misconception": "OAuth is not by itself an identity protocol.",
     "analogy": "A limited valet key.",
     "related": [
@@ -1127,7 +1179,11 @@
     ],
     "source": "https://www.thunderbolt.io/docs/using/connections",
     "relevance": "Documented: some connections support OAuth authorization.",
-    "standard": "https://www.rfc-editor.org/rfc/rfc6749"
+    "standard": "https://www.rfc-editor.org/rfc/rfc6749",
+    "aliases": [
+      "OAuth 2.0"
+    ],
+    "reversePrompt": "The authorization framework that lets an application obtain limited access to another service without taking the user's password."
   },
   {
     "id": "oidc",
@@ -1137,7 +1193,7 @@
     "difficulty": "Intermediate",
     "definition": "An identity layer built on OAuth 2.0.",
     "example": "Sign into an app using an identity provider.",
-    "technical": "An ID token conveys authentication claims to a relying party.",
+    "technical": "An ID token carries claims about an authentication event and the user. A client must validate the token and its intended audience.",
     "misconception": "It is distinct from delegated API access.",
     "analogy": "A verified identity card.",
     "related": [
@@ -1219,7 +1275,10 @@
       "oidc"
     ],
     "source": "https://www.thunderbolt.io/docs/self-hosting/authentication/",
-    "relevance": "Documented: organizations may configure their existing compatible identity provider."
+    "relevance": "Documented: organizations may configure their existing compatible identity provider.",
+    "aliases": [
+      "IdP"
+    ]
   },
   {
     "id": "data-sovereignty",
@@ -1273,7 +1332,10 @@
       "privacy-boundary"
     ],
     "source": "https://www.thunderbolt.io/docs/admin/security-and-privacy/",
-    "relevance": "Documented: optional encryption of chat history is supported; check key recovery settings and external inference boundaries."
+    "relevance": "Documented: deployments support optional chat-history encryption. Enterprise key escrow can change recovery access. External model and tool processing is a separate boundary.",
+    "aliases": [
+      "E2EE"
+    ]
   },
   {
     "id": "credential",
@@ -1291,7 +1353,8 @@
       "authentication"
     ],
     "source": "https://www.thunderbolt.io/docs/",
-    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+    "relevance": "Useful when evaluating the boundaries of device storage, server routing and external services; verify actual controls before making privacy claims.",
+    "standard": "https://csrc.nist.gov/glossary/term/credential"
   },
   {
     "id": "least-privilege",
@@ -1309,7 +1372,8 @@
       "tool"
     ],
     "source": "https://www.thunderbolt.io/docs/",
-    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+    "relevance": "Useful when evaluating the boundaries of device storage, server routing and external services; verify actual controls before making privacy claims.",
+    "standard": "https://csrc.nist.gov/glossary/term/least_privilege"
   },
   {
     "id": "key-escrow",
@@ -1327,7 +1391,8 @@
       "data-sovereignty"
     ],
     "source": "https://www.thunderbolt.io/docs/admin/security-and-privacy/",
-    "relevance": "Documented: enterprise deployment may configure key escrow; review recovery and access policy."
+    "relevance": "Documented: enterprise deployment may configure key escrow; review recovery and access policy.",
+    "standard": "https://csrc.nist.gov/glossary/term/key_escrow"
   },
   {
     "id": "open-source-software",
@@ -1346,7 +1411,8 @@
     ],
     "source": "https://www.thunderbolt.io/docs/",
     "relevance": "Documented: Thunderbolt is open source under MPL 2.0; hosted inference and infrastructure can still cost money.",
-    "standard": "https://www.mozilla.org/en-US/MPL/2.0/"
+    "standard": "https://www.mozilla.org/en-US/MPL/2.0/",
+    "reversePrompt": "Software distributed under a license that permits use, modification and redistribution, subject to the license conditions."
   },
   {
     "id": "mpl",
@@ -1356,7 +1422,7 @@
     "difficulty": "Beginner",
     "definition": "A file-level copyleft open-source license family.",
     "example": "Review MPL 2.0 obligations before distributing changes.",
-    "technical": "Covered modified files may trigger source availability requirements on distribution.",
+    "technical": "MPL 2.0 applies file-level source availability conditions when covered software is distributed. Separate files in a larger work can have other licenses.",
     "misconception": "It does not automatically grant trademark rights.",
     "analogy": "A recipe license with conditions.",
     "related": [
@@ -1384,7 +1450,7 @@
     ],
     "source": "https://www.thunderbolt.io/docs/",
     "relevance": "Used in the private engineering learning track to inspect and record upstream source changes; not a Thunderbolt end-user feature.",
-    "standard": "https://git-scm.com/docs"
+    "standard": "https://git-scm.com/docs/gitglossary"
   },
   {
     "id": "product-positioning",
@@ -1474,6 +1540,6 @@
       "inference"
     ],
     "source": "",
-    "relevance": "General communication practice for the learning project, not a product feature."
+    "relevance": "Used to establish a fair starting comparison for the synthetic model and tool tests in Sessions 1–2; not a product feature."
   }
 ]

@@ -1,5 +1,7 @@
 # Thunderbolt — Product Education & Growth Portfolio
 
+**Current focus:** [Portfolio-first priorities and workstream register](docs/PROJECT_FOCUS.md). Phase 1 firsthand learning and D01–D05 take precedence over optional tooling and innovation.
+
 Independent work samples by Andel O'Bryan for a potential technical content, product marketing and community engagement contract.
 
 **Current phase:** Phase 1 — Product discovery (ready to begin).  

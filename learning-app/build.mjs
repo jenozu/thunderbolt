@@ -43,9 +43,11 @@ export function loadWordBank(base,sessions){
   const definition=t.legacy?legacy.get(t.term):t.definition;
   ensure(typeof definition==='string'&&definition.trim(),'Missing word bank definition '+t.term);
   if(t.legacy)legacyUsed.add(t.term);
-  ensure(!t.source||/^https:\/\//.test(t.source),'Invalid word bank source');
-  const needles=[t.term,t.expansion].filter(Boolean);
-  const matches=lessons.filter(l=>needles.some(n=>{const escaped=n.replace(/[.*+?^$()|[\]\\]/g,'\\$&').replace(/[{}]/g,'\\$&');return new RegExp('(^|[^a-z0-9])'+escaped+'(?=$|[^a-z0-9])',n===n.toUpperCase()?'':'i').test(l.title+' '+l.text);}));
+  ensure([t.source,t.standard].every(u=>!u||typeof u==='string'&&/^https:\/\//.test(u)),'Invalid word bank source');
+  ensure(['example','technical','misconception','relevance'].every(k=>typeof t[k]==='string'&&t[k].trim()),'Incomplete word bank entry '+t.id);
+  ensure(!t.aliases||Array.isArray(t.aliases)&&t.aliases.every(a=>typeof a==='string'&&a.trim()),'Invalid aliases '+t.id);
+  const needles=[t.term,t.expansion,...(t.aliases||[])].filter(Boolean);
+  const matches=lessons.filter(l=>needles.some(n=>{const escaped=n.replace(/[.*+?^$()|[\]\\]/g,'\\$&').replace(/[{}]/g,'\\$&');return new RegExp('(^|[^A-Za-z0-9])'+escaped+'(?=$|[^A-Za-z0-9])',/^[A-Z]{2,}$/.test(n)||/^[A-Z][a-z][A-Z]$/.test(n)?'':'i').test(l.title+' '+l.text);}));
   return {...t,definition,lessons:matches.map(l=>({id:l.id,title:l.title}))};
  });
  for(const term of legacy.keys())if(term!=='Term'&&term!=='---')ensure(legacyUsed.has(term),'Legacy glossary term not mapped: '+term);

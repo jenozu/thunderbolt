@@ -1,5 +1,7 @@
 # Master completion checklist
 
+**Current focus:** [Portfolio-first priorities and workstream register](PROJECT_FOCUS.md). Phase 1 firsthand learning and D01–D05 take precedence over optional tooling and innovation.
+
 Status: Phase 0 complete for repository foundation; Phase 1 ready. All remaining work is unchecked unless evidence exists. This is the permanent progress tracker; update with links to completed work.
 
 ## Phase 0 — Initialization
@@ -81,5 +83,12 @@ Status: Phase 0 complete for repository foundation; Phase 1 ready. All remaining
 - [ ] I3.05 Validate upstream export and attachment capabilities; scope and implement I11 in a later approved workstream.
 - [x] I0.06 Owner approved a separate Ideas Lab page with a single navigation entry (2026-12-16).
 - [ ] I0.07 Verify Ideas Lab browser checks and protected production deployment.
+
+- [x] I0.08 Capture Scope Guardian I12 in [specification](SCOPE_GUARDIAN_SPEC.md).
+- [ ] I3.06 Build and verify standalone Scope Guardian engine and demo.
+- [ ] I3.07 Integrate with verified native Thunderbolt task/session interfaces.
+
+- [x] I0.09 Document I13 phase/task naming and retrieval standard in [specification](CONVERSATION_NAMING_SPEC.md).
+- [ ] I3.08 Implement structured conversation identity, naming and phase grouping with task-linked sessions; verify search, aliases and portable references.
 
 Track B does not block original D01–D05 acceptance or initial presentation.
