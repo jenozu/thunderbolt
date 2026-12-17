@@ -584,3 +584,7 @@ button.danger.quiet:hover{border-color:color-mix(in srgb,var(--red) 50%,transpar
  .doc-progress-main .button{justify-self:start}
  .doc-module .module-body{padding:var(--s3) var(--s4)}
 }
+
+.doc-toolbar>div:last-child{min-width:190px}
+.doc-toolbar select{width:100%}
+@media (max-width:820px){.doc-toolbar>div:last-child{min-width:0}}

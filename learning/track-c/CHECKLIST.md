@@ -25,3 +25,5 @@
 - [x] Review priority MCP/ACP, export, E2EE and deployment claims; fix obsolete discrepancy entries. Preserve release-specific and firsthand verification gaps.
 - [x] Link every lesson to related existing A/B module; add four conceptual SVGs and difficulty estimates. No new workstream.
 - [ ] Confirm final hosted browser, design and privacy gates, visual inspection and preview. Do not merge without approval.
+
+- Reconciled checkpoint a7967961e15b916dac180819c1be260fa933bc15 hosted quality succeeded (run 49972018032), including existing and Track C browser tests. Source review changes follow that checkpoint and require fresh validation. Added category filter and no-results state, new diagram design checks, and targeted anonymous preview privacy job (branch alias and prior immutable checkpoint). Project authentication remains enabled on all deployments; no protection settings changed. The final unique host is separately identified by Vercel deployment metadata, not hardcoded in this workflow.

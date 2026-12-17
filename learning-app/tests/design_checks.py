@@ -34,7 +34,7 @@ with sync_playwright() as p:
                         return (0.2126*c[0] + 0.7152*c[1] + 0.0722*c[2]) / 255; }""")
                     assert (lum < 0.2) if theme == "dark" else (lum > 0.8), (theme, lum)
                 # Representative later core and optional plates in both themes.
-                for view in ("#lesson/session-08/module-01/lesson-8.1", "#lesson/track-b/module-03/lesson-11.6", "#lesson/track-b/module-05/lesson-11.9"):
+                for view in ("#lesson/session-08/module-01/lesson-8.1", "#lesson/track-b/module-03/lesson-11.6", "#lesson/track-b/module-05/lesson-11.9", "#lesson/track-c/module-02/lesson-2.6", "#lesson/track-c/module-03/lesson-3.1", "#lesson/track-c/module-05/lesson-5.3"):
                     page.goto(BASE + view)
                     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (engine.name, width, view, theme)
                     for img in page.locator("main img").all():
