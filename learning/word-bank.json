@@ -1,0 +1,1460 @@
+[
+  {
+    "id": "inference",
+    "term": "Inference",
+    "expansion": "",
+    "category": "AI fundamentals",
+    "difficulty": "Beginner",
+    "legacy": true,
+    "example": "Ask a model to summarize a shipping report.",
+    "technical": "Inference runs learned parameters against input; it does not normally train the model.",
+    "misconception": "Do not confuse using a model with training it.",
+    "analogy": "A cook following a learned recipe.",
+    "related": [
+      "llm",
+      "model-provider"
+    ],
+    "source": "https://www.thunderbolt.io/docs/",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "prompt",
+    "term": "Prompt",
+    "expansion": "",
+    "category": "AI fundamentals",
+    "difficulty": "Beginner",
+    "definition": "Instructions or information you give an AI.",
+    "example": "Ask for a three-sentence summary.",
+    "technical": "A request may contain messages, instructions and other context.",
+    "misconception": "A prompt is not a guarantee of compliance.",
+    "analogy": "A brief given to a coworker.",
+    "related": [
+      "context-window",
+      "agent"
+    ],
+    "source": "https://www.thunderbolt.io/docs/",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "hallucination",
+    "term": "Hallucination",
+    "expansion": "",
+    "category": "AI fundamentals",
+    "difficulty": "Beginner",
+    "definition": "A plausible AI answer that is not grounded in facts.",
+    "example": "An AI invents a source citation.",
+    "technical": "Generated text can be fluent without being supported by evidence.",
+    "misconception": "Confidence is not verification.",
+    "analogy": "",
+    "related": [
+      "inference",
+      "baseline"
+    ],
+    "source": "https://www.thunderbolt.io/docs/",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "model",
+    "term": "Model",
+    "expansion": "",
+    "category": "AI fundamentals",
+    "difficulty": "Beginner",
+    "definition": "A trained computational system that maps inputs to outputs.",
+    "example": "A text model generates an answer.",
+    "technical": "Learned numerical parameters encode patterns from training.",
+    "misconception": "A model is not the whole chat application.",
+    "analogy": "An engine inside a car.",
+    "related": [
+      "llm",
+      "inference"
+    ],
+    "source": "https://www.thunderbolt.io/docs/",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "llm",
+    "term": "LLM",
+    "expansion": "Large language model",
+    "category": "Large language models",
+    "difficulty": "Beginner",
+    "legacy": true,
+    "example": "Generate a draft email.",
+    "technical": "It predicts tokens from context using learned parameters.",
+    "misconception": "It is not inherently a search engine or database.",
+    "analogy": "A language pattern engine.",
+    "related": [
+      "token",
+      "inference"
+    ],
+    "source": "https://www.thunderbolt.io/docs/",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "token",
+    "term": "Token",
+    "expansion": "",
+    "category": "Large language models",
+    "difficulty": "Beginner",
+    "legacy": true,
+    "example": "A word may be split into several tokens.",
+    "technical": "Tokenization maps input to identifiers; counting depends on the model.",
+    "misconception": "One token is not always one word.",
+    "analogy": "Pieces of a jigsaw puzzle.",
+    "related": [
+      "llm",
+      "context-window"
+    ],
+    "source": "https://www.thunderbolt.io/docs/",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "context-window",
+    "term": "Context window",
+    "expansion": "",
+    "category": "Large language models",
+    "difficulty": "Beginner",
+    "legacy": true,
+    "example": "A long transcript may exceed the model limit.",
+    "technical": "Limits and input/output accounting vary by model.",
+    "misconception": "It is not permanent memory.",
+    "analogy": "A desk with limited space.",
+    "related": [
+      "token",
+      "conversation-state"
+    ],
+    "source": "https://www.thunderbolt.io/docs/",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "model-provider",
+    "term": "Model provider",
+    "expansion": "",
+    "category": "Large language models",
+    "difficulty": "Beginner",
+    "legacy": true,
+    "example": "Choose a hosted model endpoint.",
+    "technical": "Providers expose models through interfaces with varying limits and billing.",
+    "misconception": "The workspace and provider are different layers.",
+    "analogy": "A supplier of engines.",
+    "related": [
+      "api",
+      "inference"
+    ],
+    "source": "https://www.thunderbolt.io/docs/",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "local-model",
+    "term": "Local model",
+    "expansion": "",
+    "category": "Large language models",
+    "difficulty": "Beginner",
+    "legacy": true,
+    "example": "Run a model on a laptop.",
+    "technical": "Inference uses local compute; network and storage behavior depend on configuration.",
+    "misconception": "Local inference does not prove every feature works offline.",
+    "analogy": "Cooking at home.",
+    "related": [
+      "cloud-model",
+      "inference"
+    ],
+    "source": "https://www.thunderbolt.io/docs/",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "cloud-model",
+    "term": "Cloud model",
+    "expansion": "",
+    "category": "Large language models",
+    "difficulty": "Beginner",
+    "legacy": true,
+    "example": "Send a question to a hosted inference service.",
+    "technical": "Inputs are transmitted to an endpoint that executes the model.",
+    "misconception": "Cloud inference is not automatically less secure; assess controls.",
+    "analogy": "Ordering from a restaurant.",
+    "related": [
+      "local-model",
+      "privacy-boundary"
+    ],
+    "source": "https://www.thunderbolt.io/docs/",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "streaming",
+    "term": "Streaming",
+    "expansion": "",
+    "category": "Large language models",
+    "difficulty": "Beginner",
+    "definition": "Receiving output progressively rather than all at once.",
+    "example": "Text appears while a response is being generated.",
+    "technical": "A transport delivers incremental events or chunks.",
+    "misconception": "Streaming does not mean the answer is complete.",
+    "analogy": "Water flowing through a tap.",
+    "related": [
+      "inference",
+      "conversation-state"
+    ],
+    "source": "https://www.thunderbolt.io/docs/",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "context",
+    "term": "Context",
+    "expansion": "",
+    "category": "Large language models",
+    "difficulty": "Beginner",
+    "definition": "Information available to the model for a particular request.",
+    "example": "Include a prior message and a document excerpt.",
+    "technical": "The application assembles selected messages, instructions and tool results.",
+    "misconception": "Visible history is not necessarily all supplied to the model.",
+    "analogy": "A briefing folder.",
+    "related": [
+      "context-window",
+      "prompt"
+    ],
+    "source": "https://www.thunderbolt.io/docs/",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "agent",
+    "term": "Agent",
+    "expansion": "",
+    "category": "Agents and agent harnesses",
+    "difficulty": "Beginner",
+    "legacy": true,
+    "example": "A coding agent reads a file and proposes a change.",
+    "technical": "A runtime manages a task loop, execution state and action decisions.",
+    "misconception": "An agent is not inherently authorized to do everything.",
+    "analogy": "A project coordinator.",
+    "related": [
+      "harness",
+      "tool"
+    ],
+    "source": "https://www.thunderbolt.io/docs/using/connections",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "harness",
+    "term": "Harness",
+    "expansion": "",
+    "category": "Agents and agent harnesses",
+    "difficulty": "Beginner",
+    "legacy": true,
+    "example": "A harness passes tool output back to the model.",
+    "technical": "It mediates orchestration, state, errors and policy checks.",
+    "misconception": "It is not another name for the model.",
+    "analogy": "A vehicle chassis around an engine.",
+    "related": [
+      "agent",
+      "context"
+    ],
+    "source": "https://www.thunderbolt.io/docs/using/connections",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "conversation-state",
+    "term": "Conversation state",
+    "expansion": "",
+    "category": "Agents and agent harnesses",
+    "difficulty": "Beginner",
+    "legacy": true,
+    "example": "Resume an earlier chat.",
+    "technical": "Persisted records and in-flight state may have distinct lifecycles.",
+    "misconception": "Stored history is not identical to model context.",
+    "analogy": "A notebook and the work currently on your desk.",
+    "related": [
+      "context",
+      "streaming"
+    ],
+    "source": "https://www.thunderbolt.io/docs/using/connections",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "session",
+    "term": "Session",
+    "expansion": "",
+    "category": "Agents and agent harnesses",
+    "difficulty": "Beginner",
+    "definition": "A bounded ongoing interaction with a service or agent.",
+    "example": "Send several prompts to one coding agent session.",
+    "technical": "A session identifier associates operations with interaction state.",
+    "misconception": "An ACP session need not equal a saved chat.",
+    "analogy": "A numbered service ticket.",
+    "related": [
+      "acp",
+      "conversation-state"
+    ],
+    "source": "https://www.thunderbolt.io/docs/using/connections",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "tool",
+    "term": "Tool",
+    "expansion": "",
+    "category": "Tools and skills",
+    "difficulty": "Beginner",
+    "legacy": true,
+    "example": "Look up a synthetic inventory item.",
+    "technical": "An application validates arguments and invokes a capability, returning results.",
+    "misconception": "Availability does not imply permission or correctness.",
+    "analogy": "A specific appliance in a kitchen.",
+    "related": [
+      "skill",
+      "mcp"
+    ],
+    "source": "https://www.thunderbolt.io/docs/using/connections",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "skill",
+    "term": "Skill",
+    "expansion": "",
+    "category": "Tools and skills",
+    "difficulty": "Beginner",
+    "legacy": true,
+    "example": "Use an instruction bundle for a packing check.",
+    "technical": "Skills provide guidance; tool access and execution policy remain separate.",
+    "misconception": "A skill cannot create a missing integration.",
+    "analogy": "A recipe card.",
+    "related": [
+      "tool",
+      "agent"
+    ],
+    "source": "https://www.thunderbolt.io/docs/using/connections",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "tool-call",
+    "term": "Tool call",
+    "expansion": "",
+    "category": "Tools and skills",
+    "difficulty": "Beginner",
+    "definition": "A request to execute a particular capability.",
+    "example": "Look up a SKU with quantity as output.",
+    "technical": "A structured invocation contains a tool name and arguments; results or errors return to the caller.",
+    "misconception": "A requested action may fail or be denied.",
+    "analogy": "A work order.",
+    "related": [
+      "tool",
+      "authorization"
+    ],
+    "source": "https://www.thunderbolt.io/docs/using/connections",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "mcp",
+    "term": "MCP",
+    "expansion": "Model Context Protocol",
+    "category": "MCP and ACP",
+    "difficulty": "Intermediate",
+    "legacy": true,
+    "example": "Connect a stock lookup server.",
+    "technical": "A host coordinates clients that exchange protocol messages with servers.",
+    "misconception": "MCP is neither a model nor a guarantee of access.",
+    "analogy": "A standardized socket for accessories.",
+    "related": [
+      "acp",
+      "tool"
+    ],
+    "source": "https://modelcontextprotocol.io/docs/learn/architecture",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "acp",
+    "term": "ACP",
+    "expansion": "Agent Client Protocol",
+    "category": "MCP and ACP",
+    "difficulty": "Intermediate",
+    "legacy": true,
+    "example": "Use a chat interface to send a coding task to an agent.",
+    "technical": "The protocol covers sessions, messages and supported agent interactions.",
+    "misconception": "ACP here does not mean Agent Communication Protocol or a subscription bridge.",
+    "analogy": "A shared remote-control language.",
+    "related": [
+      "mcp",
+      "agent"
+    ],
+    "source": "https://agentclientprotocol.com/get-started/introduction",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "protocol",
+    "term": "Protocol",
+    "expansion": "",
+    "category": "MCP and ACP",
+    "difficulty": "Intermediate",
+    "definition": "Agreed rules for exchanging information.",
+    "example": "Two programs agree on request and response formats.",
+    "technical": "A protocol defines message structure, behavior and sometimes transport constraints.",
+    "misconception": "Sharing a protocol does not guarantee every feature is supported.",
+    "analogy": "Rules of a telephone conversation.",
+    "related": [
+      "mcp",
+      "acp"
+    ],
+    "source": "https://modelcontextprotocol.io/docs/learn/architecture",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "mcp-server",
+    "term": "MCP server",
+    "expansion": "",
+    "category": "MCP and ACP",
+    "difficulty": "Intermediate",
+    "definition": "A program exposing context or capabilities through MCP.",
+    "example": "Offer a read-only wiki search.",
+    "technical": "A server advertises capabilities; clients discover and invoke supported ones.",
+    "misconception": "A server can run locally or remotely.",
+    "analogy": "A service counter.",
+    "related": [
+      "mcp",
+      "tool"
+    ],
+    "source": "https://modelcontextprotocol.io/docs/learn/architecture",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "transport",
+    "term": "Transport",
+    "expansion": "",
+    "category": "MCP and ACP",
+    "difficulty": "Intermediate",
+    "definition": "The mechanism carrying messages between software components.",
+    "example": "Send messages using HTTP.",
+    "technical": "Transport moves bytes or events; the protocol defines their meaning.",
+    "misconception": "Transport and authorization are separate.",
+    "analogy": "The road, not the parcel.",
+    "related": [
+      "protocol",
+      "http"
+    ],
+    "source": "https://modelcontextprotocol.io/docs/learn/architecture",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "api",
+    "term": "API",
+    "expansion": "Application programming interface",
+    "category": "APIs and integrations",
+    "difficulty": "Beginner",
+    "legacy": true,
+    "example": "Request a shipping rate from a service.",
+    "technical": "An API defines operations, inputs, outputs and error behavior.",
+    "misconception": "Not every API uses the internet.",
+    "analogy": "A restaurant menu.",
+    "related": [
+      "endpoint",
+      "authentication"
+    ],
+    "source": "https://www.thunderbolt.io/docs/using/connections",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "endpoint",
+    "term": "Endpoint",
+    "expansion": "",
+    "category": "APIs and integrations",
+    "difficulty": "Beginner",
+    "definition": "An address or interface where a service accepts requests.",
+    "example": "Send a request to a model endpoint.",
+    "technical": "A network endpoint may be a URL with method and protocol requirements.",
+    "misconception": "A reachable endpoint may still reject a request.",
+    "analogy": "A specific service counter.",
+    "related": [
+      "api",
+      "http"
+    ],
+    "source": "https://www.thunderbolt.io/docs/using/connections",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "integration",
+    "term": "Integration",
+    "expansion": "",
+    "category": "APIs and integrations",
+    "difficulty": "Beginner",
+    "definition": "A connection allowing systems to exchange information or actions.",
+    "example": "Connect a calendar service to an assistant.",
+    "technical": "An integration maps capabilities, data and authentication between systems.",
+    "misconception": "A connection does not imply unlimited access.",
+    "analogy": "An adapter between two appliances.",
+    "related": [
+      "api",
+      "tool"
+    ],
+    "source": "https://www.thunderbolt.io/docs/using/connections",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "api-key",
+    "term": "API key",
+    "expansion": "",
+    "category": "APIs and integrations",
+    "difficulty": "Beginner",
+    "definition": "A credential used to identify or authorize API requests.",
+    "example": "Configure a provider using an authorized test key.",
+    "technical": "A service checks the key against its access and billing policy.",
+    "misconception": "A chat subscription is not automatically an API key.",
+    "analogy": "A service access card.",
+    "related": [
+      "api",
+      "authentication"
+    ],
+    "source": "https://www.thunderbolt.io/docs/using/connections",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "json",
+    "term": "JSON",
+    "expansion": "JavaScript Object Notation",
+    "category": "APIs and integrations",
+    "difficulty": "Beginner",
+    "definition": "A text format for structured data.",
+    "example": "Represent a shipment as fields and values.",
+    "technical": "JSON encodes objects, arrays, strings, numbers, booleans and null.",
+    "misconception": "JSON is not a database or encryption.",
+    "analogy": "A labeled form.",
+    "related": [
+      "api",
+      "database"
+    ],
+    "source": "https://www.thunderbolt.io/docs/using/connections",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "frontend",
+    "term": "Frontend",
+    "expansion": "",
+    "category": "Software development",
+    "difficulty": "Beginner",
+    "legacy": true,
+    "example": "Render chat controls and messages.",
+    "technical": "Client-side code displays state and handles input.",
+    "misconception": "A frontend is not necessarily a web page.",
+    "analogy": "A shop counter.",
+    "related": [
+      "backend",
+      "ui"
+    ],
+    "source": "https://github.com/thunderbird/thunderbolt/blob/main/docs/internals/architecture/README.md",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "backend",
+    "term": "Backend",
+    "expansion": "",
+    "category": "Software development",
+    "difficulty": "Beginner",
+    "legacy": true,
+    "example": "Validate sign-in and serve a request.",
+    "technical": "Server processes enforce policy and interact with storage or other services.",
+    "misconception": "A backend is not necessarily a database.",
+    "analogy": "A shop stockroom.",
+    "related": [
+      "frontend",
+      "database"
+    ],
+    "source": "https://github.com/thunderbird/thunderbolt/blob/main/docs/internals/architecture/README.md",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "ui",
+    "term": "UI",
+    "expansion": "User interface",
+    "category": "Software development",
+    "difficulty": "Beginner",
+    "definition": "The controls and information a user interacts with.",
+    "example": "A chat message field and send button.",
+    "technical": "UI state represents selections, visible content and interactions.",
+    "misconception": "UI is not the same as underlying execution.",
+    "analogy": "A car dashboard.",
+    "related": [
+      "frontend",
+      "ux"
+    ],
+    "source": "https://github.com/thunderbird/thunderbolt/blob/main/docs/internals/architecture/README.md",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "ux",
+    "term": "UX",
+    "expansion": "User experience",
+    "category": "Software development",
+    "difficulty": "Beginner",
+    "definition": "How usable and understandable a product feels in practice.",
+    "example": "Find and open a saved conversation easily.",
+    "technical": "UX includes task flow, accessibility, feedback and research.",
+    "misconception": "UX is broader than visual design.",
+    "analogy": "",
+    "related": [
+      "ui",
+      "technical-communication"
+    ],
+    "source": "https://github.com/thunderbird/thunderbolt/blob/main/docs/internals/architecture/README.md",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "git",
+    "term": "Git",
+    "expansion": "",
+    "category": "Software development",
+    "difficulty": "Beginner",
+    "definition": "A system for recording and comparing versions of files.",
+    "example": "Commit a change to a lesson.",
+    "technical": "Git stores snapshots and relationships between commits.",
+    "misconception": "Git and GitHub are not the same thing.",
+    "analogy": "A history of drafts.",
+    "related": [
+      "commit",
+      "repository"
+    ],
+    "source": "https://github.com/thunderbird/thunderbolt/blob/main/docs/internals/architecture/README.md",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "repository",
+    "term": "Repository",
+    "expansion": "",
+    "category": "Software development",
+    "difficulty": "Beginner",
+    "definition": "A collection of project files and version history.",
+    "example": "Store source and curriculum in GitHub.",
+    "technical": "A Git repository contains objects, references and tracked history.",
+    "misconception": "A repository can be private.",
+    "analogy": "A project archive.",
+    "related": [
+      "git",
+      "commit"
+    ],
+    "source": "https://github.com/thunderbird/thunderbolt/blob/main/docs/internals/architecture/README.md",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "commit",
+    "term": "Commit",
+    "expansion": "",
+    "category": "Software development",
+    "difficulty": "Beginner",
+    "definition": "A recorded snapshot of changes in Git history.",
+    "example": "Save a reviewed implementation checkpoint.",
+    "technical": "A commit references a tree and parent commit(s).",
+    "misconception": "A commit is not automatically deployed.",
+    "analogy": "A dated project checkpoint.",
+    "related": [
+      "git",
+      "repository"
+    ],
+    "source": "https://github.com/thunderbird/thunderbolt/blob/main/docs/internals/architecture/README.md",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "fork",
+    "term": "Fork",
+    "expansion": "",
+    "category": "Software development",
+    "difficulty": "Beginner",
+    "definition": "A separate copy of a source repository.",
+    "example": "Create a private research copy when permitted.",
+    "technical": "A fork can evolve independently while tracking upstream changes.",
+    "misconception": "A fork does not remove licensing duties.",
+    "analogy": "A copy of a recipe you can adjust.",
+    "related": [
+      "repository",
+      "open-source-software"
+    ],
+    "source": "https://github.com/thunderbird/thunderbolt/blob/main/docs/internals/architecture/README.md",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "runtime",
+    "term": "Runtime",
+    "expansion": "",
+    "category": "Software development",
+    "difficulty": "Beginner",
+    "definition": "The environment and logic that execute a program.",
+    "example": "Handle an active chat request.",
+    "technical": "A runtime manages execution and resources during operation.",
+    "misconception": "Source code and running behavior can differ.",
+    "analogy": "A running kitchen, rather than its recipe.",
+    "related": [
+      "harness",
+      "backend"
+    ],
+    "source": "https://github.com/thunderbird/thunderbolt/blob/main/docs/internals/architecture/README.md",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "client",
+    "term": "Client",
+    "expansion": "",
+    "category": "Networking",
+    "difficulty": "Beginner",
+    "definition": "Software that requests a service.",
+    "example": "A chat app requests inference.",
+    "technical": "A client initiates operations according to a protocol.",
+    "misconception": "A client can be a program, not just a person.",
+    "analogy": "A customer at a counter.",
+    "related": [
+      "server",
+      "protocol"
+    ],
+    "source": "https://www.thunderbolt.io/docs/using/connections",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "server",
+    "term": "Server",
+    "expansion": "",
+    "category": "Networking",
+    "difficulty": "Beginner",
+    "definition": "Software or a machine that provides a service.",
+    "example": "A model server answers inference requests.",
+    "technical": "A server listens or receives requests and processes them.",
+    "misconception": "A server does not have to be remote.",
+    "analogy": "A service counter.",
+    "related": [
+      "client",
+      "backend"
+    ],
+    "source": "https://www.thunderbolt.io/docs/using/connections",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "http",
+    "term": "HTTP",
+    "expansion": "Hypertext Transfer Protocol",
+    "category": "Networking",
+    "difficulty": "Beginner",
+    "definition": "A protocol for requests and responses over a network.",
+    "example": "A browser requests a page.",
+    "technical": "Methods, headers and status codes describe exchanges.",
+    "misconception": "HTTP alone does not encrypt traffic.",
+    "analogy": "A delivery request form.",
+    "related": [
+      "https",
+      "endpoint"
+    ],
+    "source": "https://www.thunderbolt.io/docs/using/connections",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "https",
+    "term": "HTTPS",
+    "expansion": "HTTP Secure",
+    "category": "Networking",
+    "difficulty": "Beginner",
+    "definition": "HTTP protected using TLS.",
+    "example": "Open a secure sign-in page.",
+    "technical": "TLS provides transport confidentiality and integrity with certificate-based identity checks.",
+    "misconception": "It does not establish end-to-end encryption of stored data.",
+    "analogy": "A sealed delivery tunnel.",
+    "related": [
+      "http",
+      "tls"
+    ],
+    "source": "https://www.thunderbolt.io/docs/using/connections",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "tls",
+    "term": "TLS",
+    "expansion": "Transport Layer Security",
+    "category": "Networking",
+    "difficulty": "Beginner",
+    "definition": "A protocol that protects information in transit.",
+    "example": "Secure a browser-to-server connection.",
+    "technical": "Cryptographic handshakes establish authenticated encrypted channels.",
+    "misconception": "The receiving service can still read the data.",
+    "analogy": "A protected courier route.",
+    "related": [
+      "https",
+      "end-to-end-encryption"
+    ],
+    "source": "https://www.thunderbolt.io/docs/using/connections",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "websocket",
+    "term": "WebSocket",
+    "expansion": "",
+    "category": "Networking",
+    "difficulty": "Beginner",
+    "definition": "A persistent two-way network connection.",
+    "example": "A client exchanges ongoing updates with a server.",
+    "technical": "After an opening handshake, either side can send messages.",
+    "misconception": "It does not automatically authorize actions.",
+    "analogy": "An open phone call.",
+    "related": [
+      "transport",
+      "streaming"
+    ],
+    "source": "https://www.thunderbolt.io/docs/using/connections",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "deployment",
+    "term": "Deployment",
+    "expansion": "",
+    "category": "Infrastructure and deployment",
+    "difficulty": "Intermediate",
+    "definition": "A running installation of an application.",
+    "example": "Operate a test instance on one server.",
+    "technical": "Deployment includes configuration, runtime, networking and storage.",
+    "misconception": "A code commit alone is not a deployment.",
+    "analogy": "Opening a shop after building it.",
+    "related": [
+      "backend",
+      "container"
+    ],
+    "source": "https://www.thunderbolt.io/docs/",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "self-hosting",
+    "term": "Self-hosting",
+    "expansion": "",
+    "category": "Infrastructure and deployment",
+    "difficulty": "Intermediate",
+    "definition": "Operating software on infrastructure you control.",
+    "example": "Run a workspace on your own server.",
+    "technical": "You manage installation, access, updates and backups.",
+    "misconception": "Self-hosting does not eliminate all costs or outside processing.",
+    "analogy": "Running your own kitchen.",
+    "related": [
+      "deployment",
+      "data-sovereignty"
+    ],
+    "source": "https://www.thunderbolt.io/docs/",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "container",
+    "term": "Container",
+    "expansion": "",
+    "category": "Infrastructure and deployment",
+    "difficulty": "Intermediate",
+    "definition": "A packaged application process with isolated dependencies.",
+    "example": "Run a backend using Docker.",
+    "technical": "Containers share a host kernel while isolating process resources.",
+    "misconception": "A container is not necessarily a virtual machine.",
+    "analogy": "A standardized shipping container.",
+    "related": [
+      "docker",
+      "deployment"
+    ],
+    "source": "https://www.thunderbolt.io/docs/",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "docker",
+    "term": "Docker",
+    "expansion": "",
+    "category": "Infrastructure and deployment",
+    "difficulty": "Intermediate",
+    "definition": "Software for packaging and running containers.",
+    "example": "Start a local test stack with Docker.",
+    "technical": "Images provide a reproducible filesystem and runtime configuration.",
+    "misconception": "Docker does not manage all security automatically.",
+    "analogy": "A standardized packaging system.",
+    "related": [
+      "container",
+      "docker-compose"
+    ],
+    "source": "https://www.thunderbolt.io/docs/",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "docker-compose",
+    "term": "Docker Compose",
+    "expansion": "",
+    "category": "Infrastructure and deployment",
+    "difficulty": "Intermediate",
+    "definition": "A tool for configuring and running multiple related containers.",
+    "example": "Run a database and backend together.",
+    "technical": "A Compose file describes services, networks and volumes.",
+    "misconception": "It is not the same as a multi-node orchestrator.",
+    "analogy": "A plan for several connected rooms.",
+    "related": [
+      "docker",
+      "kubernetes"
+    ],
+    "source": "https://www.thunderbolt.io/docs/",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "kubernetes",
+    "term": "Kubernetes",
+    "expansion": "",
+    "category": "Infrastructure and deployment",
+    "difficulty": "Intermediate",
+    "definition": "A system for orchestrating container workloads.",
+    "example": "Run a managed multi-service deployment.",
+    "technical": "Controllers reconcile workload state and networking across nodes.",
+    "misconception": "It can be excessive for a small test.",
+    "analogy": "A logistics coordinator.",
+    "related": [
+      "container",
+      "deployment"
+    ],
+    "source": "https://www.thunderbolt.io/docs/",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "infrastructure-as-code",
+    "term": "Infrastructure as code",
+    "expansion": "IaC",
+    "category": "Infrastructure and deployment",
+    "difficulty": "Intermediate",
+    "definition": "Infrastructure described using versioned code or configuration.",
+    "example": "Define a cloud deployment with Pulumi.",
+    "technical": "Tools reconcile desired resources with cloud infrastructure.",
+    "misconception": "It still requires credentials and cost awareness.",
+    "analogy": "A blueprint for a facility.",
+    "related": [
+      "deployment",
+      "self-hosting"
+    ],
+    "source": "https://www.thunderbolt.io/docs/",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "monitoring",
+    "term": "Monitoring",
+    "expansion": "",
+    "category": "Infrastructure and deployment",
+    "difficulty": "Intermediate",
+    "definition": "Observing system health and behavior.",
+    "example": "Track failures and latency.",
+    "technical": "Metrics, logs and alerts provide operational signals.",
+    "misconception": "Monitoring is not a guarantee of availability.",
+    "analogy": "Dashboard warning lights.",
+    "related": [
+      "deployment",
+      "baseline"
+    ],
+    "source": "https://www.thunderbolt.io/docs/",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "database",
+    "term": "Database",
+    "expansion": "",
+    "category": "Data storage and databases",
+    "difficulty": "Beginner",
+    "definition": "An organized system for storing and retrieving data.",
+    "example": "Store conversation records.",
+    "technical": "Database engines manage queries, persistence and consistency.",
+    "misconception": "A database is not necessarily a remote service.",
+    "analogy": "A filing cabinet.",
+    "related": [
+      "sqlite",
+      "postgresql"
+    ],
+    "source": "https://www.thunderbolt.io/docs/",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "sqlite",
+    "term": "SQLite",
+    "expansion": "",
+    "category": "Data storage and databases",
+    "difficulty": "Beginner",
+    "definition": "An embedded relational database engine.",
+    "example": "Keep records on a device.",
+    "technical": "SQLite operates on local database files without a separate database server.",
+    "misconception": "It is not a hosted PostgreSQL instance.",
+    "analogy": "A personal filing cabinet.",
+    "related": [
+      "database",
+      "local-first"
+    ],
+    "source": "https://www.thunderbolt.io/docs/",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "postgresql",
+    "term": "PostgreSQL",
+    "expansion": "",
+    "category": "Data storage and databases",
+    "difficulty": "Beginner",
+    "definition": "An open-source relational database server.",
+    "example": "Store backend records.",
+    "technical": "It provides SQL queries, transactions and access controls.",
+    "misconception": "It is not automatically a synchronization service.",
+    "analogy": "A shared records office.",
+    "related": [
+      "database",
+      "sql"
+    ],
+    "source": "https://www.thunderbolt.io/docs/",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "sql",
+    "term": "SQL",
+    "expansion": "Structured Query Language",
+    "category": "Data storage and databases",
+    "difficulty": "Beginner",
+    "definition": "A language for querying and changing relational data.",
+    "example": "Select a list of saved records.",
+    "technical": "SQL expresses table operations, filters and joins.",
+    "misconception": "SQL is not itself a database engine.",
+    "analogy": "A standard filing request.",
+    "related": [
+      "database",
+      "postgresql"
+    ],
+    "source": "https://www.thunderbolt.io/docs/",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "local-first",
+    "term": "Local-first",
+    "expansion": "",
+    "category": "Data storage and databases",
+    "difficulty": "Beginner",
+    "legacy": true,
+    "example": "Read a saved chat from a local database.",
+    "technical": "Local persistence and sync are distinct architectural concerns.",
+    "misconception": "Local-first does not mean no server is ever needed.",
+    "analogy": "Keep your own notebook and optionally copy it.",
+    "related": [
+      "sync",
+      "database"
+    ],
+    "source": "https://www.thunderbolt.io/docs/",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "sync",
+    "term": "Sync",
+    "expansion": "Synchronization",
+    "category": "Data storage and databases",
+    "difficulty": "Beginner",
+    "definition": "Keeping copies of information aligned across devices.",
+    "example": "Update a conversation on another device.",
+    "technical": "Sync reconciles changes and may need conflict resolution.",
+    "misconception": "Sync is not a substitute for backups.",
+    "analogy": "Keeping two notebooks aligned.",
+    "related": [
+      "local-first",
+      "database"
+    ],
+    "source": "https://www.thunderbolt.io/docs/",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "backup",
+    "term": "Backup",
+    "expansion": "",
+    "category": "Data storage and databases",
+    "difficulty": "Beginner",
+    "definition": "A separate recoverable copy of data.",
+    "example": "Export a study backup before resetting.",
+    "technical": "Restore tests establish whether data can be recovered.",
+    "misconception": "A synced copy can propagate deletion.",
+    "analogy": "A spare set of records.",
+    "related": [
+      "database",
+      "sync"
+    ],
+    "source": "https://www.thunderbolt.io/docs/",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "authentication",
+    "term": "Authentication",
+    "expansion": "",
+    "category": "Authentication and authorization",
+    "difficulty": "Intermediate",
+    "definition": "Checking who or what is requesting access.",
+    "example": "Sign in using an identity provider.",
+    "technical": "Credentials or assertions establish an identity.",
+    "misconception": "Being authenticated does not mean all actions are permitted.",
+    "analogy": "Showing identification.",
+    "related": [
+      "authorization",
+      "sso"
+    ],
+    "source": "https://www.thunderbolt.io/docs/",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "authorization",
+    "term": "Authorization",
+    "expansion": "",
+    "category": "Authentication and authorization",
+    "difficulty": "Intermediate",
+    "definition": "Deciding which actions an identity may perform.",
+    "example": "Allow reading but deny deleting a record.",
+    "technical": "Access policy checks identity, scope and resource.",
+    "misconception": "Signing in does not grant every permission.",
+    "analogy": "A key that opens only one room.",
+    "related": [
+      "authentication",
+      "oauth"
+    ],
+    "source": "https://www.thunderbolt.io/docs/",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "oauth",
+    "term": "OAuth",
+    "expansion": "Open Authorization",
+    "category": "Authentication and authorization",
+    "difficulty": "Intermediate",
+    "definition": "A framework for delegated access to a service.",
+    "example": "Grant limited calendar access.",
+    "technical": "An authorization server issues tokens with defined access properties.",
+    "misconception": "OAuth is not by itself an identity protocol.",
+    "analogy": "A limited valet key.",
+    "related": [
+      "authorization",
+      "oidc"
+    ],
+    "source": "https://www.thunderbolt.io/docs/",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "oidc",
+    "term": "OIDC",
+    "expansion": "OpenID Connect",
+    "category": "Authentication and authorization",
+    "difficulty": "Intermediate",
+    "definition": "An identity layer built on OAuth 2.0.",
+    "example": "Sign into an app using an identity provider.",
+    "technical": "An ID token conveys authentication claims to a relying party.",
+    "misconception": "It is distinct from delegated API access.",
+    "analogy": "A verified identity card.",
+    "related": [
+      "oauth",
+      "authentication"
+    ],
+    "source": "https://www.thunderbolt.io/docs/",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "saml",
+    "term": "SAML",
+    "expansion": "Security Assertion Markup Language",
+    "category": "Authentication and authorization",
+    "difficulty": "Intermediate",
+    "definition": "A standard for exchanging identity and access assertions.",
+    "example": "Use organization sign-in for a workspace.",
+    "technical": "Signed XML assertions can convey authentication attributes.",
+    "misconception": "It is not a database or password manager.",
+    "analogy": "A signed letter of introduction.",
+    "related": [
+      "sso",
+      "authentication"
+    ],
+    "source": "https://www.thunderbolt.io/docs/",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "sso",
+    "term": "SSO",
+    "expansion": "Single sign-on",
+    "category": "Authentication and authorization",
+    "difficulty": "Intermediate",
+    "definition": "Use an existing sign-in system to access multiple applications.",
+    "example": "Sign in with an organization account.",
+    "technical": "Applications rely on a shared identity provider and trust configuration.",
+    "misconception": "It does not mean all applications share permissions.",
+    "analogy": "One building entrance, separate room keys.",
+    "related": [
+      "oidc",
+      "saml"
+    ],
+    "source": "https://www.thunderbolt.io/docs/",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "scim",
+    "term": "SCIM",
+    "expansion": "System for Cross-domain Identity Management",
+    "category": "Authentication and authorization",
+    "difficulty": "Intermediate",
+    "definition": "A standard for managing user identities across systems.",
+    "example": "Provision an employee account automatically.",
+    "technical": "HTTP APIs represent user and group lifecycle operations.",
+    "misconception": "Provisioning is separate from signing in.",
+    "analogy": "An employee directory update.",
+    "related": [
+      "authentication",
+      "authorization"
+    ],
+    "source": "https://www.thunderbolt.io/docs/",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "identity-provider",
+    "term": "Identity provider",
+    "expansion": "IdP",
+    "category": "Authentication and authorization",
+    "difficulty": "Intermediate",
+    "definition": "A service that authenticates users and supplies identity information.",
+    "example": "Use a company identity system for sign-in.",
+    "technical": "An application trusts configured assertions or tokens from the IdP.",
+    "misconception": "An IdP does not automatically grant access to all data.",
+    "analogy": "A trusted issuer of identity cards.",
+    "related": [
+      "sso",
+      "oidc"
+    ],
+    "source": "https://www.thunderbolt.io/docs/",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "data-sovereignty",
+    "term": "Data sovereignty",
+    "expansion": "",
+    "category": "Privacy and security",
+    "difficulty": "Intermediate",
+    "legacy": true,
+    "example": "Assess which organization and country control storage.",
+    "technical": "Location, contracts, processing routes and legal authority all matter.",
+    "misconception": "Storage location alone does not settle sovereignty.",
+    "analogy": "Knowing who controls a filing cabinet.",
+    "related": [
+      "privacy-boundary",
+      "self-hosting"
+    ],
+    "source": "https://www.thunderbolt.io/docs/",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "privacy-boundary",
+    "term": "Privacy boundary",
+    "expansion": "",
+    "category": "Privacy and security",
+    "difficulty": "Intermediate",
+    "legacy": true,
+    "example": "Send a prompt from a device to a hosted model.",
+    "technical": "Map data flows and identify controllers, access and retention.",
+    "misconception": "A private interface does not prove all processing is private.",
+    "analogy": "A doorway between secured rooms.",
+    "related": [
+      "data-sovereignty",
+      "cloud-model"
+    ],
+    "source": "https://www.thunderbolt.io/docs/",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "end-to-end-encryption",
+    "term": "End-to-end encryption",
+    "expansion": "E2EE",
+    "category": "Privacy and security",
+    "difficulty": "Intermediate",
+    "legacy": true,
+    "example": "Protect chat history from intermediary access where configured.",
+    "technical": "Key ownership, recovery mechanisms and encrypted fields determine actual coverage.",
+    "misconception": "It does not automatically protect prompts sent to a model.",
+    "analogy": "A locked box only intended recipients can open.",
+    "related": [
+      "tls",
+      "privacy-boundary"
+    ],
+    "source": "https://www.thunderbolt.io/docs/",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "credential",
+    "term": "Credential",
+    "expansion": "",
+    "category": "Privacy and security",
+    "difficulty": "Intermediate",
+    "definition": "Information used to prove identity or access rights.",
+    "example": "Use a test API key or token.",
+    "technical": "Credentials must be handled according to their scope and lifetime.",
+    "misconception": "Do not paste real credentials into educational logs.",
+    "analogy": "A key or access card.",
+    "related": [
+      "api-key",
+      "authentication"
+    ],
+    "source": "https://www.thunderbolt.io/docs/",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "least-privilege",
+    "term": "Least privilege",
+    "expansion": "",
+    "category": "Privacy and security",
+    "difficulty": "Intermediate",
+    "definition": "Give only the access needed for a task.",
+    "example": "Permit a lookup without granting writes.",
+    "technical": "Minimize scope, resource access and duration.",
+    "misconception": "Read access can still reveal sensitive data.",
+    "analogy": "A key for one room.",
+    "related": [
+      "authorization",
+      "tool"
+    ],
+    "source": "https://www.thunderbolt.io/docs/",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "key-escrow",
+    "term": "Key escrow",
+    "expansion": "",
+    "category": "Privacy and security",
+    "difficulty": "Intermediate",
+    "definition": "An arrangement for authorized recovery or custody of encryption keys.",
+    "example": "Allow controlled recovery under enterprise policy.",
+    "technical": "Escrow affects who may recover decryption keys and under what conditions.",
+    "misconception": "Escrow changes the trust assumptions; verify scope.",
+    "analogy": "A spare key held under agreed rules.",
+    "related": [
+      "end-to-end-encryption",
+      "data-sovereignty"
+    ],
+    "source": "https://www.thunderbolt.io/docs/",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "open-source-software",
+    "term": "Open-source software",
+    "expansion": "",
+    "category": "Open-source software",
+    "difficulty": "Beginner",
+    "legacy": true,
+    "example": "Read and modify permitted source files.",
+    "technical": "License terms govern rights and obligations.",
+    "misconception": "Visible source is not necessarily open source.",
+    "analogy": "A recipe shared with reuse conditions.",
+    "related": [
+      "fork",
+      "mpl"
+    ],
+    "source": "https://www.thunderbolt.io/docs/",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "mpl",
+    "term": "MPL",
+    "expansion": "Mozilla Public License",
+    "category": "Open-source software",
+    "difficulty": "Beginner",
+    "definition": "A file-level copyleft open-source license family.",
+    "example": "Review MPL 2.0 obligations before distributing changes.",
+    "technical": "Covered modified files may trigger source availability requirements on distribution.",
+    "misconception": "It does not automatically grant trademark rights.",
+    "analogy": "A recipe license with conditions.",
+    "related": [
+      "open-source-software",
+      "repository"
+    ],
+    "source": "https://www.thunderbolt.io/docs/",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "upstream",
+    "term": "Upstream",
+    "expansion": "",
+    "category": "Open-source software",
+    "difficulty": "Beginner",
+    "definition": "The original or parent project from which changes are drawn.",
+    "example": "Check Thunderbird's repository for changes.",
+    "technical": "A downstream fork can track upstream commits and releases.",
+    "misconception": "Upstream changes are not automatically merged.",
+    "analogy": "The original recipe publisher.",
+    "related": [
+      "fork",
+      "repository"
+    ],
+    "source": "https://www.thunderbolt.io/docs/",
+    "relevance": "General concept; use the linked product or protocol reference to verify applicability and version-specific behavior."
+  },
+  {
+    "id": "product-positioning",
+    "term": "Product positioning",
+    "expansion": "",
+    "category": "Product marketing and technical communication",
+    "difficulty": "Beginner",
+    "legacy": true,
+    "example": "Explain why controllable AI infrastructure matters to an organization.",
+    "technical": "Positioning combines target audience, alternatives, differentiators and evidence.",
+    "misconception": "It is not a list of unverified feature claims.",
+    "analogy": "",
+    "related": [
+      "technical-communication",
+      "cta"
+    ],
+    "source": "",
+    "relevance": "General communication practice for the learning project, not a product feature."
+  },
+  {
+    "id": "technical-communication",
+    "term": "Technical communication",
+    "expansion": "",
+    "category": "Product marketing and technical communication",
+    "difficulty": "Beginner",
+    "legacy": true,
+    "example": "Explain MCP without relying on acronyms.",
+    "technical": "Use reader-centered structure, examples and evidence with explicit limits.",
+    "misconception": "Simplification must not change the meaning.",
+    "analogy": "",
+    "related": [
+      "product-positioning",
+      "baseline"
+    ],
+    "source": "",
+    "relevance": "General communication practice for the learning project, not a product feature."
+  },
+  {
+    "id": "cta",
+    "term": "CTA",
+    "expansion": "Call to action",
+    "category": "Product marketing and technical communication",
+    "difficulty": "Beginner",
+    "legacy": true,
+    "example": "Invite a reader to consult a setup guide.",
+    "technical": "A CTA connects a message to a specific action.",
+    "misconception": "It should not promise unavailable functionality.",
+    "analogy": "",
+    "related": [
+      "product-positioning",
+      "technical-communication"
+    ],
+    "source": "",
+    "relevance": "General communication practice for the learning project, not a product feature."
+  },
+  {
+    "id": "community-engagement",
+    "term": "Community engagement",
+    "expansion": "",
+    "category": "Product marketing and technical communication",
+    "difficulty": "Beginner",
+    "legacy": true,
+    "example": "Answer a user's question and record feedback.",
+    "technical": "Engagement includes listening, responding and learning from feedback.",
+    "misconception": "It is not simply advertising.",
+    "analogy": "",
+    "related": [
+      "technical-communication",
+      "product-positioning"
+    ],
+    "source": "",
+    "relevance": "General communication practice for the learning project, not a product feature."
+  },
+  {
+    "id": "baseline",
+    "term": "Baseline",
+    "expansion": "",
+    "category": "Product marketing and technical communication",
+    "difficulty": "Beginner",
+    "legacy": true,
+    "example": "Record an expected stock calculation before evaluating AI output.",
+    "technical": "Hold input and measurement conditions steady for meaningful comparisons.",
+    "misconception": "A single success does not prove general reliability.",
+    "analogy": "A starting measurement.",
+    "related": [
+      "monitoring",
+      "inference"
+    ],
+    "source": "",
+    "relevance": "General communication practice for the learning project, not a product feature."
+  }
+]
