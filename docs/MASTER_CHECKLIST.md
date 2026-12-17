@@ -1,5 +1,7 @@
 # Master completion checklist
 
+**Feature freeze (2026-12-17):** Learning Hub production release [PR #10](https://github.com/jenozu/thunderbolt/pull/10) is owner-approved and merged. Only material defect/security fixes, verification and documentation maintenance are permitted; optional innovation implementation is deferred. This does not complete any educational deliverable.
+
 **Current focus:** [Portfolio-first priorities and workstream register](PROJECT_FOCUS.md). Phase 1 firsthand learning and D01–D05 take precedence over optional tooling and innovation.
 
 Status: Phase 0 complete for repository foundation; Phase 1 ready. All remaining work is unchecked unless evidence exists. This is the permanent progress tracker; update with links to completed work.
