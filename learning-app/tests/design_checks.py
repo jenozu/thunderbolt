@@ -28,7 +28,7 @@ with sync_playwright() as p:
                 for view in VIEWS:
                     page.goto(BASE + view)
                     expect(page.locator("html")).to_have_attribute("data-theme", theme)
-                    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (engine.name, width, view, "horizontal scroll")
+                    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (engine.name, width, view, "horizontal scroll", page.evaluate("Array.from(document.querySelectorAll('main *')).filter(e=>e.getBoundingClientRect().right>innerWidth+1).slice(0,12).map(e=>[e.tagName,e.id,e.className?.baseVal||e.className,Math.round(e.getBoundingClientRect().right)])"))
                     # Theme tokens actually differ: dark background is dark, light is light.
                     lum = page.evaluate("""() => { const c = getComputedStyle(document.body).backgroundColor.match(/\\d+/g).map(Number);
                         return (0.2126*c[0] + 0.7152*c[1] + 0.0722*c[2]) / 255; }""")
