@@ -84,7 +84,7 @@ Status: Phase 0 complete for repository foundation; Phase 1 ready. All remaining
 - [x] I0.05 Capture conversation ideas and I11 export requirements in [Product Ideas & Opportunities](PRODUCT_IDEAS.md).
 - [ ] I3.05 Validate upstream export and attachment capabilities; scope and implement I11 in a later approved workstream.
 - [x] I0.06 Owner approved a separate Ideas Lab page with a single navigation entry (2026-12-16).
-- [ ] I0.07 Verify Ideas Lab browser checks and protected production deployment.
+- [x] I0.07 Verify Ideas Lab browser checks and protected production deployment. [Release browser acceptance](https://github.com/jenozu/thunderbolt/actions/runs/49992570218) covers Ideas Lab navigation, search and details; [latest main privacy](https://github.com/jenozu/thunderbolt/actions/runs/49992879571) passed and production alias/authentication verified on 2026-12-17. No native upstream feature or owner learning completion implied.
 
 - [x] I0.08 Capture Scope Guardian I12 in [specification](SCOPE_GUARDIAN_SPEC.md).
 - [ ] I3.06 Build and verify standalone Scope Guardian engine and demo.
