@@ -8,6 +8,10 @@ Learn Thunderbolt by studying its upstream source and progressively prototyping 
 
 This is Track B (innovation), alongside Track A (existing guided learning and product education). It complements, rather than replaces, D01–D05 and the original ten-session plan. No job offer, official feature commitment, endorsement or permission to publish is assumed.
 
+See the [custom workspace specification](CUSTOM_WORKSPACE_SPEC.md) for the consolidated owner-endorsed direction, integration with Voyages and Master Harness, task-linked windows, cross-agent orchestration and weighted progress requirements.
+
+For the living idea register and conversation export requirements, see [Product Ideas & Opportunities](PRODUCT_IDEAS.md).
+
 ## Proposed backlog
 
 All items are ideas, not implemented or verified capabilities. Complexity and sequence are preliminary until upstream source/build validation.
@@ -22,6 +26,12 @@ All items are ideas, not implemented or verified capabilities. Complexity and se
 | I06 | Project tracking is scattered across chats and documents | Native command centre for assignments, dependencies, master checklist, decision log, blockers and handoffs | High | Proposed |
 | I07 | Repeated instructions and handoffs consume time | Reusable, user-approved workflows with explicit inputs, steps and outputs | High | Proposed |
 | I08 | Generic UI does not match the owner's work style | Custom visual identity, accessible desktop workspace layout and keyboard navigation | Low–moderate | Proposed |
+| I09 | Finding task-specific chats requires navigating long conversations | Clickable task bars, persistent orchestrator, task-linked sessions and detachable multi-monitor windows | Moderate–high | Proposed |
+| I10 | Task counts hide meaningful project progress | Verified weighted progress, per-task percentage-point contribution, phase/sidebar bars and scope-aware history | Moderate | Proposed |
+| I11 | Share links are often inaccessible to receiving AI applications | Export actual conversations as TXT, Markdown or searchable PDF, with optional portable attachments and clear scope/privacy controls | Pending feasibility | Proposed; later feature |
+| I12 | Extended exploration and scope expansion impede release completion | Optional Scope Guardian, idea prioritization, focus modes and owner-approved scope proposals | Moderate–high; standalone first | Proposed; [specification](SCOPE_GUARDIAN_SPEC.md) |
+
+| I13 | Generic chat titles and disconnected histories make past work difficult to locate | Canonical phase/task titles, stable session metadata, searchable conversation index and portable references | Foundational metadata; indexing later | Proposed; [specification](CONVERSATION_NAMING_SPEC.md) |
 
 ## First demonstrator: side-by-side threaded conversations
 
@@ -46,7 +56,7 @@ I03 follow-up acceptance: show the source thread and selected summary/report, re
 2. Make minimal UI prototypes and validate layout with real workflows.
 3. Implement I01 split-screen/tabs, then I02 parent/child threads; test and demonstrate each independently.
 4. Add I03 context inheritance and reporting with explicit consent and isolation.
-5. Evaluate I04–I07 only after MVP evidence and feedback; I08 may be developed incrementally.
+5. Evaluate I04–I07 only after MVP evidence and feedback; I08 may be developed incrementally. Follow the workspace specification for I09–I10 and the integration sequence.
 
 Keep the learning/portfolio repository as the planning source of truth; choose an isolated implementation repository or fork after license and privacy review. No source fork, provider integration or application code has been created by this planning entry. Open source does not imply free proprietary model access, portable ChatGPT/Claude subscriptions or access to existing chat history. No paid services without approval.
 

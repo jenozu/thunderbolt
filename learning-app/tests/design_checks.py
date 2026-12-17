@@ -13,7 +13,7 @@ SEED = {"version": 1, "theme": "dark", "completed": {L + "lesson-1.1": "2026-12-
         "answers": {}, "notes": [{"id": "synthetic-1", "title": "Synthetic note", "body": "Synthetic body.", "category": "Question",
                                   "scope": "general", "created": "2026-12-15T09:00:00.000Z", "modified": "2026-12-15T09:00:00.000Z"}]}
 VIEWS = ["#dashboard", "#library", "#lesson/" + L + "lesson-1.1", "#lesson/" + L + "lesson-1.3",
-         "#exercise/" + L + "exercise-01", "#exercises", "#notes", "#articles", "#settings"]
+         "#exercise/" + L + "exercise-01", "#exercises", "#notes", "#articles", "#ideas", "#ideas/I11", "#documentation", "#videos", "#settings"]
 
 with sync_playwright() as p:
     for engine in (p.chromium, p.webkit):
@@ -33,6 +33,13 @@ with sync_playwright() as p:
                     lum = page.evaluate("""() => { const c = getComputedStyle(document.body).backgroundColor.match(/\\d+/g).map(Number);
                         return (0.2126*c[0] + 0.7152*c[1] + 0.0722*c[2]) / 255; }""")
                     assert (lum < 0.2) if theme == "dark" else (lum > 0.8), (theme, lum)
+                # Representative later core and optional plates in both themes.
+                for view in ("#lesson/session-08/module-01/lesson-8.1", "#lesson/track-b/module-03/lesson-11.6", "#lesson/track-b/module-05/lesson-11.9"):
+                    page.goto(BASE + view)
+                    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (engine.name, width, view, theme)
+                    for img in page.locator("main img").all():
+                        img.scroll_into_view_if_needed()
+                        page.wait_for_function("(img) => img.complete && img.naturalWidth > 0", arg=img.element_handle())
                 # Reduced motion disables transitions.
                 assert page.evaluate("getComputedStyle(document.querySelector('button, .button')).transitionDuration.split(',').every(d => parseFloat(d) === 0)")
                 # Keyboard focus is visible on links and buttons.

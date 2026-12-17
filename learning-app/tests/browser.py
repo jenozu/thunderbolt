@@ -119,12 +119,95 @@ with sync_playwright() as p:
             page.get_by_role("button", name="Delete", exact=True).click()
             expect(page.get_by_role("heading", name="Synthetic video")).not_to_be_visible()
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            page.goto(BASE + "#ideas")
+            expect(page.get_by_role("heading", name="Ideas Lab", exact=True)).to_be_visible()
+            if width <= 820:
+                page.get_by_role("button", name="Toggle navigation").click()
+                expect(page.get_by_role("link", name="Ideas Lab", exact=True)).to_be_visible()
+                page.get_by_role("link", name="Ideas Lab", exact=True).click()
+                page.keyboard.press("Escape")
+            idea_count = page.evaluate("async () => (await import('/content.js')).default.ideas.length")
+            assert idea_count >= 13
+            expect(page.locator("#idea-results .idea-row")).to_have_count(idea_count)
+            page.get_by_label("Search ideas").fill("I11")
+            expect(page.locator("#idea-results .idea-row")).to_have_count(1)
+            page.get_by_label("Category").select_option("Workspace")
+            expect(page.get_by_text("No ideas match your search.")).to_be_visible()
+            page.get_by_label("Category").select_option("Portability")
+            page.get_by_role("link", name="I11", exact=False).click()
+            expect(page.get_by_role("heading", name="Conversation portability and export", exact=True)).to_be_visible()
+            expect(page.get_by_role("heading", name="Acceptance criteria", exact=True)).to_be_visible()
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            page.screenshot(path=str(OUT / f"{engine.name}-{width}-ideas-detail.png"), full_page=True)
+            page.get_by_role("link", name="Back to Ideas Lab").click()
+            expect(page.locator("#idea-results .idea-row")).to_have_count(idea_count)
+            page.get_by_label("Search ideas").fill("I12")
+            page.get_by_role("link", name="I12", exact=False).click()
+            expect(page.get_by_role("heading", name="Scope Guardian and intelligent idea prioritization", exact=True)).to_be_visible()
+            expect(page.get_by_role("link", name="Read source specification")).to_have_attribute("href", "https://github.com/jenozu/thunderbolt/blob/main/docs/SCOPE_GUARDIAN_SPEC.md")
+            page.get_by_role("link", name="Back to Ideas Lab").click()
+            page.get_by_label("Search ideas").fill("I13")
+            page.get_by_role("link", name="I13", exact=False).click()
+            expect(page.get_by_role("heading", name="Structured conversation naming and retrieval", exact=True)).to_be_visible()
+            expect(page.get_by_role("link", name="Read source specification")).to_have_attribute("href", "https://github.com/jenozu/thunderbolt/blob/main/docs/CONVERSATION_NAMING_SPEC.md")
+            page.get_by_role("link", name="Back to Ideas Lab").click()
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            page.screenshot(path=str(OUT / f"{engine.name}-{width}-ideas.png"), full_page=True)
             page.goto(BASE + "#library")
             if width <= 820:
                 page.get_by_role("button", name="Toggle navigation").click()
                 expect(page.get_by_role("navigation")).to_be_visible()
                 page.keyboard.press("Escape")
                 expect(page.get_by_role("navigation")).not_to_be_visible()
+            # Expanded curriculum: discover actual generated content; verify every route.
+            curriculum = page.evaluate("async () => (await import('/content.js')).default.sessions")
+            core = [s for s in curriculum if not s.get("optional")]
+            optional = [s for s in curriculum if s.get("optional")]
+            assert len(core) == 10 and [s["id"] for s in optional] == ["track-b", "track-c"]
+            assert sum(len(m["lessons"]) for m in optional[0]["modules"]) == 9
+            assert sum(len(m["lessons"]) for m in optional[1]["modules"]) == 30
+            assert sum(len(m["lessons"]) for s in core for m in s["modules"]) == 45
+            page.goto(BASE + "#library")
+            expect(page.get_by_role("heading", name="Optional Track B — Product innovation and engineering")).to_be_visible()
+            page.get_by_label("Search lessons").fill("parent-child context boundaries")
+            expect(page.locator("#library-results").get_by_text("Design explicit parent-child context boundaries", exact=True)).to_be_visible()
+            for s in curriculum:
+                for m in s["modules"]:
+                    for lesson in m["lessons"]:
+                        page.goto(BASE + "#lesson/" + lesson["id"])
+                        expect(page.get_by_role("heading", name=lesson["title"], exact=True)).to_be_visible()
+                        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (engine.name, width, lesson["id"])
+                        # Optional discussion diagrams are intentionally collapsed by default.
+                        # Exercise the actual disclosure control before checking all images.
+                        discussion = page.locator("main details.discussion")
+                        if discussion.count():
+                            expect(discussion).not_to_have_attribute("open", "")
+                            discussion.locator("summary").click()
+                            expect(discussion).to_have_attribute("open", "")
+                        for image in page.locator("main img").all():
+                            image.scroll_into_view_if_needed()
+                            expect(image).to_be_visible()
+                            page.wait_for_function("(img) => img.complete && img.naturalWidth > 0", arg=image.element_handle())
+                    for exercise in m["exercises"]:
+                        page.goto(BASE + "#exercise/" + exercise["id"])
+                        expect(page.get_by_role("heading", name=exercise["title"], exact=True)).to_be_visible()
+                        expect(page.locator("[data-question]")).to_have_count(len(exercise["questions"]))
+            # Core progression must not silently continue into the optional track.
+            last = core[-1]["modules"][-1]["lessons"][-1]
+            page.goto(BASE + "#lesson/" + last["id"])
+            expect(page.get_by_role("link", name="Back to library")).to_be_visible()
+            first_optional = optional[0]["modules"][0]["lessons"][0]
+            page.goto(BASE + "#lesson/" + first_optional["id"])
+            expect(page.get_by_role("link", name="← Library", exact=False)).to_be_visible()
+            # Optional completion is persisted but does not change the core count.
+            page.get_by_role("button", name="Mark lesson complete").click()
+            page.goto(BASE + "#dashboard")
+            expect(page.get_by_text("0 of 45 lessons · 0%", exact=True).first).to_be_visible()
+            page.goto(BASE + "#lesson/" + first_optional["id"])
+            expect(page.get_by_role("button", name="Completed — undo")).to_be_visible()
+            page.get_by_role("button", name="Completed — undo").click()
+            page.screenshot(path=str(OUT / f"{engine.name}-{width}-optional-lesson.png"), full_page=True)
+            page.goto(BASE + "#library")
             page.keyboard.press("Tab")
             assert not errors, errors
             page.close()

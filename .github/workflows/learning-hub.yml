@@ -1,9 +1,9 @@
 name: Learning Hub
 on:
   push:
-    paths: ['learning-app/**', 'learning/**', 'assets/diagrams/**', 'deliverables/02-technical-writing/article-ideas.md', '.github/workflows/learning-hub.yml']
+    paths: ['learning-app/**', 'learning/**', 'assets/diagrams/**', 'deliverables/02-technical-writing/article-ideas.md', 'docs/PRODUCT_IDEAS.md', 'docs/SCOPE_GUARDIAN_SPEC.md', '.github/workflows/learning-hub.yml']
   pull_request:
-    paths: ['learning-app/**', 'learning/**', 'assets/diagrams/**', 'deliverables/02-technical-writing/article-ideas.md', '.github/workflows/learning-hub.yml']
+    paths: ['learning-app/**', 'learning/**', 'assets/diagrams/**', 'deliverables/02-technical-writing/article-ideas.md', 'docs/PRODUCT_IDEAS.md', 'docs/SCOPE_GUARDIAN_SPEC.md', '.github/workflows/learning-hub.yml']
 permissions:
   contents: read
 jobs:
@@ -27,7 +27,7 @@ jobs:
       - run: npm audit --audit-level=high
       - name: Loopback HTTP smoke test
         run: |
-          npm start &
+          node serve.mjs &
           pid=$!
           trap 'kill $pid || true' EXIT
           for attempt in {1..20}; do curl -fsS http://127.0.0.1:3000/ -o /tmp/hub.html && break; sleep 1; done
@@ -44,7 +44,7 @@ jobs:
           python -m playwright install --with-deps chromium webkit
       - name: Browser acceptance tests
         run: |
-          npm start &
+          node serve.mjs &
           pid=$!
           trap 'kill $pid || true' EXIT
           for attempt in {1..20}; do curl -fsS http://127.0.0.1:3000/ -o /dev/null && break; sleep 1; done
