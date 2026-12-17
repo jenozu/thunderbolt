@@ -1,3 +1,4 @@
+import { validatePosts } from './publisher-model.js';
 // Pure editorial model, shared by browser and Node tests. No API or network access.
 export const KEY='thunderbolt-studio-v1';
 export const STAGES=['Idea','Research required','Research in progress','Testing required','Ready to outline','Drafting','Editing','Technical review','Ready for portfolio','Approved for publication','Archived'];
@@ -72,7 +73,7 @@ export const SEED_PLANS={
 export const CALENDAR=[['Week 1','cs-02','Article'],['Week 1','cs-06','Video'],['Week 2','cs-07','Article'],['Week 2','cs-08','Carousel'],['Week 3','cs-13','Tutorial'],['Week 3','cs-19','Infographic'],['Week 4','cs-01','Article'],['Week 4','cs-34','Video']];
 export const CHECKS=['Technical accuracy','Verified claims','Original contribution','Clear audience','Useful educational objective','Visual quality','Privacy review','Editorial review','Unofficial project disclaimer'];
 export const ASSETS=['Workspace roles','Protocol boundaries','Billing routes','Data boundaries','Deployment boundary'];
-export const fresh=()=>({version:1,personal:[],overrides:{},drafts:[]});
+export const fresh=()=>({version:1,personal:[],overrides:{},drafts:[],posts:[]});
 const str=x=>typeof x==='string';
 const record=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const date=x=>str(x)&&(x===''||(/^\d{4}-\d{2}-\d{2}$/.test(x)&&!Number.isNaN(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x));
@@ -85,7 +86,7 @@ export function validate(data){
  if(data.drafts.some(d=>!record(d)||strings.some(k=>!str(d[k]))||!/^draft-[a-z0-9-]+$/.test(d.id)||!Object.hasOwn(FORMATS,d.format)||!STAGES.includes(d.stage)||!EVIDENCE.includes(d.evidence)||!date(d.production)||!date(d.publication)||typeof d.portfolio!=='boolean'||!str(d.portfolioCategory)||!Array.isArray(d.checks)||d.checks.some(c=>!CHECKS.includes(c))||!str(d.series))||!unique(data.drafts.map(d=>d.id)))throw Error('Invalid drafts');
  if(data.drafts.some(d=>!unique(d.checks)||(['Ready for portfolio','Approved for publication'].includes(d.stage)&&(!d.title.trim()||!d.body.trim()||d.checks.length!==CHECKS.length||!['Officially documented','Personally tested'].includes(d.evidence)))))throw Error('Invalid readiness or approval state');
  const map=new Map(data.drafts.map(d=>[d.id,d]));for(const d of data.drafts){const seen=new Set([d.id]);let p=d.parent;while(p){if(!map.has(p)||seen.has(p)||map.get(p).topic!==d.topic)throw Error('Invalid draft relationship');seen.add(p);p=map.get(p).parent;}}
- return data;
+ return {...data,posts:validatePosts(data.posts===undefined?[]:data.posts)};
 }
 export function load(storage){try{const raw=storage.getItem(KEY);return {data:raw?validate(JSON.parse(raw)):fresh(),warning:'',raw};}catch(e){let raw=null;try{raw=storage.getItem(KEY);}catch{}return {data:fresh(),warning:'Studio storage recovery required: '+e.message,raw};}}
 export function filterIdeas(items,filters,overrides={}){
