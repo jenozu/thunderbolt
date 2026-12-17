@@ -75,7 +75,7 @@ export const ASSETS=['Workspace roles','Protocol boundaries','Billing routes','D
 export const fresh=()=>({version:1,personal:[],overrides:{},drafts:[]});
 const str=x=>typeof x==='string';
 const record=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
-const date=x=>str(x)&&(x===''||/^\d{4}-\d{2}-\d{2}$/.test(x)&&!Number.isNaN(Date.parse(x)));
+const date=x=>str(x)&&(x===''||(/^\d{4}-\d{2}-\d{2}$/.test(x)&&!Number.isNaN(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x));
 const unique=a=>new Set(a).size===a.length;
 export function validate(data){
  if(!record(data)||data.version!==1||!Array.isArray(data.personal)||!record(data.overrides)||!Array.isArray(data.drafts))throw Error('Unsupported Studio backup');
@@ -84,7 +84,7 @@ export function validate(data){
  const strings=['id','topic','title','body','notes','sources','versionInfo','claims','testResults','screenshots','questions','limitations','followup','created','updated','audience','level','tone','depth','duration','objective','cta','diagrams','related','platform','parent'];
  if(data.drafts.some(d=>!record(d)||strings.some(k=>!str(d[k]))||!/^draft-[a-z0-9-]+$/.test(d.id)||!Object.hasOwn(FORMATS,d.format)||!STAGES.includes(d.stage)||!EVIDENCE.includes(d.evidence)||!date(d.production)||!date(d.publication)||typeof d.portfolio!=='boolean'||!str(d.portfolioCategory)||!Array.isArray(d.checks)||d.checks.some(c=>!CHECKS.includes(c))||!str(d.series))||!unique(data.drafts.map(d=>d.id)))throw Error('Invalid drafts');
  if(data.drafts.some(d=>!unique(d.checks)||(['Ready for portfolio','Approved for publication'].includes(d.stage)&&(d.checks.length!==CHECKS.length||!['Officially documented','Personally tested'].includes(d.evidence)))))throw Error('Invalid readiness or approval state');
- const map=new Map(data.drafts.map(d=>[d.id,d]));for(const d of data.drafts){const seen=new Set([d.id]);let p=d.parent;while(p){if(!map.has(p)||seen.has(p))throw Error('Invalid draft relationship');seen.add(p);p=map.get(p).parent;}}
+ const map=new Map(data.drafts.map(d=>[d.id,d]));for(const d of data.drafts){const seen=new Set([d.id]);let p=d.parent;while(p){if(!map.has(p)||seen.has(p)||map.get(p).topic!==d.topic)throw Error('Invalid draft relationship');seen.add(p);p=map.get(p).parent;}}
  return data;
 }
 export function load(storage){try{const raw=storage.getItem(KEY);return {data:raw?validate(JSON.parse(raw)):fresh(),warning:'',raw};}catch(e){let raw=null;try{raw=storage.getItem(KEY);}catch{}return {data:fresh(),warning:'Studio storage recovery required: '+e.message,raw};}}
@@ -109,5 +109,5 @@ export function prompt(o,c={}){return 'Act as a technical editor for an independ
 export function newDraft(o,c={},id='draft-'+crypto.randomUUID(),now=new Date().toISOString()){
  const fmt=c.format||'Article';return {id,topic:o.id,title:o.title,format:fmt,body:brief(o,c),notes:'',sources:o.sources.map(s=>SOURCES[s]).join('\n'),versionInfo:'',claims:'',testResults:'',screenshots:'',questions:'',limitations:'',followup:'',evidence:'Unverified',stage:'Drafting',created:now,updated:now,audience:c.audience||o.audience,level:c.level||o.level,tone:c.tone||'Clear and neutral',depth:c.depth||'Conceptual plus examples',duration:c.duration||'',objective:c.objective||o.objective,cta:c.cta||'',diagrams:c.diagrams||o.diagram,related:c.related||'',platform:c.platform||'',parent:c.parent||'',production:'',publication:'',portfolio:false,portfolioCategory:'Technical writing',checks:[],series:c.series||''};
 }
-export function move(d,stage,confirmed=false){if(!STAGES.includes(stage))throw Error('Unknown stage');if(['Ready for portfolio','Approved for publication'].includes(stage)&&(!confirmed||d.checks.length!==CHECKS.length||!['Officially documented','Personally tested'].includes(d.evidence)))throw Error('Complete the readiness checklist, evidence review and explicit approval first');return {...d,stage,updated:new Date().toISOString()};}
+export function move(d,stage,confirmed=false){if(!STAGES.includes(stage))throw Error('Unknown stage');if(['Ready for portfolio','Approved for publication'].includes(stage)&&(!confirmed||!d.title.trim()||!d.body.trim()||d.checks.length!==CHECKS.length||!['Officially documented','Personally tested'].includes(d.evidence)))throw Error('Complete the readiness checklist, evidence review and explicit approval first');return {...d,stage,updated:new Date().toISOString()};}
 export function personalIdea(title,question,objective,category='Personal'){return {id:'personal-'+crypto.randomUUID(),title,category,audience:'New users',level:'Beginner',question,objective,formats:['Article','Tutorial'],sources:[],research:'Find and record official sources',test:'Plan a safe synthetic test',diagram:'Workspace roles',effort:'Medium',readiness:'Research required',priority:'Medium',status:'Research required',description:objective,dependencies:'Evidence review',value:'Unassessed'};}

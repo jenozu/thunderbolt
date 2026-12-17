@@ -46,16 +46,17 @@ function idea(o){
 function sourceList(o){return '<ul>'+o.sources.map(s=>'<li><a href="'+e(M.SOURCES[s])+'" target="_blank" rel="noopener noreferrer">'+e(s)+'</a></li>').join('')+'</ul>';}
 function related(o){
  const words={Fundamentals:/foundation|product|workspace/i,Protocols:/agent|protocol|mcp|acp/i,Tutorials:/setup|configur|connect/i,Privacy:/privacy|security|data|sync/i,Infrastructure:/deploy|host|infrastructure/i,'Cost & access':/model|cost|subscription|billing/i,Workflows:/workflow|project|skill/i,Comparisons:/model|agent|workspace/i,'Developer & enterprise':/enterprise|architecture|deploy/i}[o.category]||/workspace/i;
- const modules=(hub.sessions||[]).flatMap(s=>s.modules||[]).filter(m=>words.test(m.title)).slice(0,5);
- return '<h3>Related learning (suggested by title)</h3>'+ (modules.length?'<ul>'+modules.map(m=>'<li>'+ (m.lessons?.[0]?'<a href="#lesson/'+e(m.lessons[0].id)+'">'+e(m.title)+'</a>':e(m.title))+'</li>').join('')+'</ul>':note('Select relevant modules from the Learning Library.'))+note('Documentation Deep Dive linkage is pending that separate branch integration. Use the existing claim register for authoritative research records.');
+ const modules=(hub.sessions||[]).filter(s=>s.id!=='track-c').flatMap(s=>s.modules||[]).filter(m=>words.test(m.title)).slice(0,5);
+ const deep=(hub.sessions||[]).filter(s=>s.id==='track-c').flatMap(s=>s.modules||[]).filter(m=>words.test(m.title)).slice(0,5);
+ return '<h3>Related learning (suggested by title)</h3>'+ (modules.length?'<ul>'+modules.map(m=>'<li>'+ (m.lessons?.[0]?'<a href="#lesson/'+e(m.lessons[0].id)+'">'+e(m.title)+'</a>':e(m.title))+'</li>').join('')+'</ul>':note('Select relevant modules from the Learning Library.'))+ (deep.length?'<h3>Related Documentation Deep Dive (suggested by title)</h3><ul>'+deep.map(m=>'<li>'+(m.lessons?.[0]?'<a href="#lesson/'+e(m.lessons[0].id)+'">'+e(m.title)+'</a>':e(m.title))+'</li>').join('')+'</ul>':note('Documentation Deep Dive links appear when relevant Track C modules are available.'))+note('Use the existing claim register for authoritative research records.');
 }
 function personal(){return heading('Add a personal idea','Keep new ideas separate from curated research.')+'<form id="studio-personal" class="panel studio-panel">'+text('Title','title')+text('Reader question','question')+text('Educational objective','objective', '',true)+text('Category','category','Personal')+'<div class="actions"><button class="primary" type="submit">Create idea</button></div></form>';}
 function configForm(o,fmt,parent){
- const selectTopic='<label for="studio-topic">Topic</label><select id="studio-topic" name="topic"><option value="">Blank template</option>'+all().map(x=>'<option value="'+e(x.id)+'"'+(x.id===o?.id?' selected':'')+'>'+e(x.title)+'</option>').join('')+'</select>';
+ const selectTopic='<label for="studio-topic">Topic</label><select id="studio-topic" name="topic" '+(parent?'disabled':'')+'><option value="">Blank template</option>'+all().map(x=>'<option value="'+e(x.id)+'"'+(x.id===o?.id?' selected':'')+'>'+e(x.title)+'</option>').join('')+'</select>';
  return '<form id="studio-generate" data-parent="'+e(parent||'')+'" class="panel studio-panel">'+selectTopic+text('Title (blank template or override)','title',o?.title||'')+'<div class="studio-filters">'+select('Format','format',formatList,fmt)+text('Target audience','audience',o?.audience||'New users')+select('Difficulty','level',['Beginner','Intermediate','Advanced'],o?.level||'Beginner')+text('Technical depth','depth','Conceptual plus examples')+text('Tone','tone','Clear and neutral')+text('Reading / viewing duration','duration')+text('Platform','platform','General')+text('Call to action','cta')+'</div>'+text('Educational objective','objective',o?.objective||'',true)+text('Diagram requirements','diagrams',o?.diagram||'')+text('Related learning modules','related')+note('Research readiness: '+(o?.readiness||'Research required')+'. Generated frameworks are not AI-generated writing.')+'<div class="actions"><button class="primary" type="submit">Create editable draft</button>'+action('preview-template','Preview framework')+action('copy-template','Copy AI prompt')+'</div><div id="studio-template-output"></div></form>';
 }
 function generator(id,fmt,parent){
- const o=find(id);return heading('Develop content','Build a structured brief, then write in your own voice or use a copyable prompt with your existing AI assistant.')+configForm(o,formatList.includes(fmt)?fmt:'Article',parent)+panel('Proposed starter outlines',note('19 deterministic, topic-specific outline frameworks; they are not completed samples or tested procedures.')+M.SEEDS.map(([id,f])=>{const x=find(id);return x?'<div class="studio-count"><span>'+e(x.title)+' · '+e(f)+'</span>'+link('generate/'+id+'/'+encodeURIComponent(f),'Open','ghost')+'</div>':'';}).join(''));
+ const source=parent?draft(parent):null;const o=find(source?.topic||id);if(parent&&(!source||!o))return heading('Source draft unavailable','Return to your drafts before creating a derivative.');return heading('Develop content','Build a structured brief, then write in your own voice or use a copyable prompt with your existing AI assistant.')+configForm(o,formatList.includes(fmt)?fmt:'Article',parent)+panel('Proposed starter outlines',note('19 deterministic, topic-specific outline frameworks; they are not completed samples or tested procedures.')+M.SEEDS.map(([id,f])=>{const x=find(id);return x?'<div class="studio-count"><span>'+e(x.title)+' · '+e(f)+'</span>'+link('generate/'+id+'/'+encodeURIComponent(f),'Open','ghost')+'</div>':'';}).join(''));
 }
 function config(){const form=document.querySelector('#studio-generate');const c=Object.fromEntries([...form.querySelectorAll('[data-field]')].map(t=>[t.dataset.field,t.value]));const found=find(form.elements.topic.value);if(!found&&!c.title.trim())throw Error('Enter a title or select a topic');const o=found?{...found,title:c.title.trim()||found.title}:M.personalIdea(c.title.trim(),c.objective||'What should the reader learn?',c.objective||'Define an educational objective');return {o,c:{...c,parent:form.dataset.parent||''},newIdea:!found};}
 function markdown(md){ // escape first; no raw HTML, external images, or active Markdown links
@@ -122,12 +123,15 @@ function inputHandler(ev){
  if(t.dataset.filter){filters[t.dataset.filter]=t.type==='checkbox'?t.checked:t.value;const list=document.querySelector('#studio-results');if(list)list.innerHTML=ideaResults();return;}
  const id=location.hash.split('/')[2],d=draft(id);
  if(t.dataset.ideaField){patchIdea(id,{[t.dataset.ideaField]:t.value});return;}
- if(!d||!t.dataset.field&&!t.dataset.check)return;
+ if(!d||(!t.dataset.field&&t.dataset.check===undefined))return;
  const k=t.dataset.field;
  if(k==='stage')return; // handled on explicit change
- if(t.dataset.check!==undefined){const check=M.CHECKS[Number(t.dataset.check)],checks=t.checked?[...new Set([...d.checks,check])]:d.checks.filter(x=>x!==check);patchDraft(id,{checks,...(!t.checked&&['Ready for portfolio','Approved for publication'].includes(d.stage)?{stage:'Technical review'}:{})});return;}
+ if(t.dataset.check!==undefined){const check=M.CHECKS[Number(t.dataset.check)],checks=t.checked?[...new Set([...d.checks,check])]:d.checks.filter(x=>x!==check);const invalidated=!t.checked&&['Ready for portfolio','Approved for publication'].includes(d.stage);if(patchDraft(id,{checks,...(invalidated?{stage:'Technical review'}:{})})&&invalidated){const stage=document.querySelector('#studio-stage');if(stage)stage.value='Technical review';notify('Readiness changed: approval revoked.');}return;}
  const value=t.type==='checkbox'?t.checked:t.value;
- if(patchDraft(id,{[k]:value,...(['Ready for portfolio','Approved for publication'].includes(d.stage)&&!['production','publication','portfolio','portfolioCategory','series'].includes(k)?{stage:'Technical review',checks:[]}:{})})){
+ if(d[k]===value)return;
+ const invalidated=['Ready for portfolio','Approved for publication'].includes(d.stage)&&!['production','publication','portfolio','portfolioCategory','series'].includes(k);
+ if(patchDraft(id,{[k]:value,...(invalidated?{stage:'Technical review',checks:[]}:{})})){
+ if(invalidated){const stage=document.querySelector('#studio-stage');if(stage)stage.value='Technical review';document.querySelectorAll('[data-check]').forEach(x=>x.checked=false);notify('Substantive edit: approval revoked; review again.');}
  const msg=document.querySelector('#studio-save-status');if(msg)msg.textContent='Saved locally · '+draft(id).updated;
  if(k==='body')document.querySelector('#studio-preview').innerHTML=markdown(value);
  if(k==='diagrams')document.querySelector('#studio-asset').innerHTML=diagram(value);
@@ -136,7 +140,7 @@ function inputHandler(ev){
 document.addEventListener('input',inputHandler);
 document.addEventListener('change',async ev=>{
  if(!studioActive())return;const t=ev.target,id=location.hash.split('/')[2],d=draft(id);
- if(t.id==='studio-topic'){const o=find(t.value);if(o)go('generate/'+o.id+'/'+encodeURIComponent(document.querySelector('#studio-format').value));return;}
+ if(t.id==='studio-topic'){const o=find(t.value);go('generate/'+(o?.id||'')+'/'+encodeURIComponent(document.querySelector('#studio-format').value));return;}
  if(t.dataset.calendarFilter!==undefined){document.querySelector('#studio-schedule').innerHTML=schedule(state.drafts.filter(x=>(x.production||x.publication)&&(!t.value||x.format===t.value)));return;}
  if(t.dataset.field==='stage'&&d){try{const review=['Ready for portfolio','Approved for publication'].includes(t.value);if(review&&!confirm('Confirm human review and approve this editorial stage? Nothing will be published.')){t.value=d.stage;return;}const next=M.move(d,t.value,review);patchDraft(id,next);refresh();}catch(err){t.value=d.stage;error(err);}return;}
  if(t.id!=='studio-import'||!t.files?.[0])return;

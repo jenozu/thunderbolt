@@ -1,5 +1,7 @@
 # Thunderbolt — Product Education & Growth Portfolio
 
+**Current focus:** [Portfolio-first priorities and workstream register](docs/PROJECT_FOCUS.md). Phase 1 firsthand learning and D01–D05 take precedence over optional tooling and innovation.
+
 Independent work samples by Andel O'Bryan for a potential technical content, product marketing and community engagement contract.
 
 **Current phase:** Phase 1 — Product discovery (ready to begin).  
@@ -11,6 +13,7 @@ Demonstrate firsthand product understanding, accessible technical writing, compe
 
 ## Start here
 
+- [Product Ideas & Opportunities](docs/PRODUCT_IDEAS.md) — living collection of feature ideas, including portable conversation exports.
 - [Custom AI workspace specification](docs/CUSTOM_WORKSPACE_SPEC.md) — project-first harness, Voyages/Master Harness integration, task-linked conversations and weighted progress.
 - [Innovation backlog](docs/INNOVATION_BACKLOG.md) — custom AI workspace ideas, first MVP and technical portfolio supplement.
 - [Roadmap](ROADMAP.md) — ten working sessions and deliverable acceptance criteria.

@@ -13,7 +13,7 @@ SEED = {"version": 1, "theme": "dark", "completed": {L + "lesson-1.1": "2026-12-
         "answers": {}, "notes": [{"id": "synthetic-1", "title": "Synthetic note", "body": "Synthetic body.", "category": "Question",
                                   "scope": "general", "created": "2026-12-15T09:00:00.000Z", "modified": "2026-12-15T09:00:00.000Z"}]}
 VIEWS = ["#dashboard", "#library", "#lesson/" + L + "lesson-1.1", "#lesson/" + L + "lesson-1.3",
-         "#exercise/" + L + "exercise-01", "#exercises", "#notes", "#articles", "#settings"]
+         "#exercise/" + L + "exercise-01", "#exercises", "#notes", "#articles", "#ideas", "#ideas/I11", "#studio", "#studio/ideas", "#studio/idea/cs-01", "#studio/generate/cs-01/Article", "#studio/visuals", "#studio/calendar", "#settings"]
 
 with sync_playwright() as p:
     for engine in (p.chromium, p.webkit):

@@ -54,3 +54,7 @@
 @media(max-width:1000px){.studio-grid,.studio-editor,.studio-pipeline{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:820px){.tabbar{grid-template-columns:repeat(6,minmax(0,1fr))}.tabbar a{font-size:10px}.studio-nav{gap:3px}.studio-nav a{min-height:44px}.studio-body{min-height:360px}}
 @media(max-width:560px){.studio-filters{columns:1}.studio-row{align-items:flex-start}.studio-row .button{flex:none}.studio-dl{grid-template-columns:1fr;gap:4px}.studio-dl dd{margin-bottom:10px}}
+
+/* Keep nested editorial pages and six mobile tabs inside the shared shell. */
+.studio-nav a{overflow-wrap:anywhere}.studio-filters{columns:unset;display:grid;grid-template-columns:minmax(0,1fr);gap:4px}.studio-filters label{margin-top:10px}.studio-filters input,.studio-filters select{min-width:0;margin-bottom:4px}.studio-grid .panel{min-width:0}.studio-svg-text{font-size:12px}.studio-svg-label{font-size:10px}
+@media(max-width:820px){.studio-nav a{min-height:44px}.studio-grid .actions>*{max-width:100%}}

@@ -1,9 +1,9 @@
 name: Learning Hub
 on:
   push:
-    paths: ['learning-app/**', 'learning/**', 'assets/diagrams/**', 'deliverables/02-technical-writing/article-ideas.md', '.github/workflows/learning-hub.yml']
+    paths: ['learning-app/**', 'learning/**', 'assets/diagrams/**', 'deliverables/02-technical-writing/article-ideas.md', 'docs/PRODUCT_IDEAS.md', 'docs/SCOPE_GUARDIAN_SPEC.md', '.github/workflows/learning-hub.yml']
   pull_request:
-    paths: ['learning-app/**', 'learning/**', 'assets/diagrams/**', 'deliverables/02-technical-writing/article-ideas.md', '.github/workflows/learning-hub.yml']
+    paths: ['learning-app/**', 'learning/**', 'assets/diagrams/**', 'deliverables/02-technical-writing/article-ideas.md', 'docs/PRODUCT_IDEAS.md', 'docs/SCOPE_GUARDIAN_SPEC.md', '.github/workflows/learning-hub.yml']
 permissions:
   contents: read
 jobs:

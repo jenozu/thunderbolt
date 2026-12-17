@@ -29,5 +29,8 @@ See [content authoring](CONTENT_AUTHORING.md) and [implementation status](IMPLEM
 ## Troubleshooting
 If the build fails, read the exact missing reference or invalid metadata error and correct the source; never bypass validation. If local storage is unavailable, export if possible and use a normal browser profile. If port 3000 is occupied, set PORT to another local port; this creates a different storage origin.
 
+## Ideas Lab
+Open `#ideas` from the sidebar (on phones, open navigation). The build parses the canonical `docs/PRODUCT_IDEAS.md` idea table and optional `## Ixx — Title` detail sections. Search and category filtering are read-only, and each idea has a stable `#ideas/Ixx` route. Ideas do not count toward learning progress. Update the repository register rather than maintaining a second database. Details without a dedicated section link to the workspace specification. The app remains private and requires the existing deployment protection.
+
 ## Content Studio
-The integrated private editorial workspace is documented in [Content Studio authoring and implementation guide](CONTENT_STUDIO.md). It uses its own versioned local storage and separate export/import; no AI service, public portfolio or publication workflow is connected.
+The private editorial workspace is documented in [Content Studio authoring and implementation guide](CONTENT_STUDIO.md). It uses separate versioned browser storage and backup; no AI service or public publication workflow is connected.
