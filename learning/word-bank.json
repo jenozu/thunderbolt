@@ -989,7 +989,7 @@
       "baseline"
     ],
     "source": "https://www.thunderbolt.io/docs/self-hosting/monitoring/",
-    "relevance": "Relevant to running a self-hosted installation; consult the deployment-specific documentation before configuring it."
+    "relevance": "Documented: health probes, logs and optional traces are available, but the deployment operator must supply polling and alerting. Model health probes may incur provider costs."
   },
   {
     "id": "database",
@@ -1121,8 +1121,8 @@
       "database",
       "sync"
     ],
-    "source": "https://www.thunderbolt.io/docs/self-hosting/backup/",
-    "relevance": "Useful when reasoning about device storage, synchronization and deployment backups. The actual database and storage behavior depend on the architecture."
+    "source": "https://www.thunderbolt.io/docs/self-hosting/backup-and-restore/",
+    "relevance": "Documented: deployment operators must arrange database and configuration backups; server backups do not capture every kind of on-device user data. Restore and export behavior require separate verification."
   },
   {
     "id": "authentication",
@@ -1332,10 +1332,11 @@
       "privacy-boundary"
     ],
     "source": "https://www.thunderbolt.io/docs/admin/security-and-privacy/",
-    "relevance": "Documented: deployments support optional chat-history encryption. Enterprise key escrow can change recovery access. External model and tool processing is a separate boundary.",
+    "relevance": "Documentation discrepancy: the introduction describes optional chat-history encryption while the Backup and Restore guide describes encryption as always on. Verify the deployed build, encrypted fields, key recovery and escrow before asserting defaults; external inference and tool calls remain separate boundaries.",
     "aliases": [
       "E2EE"
-    ]
+    ],
+    "standard": "https://www.thunderbolt.io/docs/self-hosting/backup-and-restore/"
   },
   {
     "id": "credential",
