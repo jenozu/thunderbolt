@@ -77,6 +77,16 @@ with sync_playwright() as p:
             page.goto(BASE + "#documentation")
             expect(page.get_by_role("heading", name="Documentation", exact=True)).to_be_visible()
             expect(page.get_by_role("heading", name="Documentation progress")).to_be_visible()
+            # Catch collapsed grid tracks even when text wraps without page overflow.
+            rows = page.locator("#doc-results .lesson-link")
+            assert rows.count() == 35
+            for row in rows.all():
+                title_cell = row.locator("span").nth(1)
+                assert title_cell.evaluate("(el) => el.getBoundingClientRect().width >= 100"), title_cell.inner_text()
+                assert row.evaluate("(el) => el.getBoundingClientRect().width >= el.closest('.session').clientWidth * 0.8")
+                assert row.evaluate("(el) => el.getBoundingClientRect().height <= 120"), row.inner_text()
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            assert page.locator(".doc-progress-main").evaluate("(el) => {const a=el.querySelector('.meter-label').getBoundingClientRect(), b=el.querySelector('.button').getBoundingClientRect(); return a.right <= b.left || a.bottom <= b.top}")
             page.screenshot(path=str(OUT / f"{engine.name}-{width}-documentation.png"), full_page=True)
             page.get_by_label("Search documentation").fill("MCP tools versus ACP agents")
             page.locator("#doc-results").get_by_role("link", name="MCP tools versus ACP agents").click()
