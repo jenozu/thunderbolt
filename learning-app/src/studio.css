@@ -70,3 +70,21 @@
 .studio-count>.button{flex:0 0 auto;max-width:100%}
 .studio .actions{min-width:0;max-width:100%}
 .studio .actions>*{min-width:0;max-width:100%;white-space:normal}
+
+/* Publisher: monthly calendar and platform-specific composer. */
+.publisher-month{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px}
+.publisher-month label{margin:0}
+.publisher-month input{width:auto!important;max-width:100%}
+.publisher-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;margin-bottom:12px}
+.publisher-weekday{padding:8px 4px;text-align:center;background:var(--surface-2);font-size:var(--fs-xs);color:var(--muted)}
+.publisher-day{min-width:0;min-height:94px;padding:6px;background:var(--surface)}
+.publisher-day.empty-day{background:var(--bg-sunk)}
+.publisher-day-number{display:block;color:var(--muted);font-size:var(--fs-xs);margin-bottom:4px}
+.publisher-event{display:block;overflow:hidden;text-decoration:none;border-left:2px solid var(--accent);padding:4px 6px;margin-top:4px;background:var(--accent-soft);border-radius:var(--r-xs);font-size:11px;font-weight:600;overflow-wrap:anywhere}
+.publisher-event span{display:block;font-size:10px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.publisher-preview{padding:16px;border:1px solid var(--line-strong);border-radius:var(--r-md);background:var(--surface-2);min-width:0}
+.publisher-preview p{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 0}
+.publisher fieldset{margin:0;padding:0;border:0;min-width:0}
+.publisher #pub-body{min-height:220px}
+.publisher #pub-record{margin-top:16px}
+@media(max-width:700px){.publisher-day{padding:4px;min-height:56px}.publisher-event{font-size:9px;padding:2px;line-height:1.25}.publisher-event span{display:none}.publisher-weekday{padding:6px 1px;font-size:10px}}
