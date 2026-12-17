@@ -5,3 +5,5 @@
 Personal status, bookmarks and notes are optional fields in existing v1 local data; older backups without vocabulary load with an empty map. JSON backups carry vocabulary. Mastery is self-rated, with no spaced repetition. Contextual explanations use native modal dialogs, first occurrence of at most six terms in body prose, excluding links, headings, tables and code. Browser tests and screenshots run in existing CI. Review queue uses currently selected filters. No production promotion.
 
 Parallel PRs #4 and #5 both modify app.js/build.mjs; reconcile narrow integration hunks after their merge and rerun all suites. No other branches changed.
+
+Reconciled Ideas Lab changes from main without replacing its navigation or routes. Additional reviewed product pages cover deployment, models, skills, authentication, SCIM, security and sync. General references include OAuth, OIDC, SCIM, MCP, ACP, HTTP, Git, MPL, SQLite and PostgreSQL. Product-specific statements are documentation observations only, not runtime tests. Some general entries still use contextual references rather than independent standards.

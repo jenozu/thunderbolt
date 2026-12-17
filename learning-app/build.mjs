@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import {parseIdeas} from './ideas.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const app = path.dirname(fileURLToPath(import.meta.url));
@@ -63,8 +64,11 @@ export function loadContent(base=root,out=null){
  if(p.kind==='lesson')m.lessons.push(entry);else if(p.kind==='exercise'){const questions=[...body.matchAll(/^(\d+)\. (.+)$/gm)].map(q=>({id:q[1],text:q[2]}));ensure(questions.length&&new Set(questions.map(q=>q.id)).size===questions.length,'Invalid exercise questions');m.exercises.push({...entry,questions});}else m.discussion=entry;
  }for(const key of Object.keys(m.diagrams||{}))ensure(parts.some(p=>p.id===key),'Unknown diagram section '+key);}}
  const articleFile=path.join(base,'deliverables','02-technical-writing','article-ideas.md');const articles=render(read(articleFile),articleFile,asset,known,base).html;
+ const ideaFile=path.join(base,'docs','PRODUCT_IDEAS.md'),ideaMd=read(ideaFile),ideas=parseIdeas(ideaMd);
+ const details=ideaMd.match(/^## (I\d{2,}) — (.+)\n([\s\S]*?)(?=^## |(?![\s\S]))/gm)||[];
+ for(const block of details){const id=block.match(/^## (I\d{2,})/)[1],idea=ideas.find(i=>i.id===id);ensure(idea,'Idea detail without register row: '+id);idea.body=render(block.replace(/^## .+\n/,''),ideaFile,asset,known,base).html;}
  const wordBank=loadWordBank(base,sessions);
- return {version:'0.1.0',sessions,articles,wordBank};
+ return {version:'0.1.0',sessions,articles,ideas,wordBank};
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  const out=path.join(app,'dist');fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out);fs.cpSync(path.join(app,'src'),out,{recursive:true});const content=loadContent(root,out);fs.writeFileSync(path.join(out,'content.js'),'export default '+JSON.stringify(content)+';\n');console.log('Built '+content.sessions.length+' sessions; '+content.sessions.flatMap(s=>s.modules.flatMap(m=>m.lessons)).length+' lessons.');

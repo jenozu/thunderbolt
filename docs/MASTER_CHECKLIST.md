@@ -77,4 +77,9 @@ Status: Phase 0 complete for repository foundation; Phase 1 ready. All remaining
 - [ ] I3.03 Implement weighted and raw progress, task contributions and scope-aware telemetry (I10).
 - [ ] I3.04 Demonstrate bounded cross-provider assignment/report routing and approval gates with supported adapters.
 
+- [x] I0.05 Capture conversation ideas and I11 export requirements in [Product Ideas & Opportunities](PRODUCT_IDEAS.md).
+- [ ] I3.05 Validate upstream export and attachment capabilities; scope and implement I11 in a later approved workstream.
+- [x] I0.06 Owner approved a separate Ideas Lab page with a single navigation entry (2026-12-16).
+- [ ] I0.07 Verify Ideas Lab browser checks and protected production deployment.
+
 Track B does not block original D01–D05 acceptance or initial presentation.

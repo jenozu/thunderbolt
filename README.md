@@ -11,6 +11,7 @@ Demonstrate firsthand product understanding, accessible technical writing, compe
 
 ## Start here
 
+- [Product Ideas & Opportunities](docs/PRODUCT_IDEAS.md) — living collection of feature ideas, including portable conversation exports.
 - [Custom AI workspace specification](docs/CUSTOM_WORKSPACE_SPEC.md) — project-first harness, Voyages/Master Harness integration, task-linked conversations and weighted progress.
 - [Innovation backlog](docs/INNOVATION_BACKLOG.md) — custom AI workspace ideas, first MVP and technical portfolio supplement.
 - [Roadmap](ROADMAP.md) — ten working sessions and deliverable acceptance criteria.
