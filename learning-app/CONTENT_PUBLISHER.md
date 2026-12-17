@@ -13,3 +13,5 @@ From learning-app run npm ci, npm run lint, npm test, npm run validate, npm run 
 
 ## CI remediation (2026-12-16)
 Run 49973633783 failed on ambiguous page/preview headings. Explicit H1 and separate preview assertions resolved it; 49975796268 passed 25 unit tests and full functional browser acceptance, but inherited Studio WebKit generator overflow remained. Reconciled PR #5 revision 728c4639d8b3cd0436fb837b46f327738bc4320b (native topic option labels bounded; full names/IDs preserved), keeping both suites and the unchanged design overflow assertion. Added a branch-specific anonymous preview privacy workflow; 49976076271 passed 11 authentication redirects. Verify the combined exact-SHA quality and privacy runs; no PR merge or production promotion.
+
+Studio candidate 728c4639 subsequently exposed an inherited Ideas Lab overflow after main register statuses grew. Reconciled 8c2adcd6428577a9da2bde1cc59032b7476736e8, which wraps the status pills and retains the original no-overflow check with additional route and pill width assertions. Final CI pending; no workstream expansion.
