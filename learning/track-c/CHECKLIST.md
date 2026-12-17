@@ -14,3 +14,7 @@
 - [x] Add initial educational lessons for all 17 remaining sidebar entries (30/30 initial coverage), with safe conceptual investigations and questions.
 - [x] Record attachment-export discrepancy; expand storage regression coverage.
 - [ ] Full source-section coverage, nested page audit, deep protocol/source checks and browser/preview gates remain open. Earlier checklist is retained as historical checkpoint.
+
+## Third checkpoint
+- Initial CI (49943624894): lint/unit (9 passing)/build succeeded; browser failed on changed existing Notes label. Restored original label for Notes, retained Video brief label only in Video Ideas; added browser checks for Track C progress isolation, navigation, SVG, video CRUD and screenshots at established viewports. New tests not yet verified on exact commit.
+- Vercel at 10c3111: READY preview, project authentication enabled for all deployments; direct anonymous probes and authenticated visual inspection not yet performed.
