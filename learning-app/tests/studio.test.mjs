@@ -11,3 +11,15 @@ test('format-specific frameworks and source-aware copy prompts',()=>{for(const f
 test('starter inventory, eight series and calendar refer to real topics',()=>{assert.equal(M.SERIES.length,8);for(const s of M.SERIES)assert.ok(s[3].every(id=>items.some(o=>o.id===id)));for(const [id,format] of M.SEEDS)assert.ok(items.some(o=>o.id===id)&&M.FORMATS[format]);assert.equal(new Set(M.CALENDAR.map(x=>x[0])).size,4);for(const [,id,f] of M.CALENDAR)assert.ok(items.some(o=>o.id===id)&&M.FORMATS[f]);});
 test('draft lifecycle, research, schedule, portfolio, derivative and backup',()=>{const d=M.newDraft(flag,{format:'Article'},'draft-one','2026-12-16T00:00:00Z');const child=M.newDraft(flag,{format:'Video',parent:d.id},'draft-two');const data={...M.fresh(),drafts:[{...d,notes:'Research note',claims:'Unverified claim',production:'2026-12-17',portfolio:true},child]};assert.deepEqual(M.validate(JSON.parse(JSON.stringify(data))),data);assert.throws(()=>M.move(d,'Approved for publication',true));const ready={...d,evidence:'Personally tested',checks:[...M.CHECKS]};assert.throws(()=>M.move(ready,'Ready for portfolio',false));assert.equal(M.move(ready,'Ready for portfolio',true).stage,'Ready for portfolio');assert.throws(()=>M.validate({...data,drafts:[{...d,stage:'Approved for publication'}]}));assert.throws(()=>M.validate({...data,drafts:[{...d,parent:child.id},{...child,parent:d.id}]}));assert.throws(()=>M.validate({...data,drafts:[child]}));});
 test('personal ideas, corrupt storage and incompatible imports',()=>{const storage=fake(),personal=M.personalIdea('Synthetic','Question','Objective');const data={...M.fresh(),personal:[personal]};storage.setItem(M.KEY,JSON.stringify(data));assert.deepEqual(M.load(storage).data,data);storage.setItem(M.KEY,'{broken');const recovered=M.load(storage);assert.match(recovered.warning,/recovery required/);assert.equal(recovered.raw,'{broken');assert.equal(storage.getItem(M.KEY),'{broken');assert.throws(()=>M.validate({...M.fresh(),version:99}));});
+
+test('strict calendar dates, same-topic derivatives and nonempty approved drafts',()=>{
+ const d=M.newDraft(flag,{format:'Article'},'draft-root','2026-12-16T00:00:00Z');
+ const child=M.newDraft(items.find(o=>o.id!=='cs-01'),{format:'Video',parent:d.id},'draft-other');
+ const state={...M.fresh(),drafts:[d]};
+ assert.throws(()=>M.validate({...state,drafts:[{...d,production:'2027-02-30'}]}));
+ assert.doesNotThrow(()=>M.validate({...state,drafts:[{...d,production:'2028-02-29'}]}));
+ assert.throws(()=>M.validate({...state,drafts:[d,child]}));
+ const reviewed={...d,evidence:'Personally tested',checks:[...M.CHECKS],body:'   '};
+ assert.throws(()=>M.move(reviewed,'Approved for publication',true));
+ assert.throws(()=>M.validate({...state,drafts:[{...reviewed,stage:'Approved for publication'}]}));
+});
