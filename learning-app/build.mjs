@@ -30,6 +30,26 @@ export function render(md,source,asset,known=new Map(),base=root){
  let p=[l];i++;while(i<lines.length&&lines[i].trim()&&!/^(#|>|```|[-*+] |\d+\. |\|)/.test(lines[i]))p.push(lines[i++]);html+='<p>'+inline(p.join(' '))+'</p>';
  }return {html,heads};
 }
+export function loadWordBank(base,sessions){
+ const glossary=read(path.join(base,'learning/track-b/05-reference-library-and-glossary.md'));
+ const legacy=new Map([...glossary.matchAll(/^\| ([^|]+) \| ([^|]+) \|$/gm)].map(m=>[m[1].trim(),m[2].trim()]));
+ const rows=JSON.parse(read(path.join(base,'learning/word-bank.json')));
+ const ids=new Set(rows.map(t=>t.id));ensure(ids.size===rows.length,'Duplicate word bank ID');
+ const lessons=sessions.flatMap(s=>s.modules.flatMap(m=>m.lessons));
+ const legacyUsed=new Set();
+ const terms=rows.map(t=>{
+  ensure(safeId(t.id)&&['Beginner','Intermediate','Advanced'].includes(t.difficulty)&&typeof t.term==='string'&&typeof t.category==='string'&&t.related.every(id=>ids.has(id)),'Invalid word bank term '+t.id);
+  const definition=t.legacy?legacy.get(t.term):t.definition;
+  ensure(typeof definition==='string'&&definition.trim(),'Missing word bank definition '+t.term);
+  if(t.legacy)legacyUsed.add(t.term);
+  ensure(!t.source||/^https:\/\//.test(t.source),'Invalid word bank source');
+  const needles=[t.term,t.expansion].filter(Boolean);
+  const matches=lessons.filter(l=>needles.some(n=>{const escaped=n.replace(/[.*+?^${}()|[\]\\]/g,'\\export function loadContent(base=root,out=null){');return new RegExp('(^|[^a-z0-9])'+escaped+'(?=$|[^a-z0-9])','i').test(l.title+' '+l.text);}));
+  return {...t,definition,lessons:matches.map(l=>({id:l.id,title:l.title}))};
+ });
+ for(const term of legacy.keys())if(term!=='Term'&&term!=='---')ensure(legacyUsed.has(term),'Legacy glossary term not mapped: '+term);
+ return terms.sort((a,b)=>a.term.localeCompare(b.term));
+}
 export function loadContent(base=root,out=null){
  const assets=path.join(base,'assets','diagrams'), learning=path.join(base,'learning');
  const asset=p=>{ensure(p.startsWith(path.join(base,'assets')+path.sep)&&/\.(svg|png|jpg|jpeg|webp)$/i.test(p)&&fs.existsSync(p),'Missing or invalid asset: '+p);const rel=path.relative(path.join(base,'assets'),p).split(path.sep).join('/');if(out){const dest=path.join(out,'assets',rel);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.copyFileSync(p,dest);}return 'assets/'+rel;};
@@ -43,7 +63,8 @@ export function loadContent(base=root,out=null){
  if(p.kind==='lesson')m.lessons.push(entry);else if(p.kind==='exercise'){const questions=[...body.matchAll(/^(\d+)\. (.+)$/gm)].map(q=>({id:q[1],text:q[2]}));ensure(questions.length&&new Set(questions.map(q=>q.id)).size===questions.length,'Invalid exercise questions');m.exercises.push({...entry,questions});}else m.discussion=entry;
  }for(const key of Object.keys(m.diagrams||{}))ensure(parts.some(p=>p.id===key),'Unknown diagram section '+key);}}
  const articleFile=path.join(base,'deliverables','02-technical-writing','article-ideas.md');const articles=render(read(articleFile),articleFile,asset,known,base).html;
- return {version:'0.1.0',sessions,articles};
+ const wordBank=loadWordBank(base,sessions);
+ return {version:'0.1.0',sessions,articles,wordBank};
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  const out=path.join(app,'dist');fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out);fs.cpSync(path.join(app,'src'),out,{recursive:true});const content=loadContent(root,out);fs.writeFileSync(path.join(out,'content.js'),'export default '+JSON.stringify(content)+';\n');console.log('Built '+content.sessions.length+' sessions; '+content.sessions.flatMap(s=>s.modules.flatMap(m=>m.lessons)).length+' lessons.');
