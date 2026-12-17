@@ -1,0 +1,3 @@
+# Source maintenance
+
+On each review, open the live index, follow all internal documentation links recursively, and compare the upstream docs tree at a recorded commit. Normalize redirects and anchors, distinguish pages from sections, and retain removed IDs with status Superseded or Source unavailable. Record access date, applicable release or unknown, changed claims and linked lesson/diagram/idea IDs. Statuses: Current as of last review, Needs verification, Potentially outdated, Source unavailable, Superseded. Review source discrepancies against pinned release and implementation; never equate desk review with firsthand tests. Add new lesson IDs without renumbering. Run npm test, npm run build and hosted browser/privacy checks. No automatic freshness mechanism exists.

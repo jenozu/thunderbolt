@@ -31,3 +31,6 @@ If the build fails, read the exact missing reference or invalid metadata error a
 
 ## Ideas Lab
 Open `#ideas` from the sidebar (on phones, open navigation). The build parses the canonical `docs/PRODUCT_IDEAS.md` idea table and optional `## Ixx — Title` detail sections. Search and category filtering are read-only, and each idea has a stable `#ideas/Ixx` route. Ideas do not count toward learning progress. Update the repository register rather than maintaining a second database. Details without a dedicated section link to the workspace specification. The app remains private and requires the existing deployment protection.
+
+## Content Studio
+The private editorial workspace is documented in [Content Studio authoring and implementation guide](CONTENT_STUDIO.md). It uses separate versioned browser storage and backup; no AI service or public publication workflow is connected.

@@ -13,7 +13,7 @@ SEED = {"version": 1, "theme": "dark", "completed": {L + "lesson-1.1": "2026-12-
         "answers": {}, "notes": [{"id": "synthetic-1", "title": "Synthetic note", "body": "Synthetic body.", "category": "Question",
                                   "scope": "general", "created": "2026-12-15T09:00:00.000Z", "modified": "2026-12-15T09:00:00.000Z"}]}
 VIEWS = ["#dashboard", "#library", "#lesson/" + L + "lesson-1.1", "#lesson/" + L + "lesson-1.3",
-         "#exercise/" + L + "exercise-01", "#exercises", "#notes", "#articles", "#ideas", "#ideas/I11", "#settings"]
+         "#exercise/" + L + "exercise-01", "#exercises", "#notes", "#articles", "#ideas", "#ideas/I11", "#studio", "#studio/ideas", "#studio/idea/cs-01", "#studio/generate/cs-01/Article", "#studio/visuals", "#studio/calendar", "#studio/publisher", "#documentation", "#videos", "#wordbank", "#wordbank/mcp", "#settings"]
 
 with sync_playwright() as p:
     for engine in (p.chromium, p.webkit):
@@ -28,13 +28,13 @@ with sync_playwright() as p:
                 for view in VIEWS:
                     page.goto(BASE + view)
                     expect(page.locator("html")).to_have_attribute("data-theme", theme)
-                    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (engine.name, width, view, "horizontal scroll")
+                    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (engine.name, width, view, "horizontal scroll", page.evaluate("Array.from(document.querySelectorAll('main *')).filter(e=>e.getBoundingClientRect().right>innerWidth+1).slice(0,12).map(e=>[e.tagName,e.id,e.className?.baseVal||e.className,Math.round(e.getBoundingClientRect().right)])"))
                     # Theme tokens actually differ: dark background is dark, light is light.
                     lum = page.evaluate("""() => { const c = getComputedStyle(document.body).backgroundColor.match(/\\d+/g).map(Number);
                         return (0.2126*c[0] + 0.7152*c[1] + 0.0722*c[2]) / 255; }""")
                     assert (lum < 0.2) if theme == "dark" else (lum > 0.8), (theme, lum)
                 # Representative later core and optional plates in both themes.
-                for view in ("#lesson/session-08/module-01/lesson-8.1", "#lesson/track-b/module-03/lesson-11.6", "#lesson/track-b/module-05/lesson-11.9"):
+                for view in ("#lesson/session-08/module-01/lesson-8.1", "#lesson/track-b/module-03/lesson-11.6", "#lesson/track-b/module-05/lesson-11.9", "#lesson/track-c/module-02/lesson-2.6", "#lesson/track-c/module-03/lesson-3.1", "#lesson/track-c/module-05/lesson-5.3"):
                     page.goto(BASE + view)
                     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (engine.name, width, view, theme)
                     for img in page.locator("main img").all():

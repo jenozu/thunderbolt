@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { parseCatalog } from './src/studio-model.js';
 import {parseIdeas} from './ideas.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -31,6 +32,28 @@ export function render(md,source,asset,known=new Map(),base=root){
  let p=[l];i++;while(i<lines.length&&lines[i].trim()&&!/^(#|>|```|[-*+] |\d+\. |\|)/.test(lines[i]))p.push(lines[i++]);html+='<p>'+inline(p.join(' '))+'</p>';
  }return {html,heads};
 }
+export function loadWordBank(base,sessions){
+ const glossary=read(path.join(base,'learning/track-b/05-reference-library-and-glossary.md'));
+ const legacy=new Map([...glossary.matchAll(/^\| ([^|]+) \| ([^|]+) \|$/gm)].map(m=>[m[1].trim(),m[2].trim()]));
+ const rows=JSON.parse(read(path.join(base,'learning/word-bank.json')));
+ const ids=new Set(rows.map(t=>t.id));ensure(ids.size===rows.length,'Duplicate word bank ID');
+ const lessons=sessions.flatMap(s=>s.modules.flatMap(m=>m.lessons));
+ const legacyUsed=new Set();
+ const terms=rows.map(t=>{
+  ensure(safeId(t.id)&&['Beginner','Intermediate','Advanced'].includes(t.difficulty)&&typeof t.term==='string'&&typeof t.category==='string'&&t.related.every(id=>ids.has(id)),'Invalid word bank term '+t.id);
+  const definition=t.legacy?legacy.get(t.term):t.definition;
+  ensure(typeof definition==='string'&&definition.trim(),'Missing word bank definition '+t.term);
+  if(t.legacy)legacyUsed.add(t.term);
+  ensure([t.source,t.standard].every(u=>!u||typeof u==='string'&&/^https:\/\//.test(u)),'Invalid word bank source');
+  ensure(['example','technical','misconception','relevance'].every(k=>typeof t[k]==='string'&&t[k].trim()),'Incomplete word bank entry '+t.id);
+  ensure(!t.aliases||Array.isArray(t.aliases)&&t.aliases.every(a=>typeof a==='string'&&a.trim()),'Invalid aliases '+t.id);
+  const needles=[t.term,t.expansion,...(t.aliases||[])].filter(Boolean);
+  const matches=lessons.filter(l=>needles.some(n=>{const escaped=n.replace(/[.*+?^$()|[\]\\]/g,'\\$&').replace(/[{}]/g,'\\$&');return new RegExp('(^|[^A-Za-z0-9])'+escaped+'(?=$|[^A-Za-z0-9])',/^[A-Z]{2,}$/.test(n)||/^[A-Z][a-z][A-Z]$/.test(n)?'':'i').test(l.title+' '+l.text);}));
+  return {...t,definition,lessons:matches.map(l=>({id:l.id,title:l.title}))};
+ });
+ for(const term of legacy.keys())if(term!=='Term'&&term!=='---')ensure(legacyUsed.has(term),'Legacy glossary term not mapped: '+term);
+ return terms.sort((a,b)=>a.term.localeCompare(b.term));
+}
 export function loadContent(base=root,out=null){
  const assets=path.join(base,'assets','diagrams'), learning=path.join(base,'learning');
  const asset=p=>{ensure(p.startsWith(path.join(base,'assets')+path.sep)&&/\.(svg|png|jpg|jpeg|webp)$/i.test(p)&&fs.existsSync(p),'Missing or invalid asset: '+p);const rel=path.relative(path.join(base,'assets'),p).split(path.sep).join('/');if(out){const dest=path.join(out,'assets',rel);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.copyFileSync(p,dest);}return 'assets/'+rel;};
@@ -47,8 +70,10 @@ export function loadContent(base=root,out=null){
  const ideaFile=path.join(base,'docs','PRODUCT_IDEAS.md'),ideaMd=read(ideaFile),ideas=parseIdeas(ideaMd);
  const details=ideaMd.match(/^## (I\d{2,}) — (.+)\n([\s\S]*?)(?=^## |(?![\s\S]))/gm)||[];
  for(const block of details){const id=block.match(/^## (I\d{2,})/)[1],idea=ideas.find(i=>i.id===id);ensure(idea,'Idea detail without register row: '+id);idea.body=render(block.replace(/^## .+\n/,''),ideaFile,asset,known,base).html;}
- return {version:'0.1.0',sessions,articles,ideas};
+ const videoFile=path.join(learning,'track-c','VIDEO_IDEAS.md');const videos=fs.existsSync(videoFile)?render(read(videoFile),videoFile,asset,known,base).html:'';
+ const wordBank=loadWordBank(base,sessions);
+ return {version:'0.1.0',sessions,articles,ideas,videos,wordBank};
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
- const out=path.join(app,'dist');fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out);fs.cpSync(path.join(app,'src'),out,{recursive:true});const content=loadContent(root,out);fs.writeFileSync(path.join(out,'content.js'),'export default '+JSON.stringify(content)+';\n');console.log('Built '+content.sessions.length+' sessions; '+content.sessions.flatMap(s=>s.modules.flatMap(m=>m.lessons)).length+' lessons.');
+ const out=path.join(app,'dist');fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out);fs.cpSync(path.join(app,'src'),out,{recursive:true});const studio=parseCatalog(read(path.join(app,'src','studio-opportunities.md')));fs.writeFileSync(path.join(out,'studio-catalog.js'),'export default '+JSON.stringify(studio)+';\n');fs.rmSync(path.join(out,'studio-opportunities.md'));const content=loadContent(root,out);fs.writeFileSync(path.join(out,'content.js'),'export default '+JSON.stringify(content)+';\n');console.log('Built '+content.sessions.length+' sessions; '+content.sessions.flatMap(s=>s.modules.flatMap(m=>m.lessons)).length+' lessons.');
 }

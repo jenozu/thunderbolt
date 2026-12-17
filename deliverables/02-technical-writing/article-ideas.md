@@ -13,3 +13,7 @@ Session 2 investigation candidates:
 - Optional local model comparison if feasible.
 Visuals: ACP versus MCP; direct API versus external agent authentication. Label conceptual diagrams and verify routes.
 Conclusion remains open: ACP is a protocol, not a billing entitlement. No integration or billing outcome has been tested. Keep scope bounded and do not publish without permission.
+
+## Track C — Documentation explainers (proposed, not tested)
+- [MCP versus ACP boundaries](#lesson/track-c/module-02/lesson-2.6): compare synthetic read-only tooling with an agent-owned execution environment.
+- [Encryption trust boundaries](#lesson/track-c/module-05/lesson-5.3): resolve conflicting documentation before publishing guarantees.

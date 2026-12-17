@@ -13,12 +13,12 @@ Phase 1 / Session 1: finish product identity exercise in own words; record obser
 |---|---|---|---|
 | W01 | Learning Hub and redesign | PRs #1/#2 merged | Use now; maintenance only |
 | W02 | Complete learning library | PR #3 merged | Use core track now; optional engineering later |
-| W03 | Documentation Deep Dive | Draft PR #4, 4fd7069; partial, stacked on curriculum branch | Reference aid; finish bounded validation, retarget/reconcile before merge |
-| W04 | Content Studio | Draft PR #5, 94fc4ea; 42 opportunities reported; mergeability false, hosted validation pending in PR description | Finish existing scope and integration only; use for D02–D04 |
+| W03 | Documentation Deep Dive | Draft #4 d3636ac; pinned handoff | Included in isolated release candidate; combined QA pending |
+| W04 | Content Studio | Draft #5 8c2adcd; pinned handoff | Included in isolated release candidate; combined QA pending |
 | W05 | Ideas Lab | PR #6 merged | Capture ideas without expanding current scope |
-| W06 | Word Bank | Draft PR #7, 84024cd; 81 terms reported; mergeability false, validation/source review pending in PR description | Useful learning aid; reconcile shared files and validate |
-| W07 | Scope Guardian | Draft PR #8, 0205447; isolated prototype, green CI reported in PR; remaining acceptance gaps | Preserve prototype; defer native integration |
-| W08 | Content publisher | feat/content-publisher, 24 commits ahead/7 behind main at audit; publisher source and tests present; no PR found | Park external posting/integration; retain local editorial scheduling; review branch dependency |
+| W06 | Word Bank | Draft #7 907900e; pinned handoff | Included in isolated release candidate; combined QA pending |
+| W07 | Scope Guardian | Draft #8 15caf82; standalone checkpoint | Remains isolated; no native integration |
+| W08 | Content publisher | Draft #9 539baff; stacked on #5 8c2adcd | Local editorial scheduling only; included in isolated release candidate; combined QA pending |
 | W09 | Custom workspace, split panes, threads, cross-agent orchestration | CUSTOM_WORKSPACE_SPEC.md and INNOVATION_BACKLOG.md on main | Optional D06; defer expansion |
 | W10 | Conversation export | PRODUCT_IDEAS.md, I11 | Preserve requirements; defer implementation |
 | W11 | Structured conversation naming | CONVERSATION_NAMING_SPEC.md, I13, on main | Adopt manual naming now; defer native implementation |
@@ -36,3 +36,6 @@ PRs: https://github.com/jenozu/thunderbolt/pulls . PR descriptions are agent rep
 
 ## Audit limitations
 Repository PR metadata, recent commits, branch list, publisher comparison and status/checklist reviewed. Not a full code, deployment, security or CI audit; not an exhaustive retrieval of every historical chat. Active branches may change after this checkpoint. No educational completion inferred. Priorities are recommended governance decisions, not cancellation of existing assignments.
+
+## Release integration — 2026-12-17
+Release branch `release/learning-hub-integration` from main `58ea07d`. Reconcile #4 → #5 → #7 → #9; exclude #8. Feature freeze: defect remediation and verification only. Combined CI, mobile/browser/accessibility, backup and protected preview are gates before any owner-authorized merge. No D01–D05 completion inferred; personal learning remains the next priority.
