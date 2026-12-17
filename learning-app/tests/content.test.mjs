@@ -9,3 +9,5 @@ test('optional track, glossary and all authored counts',()=>{const c=loadContent
 import {parseIdeas} from '../ideas.mjs';
 test('Ideas Lab loads canonical ideas without modifying curriculum',()=>{const c=loadContent();assert.ok(c.ideas.length>=11);assert.equal(new Set(c.ideas.map(i=>i.id)).size,c.ideas.length);const e=c.ideas.find(i=>i.id==='I11');assert.equal(e.category,'Portability');assert.match(e.body,/Acceptance criteria/);assert.match(e.body,/Markdown/);assert.match(e.body,/attachments/);assert.ok(c.ideas.every(i=>i.summary&&i.status));});
 test('idea register rejects duplicates and missing rows',()=>{const row='| I01 | Idea | Summary | Proposed |';const h='## Ideas from the workspace design conversation\n';assert.throws(()=>parseIdeas(h+row+'\n'+row));assert.throws(()=>parseIdeas(h));assert.equal(parseIdeas(h+row)[0].id,'I01');});
+
+test('Scope Guardian has a dedicated proposed idea detail',()=>{const i=loadContent().ideas.find(x=>x.id==='I12');assert.ok(i);assert.equal(i.category,'Project management');assert.match(i.body,/Brainstorming/);assert.match(i.body,/SCOPE_GUARDIAN_SPEC.md/);});

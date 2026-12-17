@@ -23,3 +23,6 @@ Merged to `main` via [PR #1](https://github.com/jenozu/thunderbolt/pull/1), incl
 
 ## Expanded workspace vision (2026-12-16)
 [Custom workspace specification](CUSTOM_WORKSPACE_SPEC.md) records the owner's expanded direction: reuse Voyages roadmap logic and Master Harness policies, task-linked side-by-side sessions with a pinned orchestrator, multi-monitor windows, cross-provider handoffs and verified weighted progress. Documentation only; upstream compatibility, implementation, provider access and tests remain pending. Existing Learning Hub and original portfolio scope unchanged.
+
+## Scope Guardian (2026-12-16)
+[Scope Guardian I12](SCOPE_GUARDIAN_SPEC.md) is documented and registered in Ideas Lab. Standalone implementation and native integration remain pending; no actual guardian agent has been built.

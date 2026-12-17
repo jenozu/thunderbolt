@@ -137,3 +137,6 @@ Optional D06: present original owner pain points (manual two-monitor coordinatio
 - Local storage versus optional Neon persistence, private GitHub authentication and audit retention.
 
 No code has been modified by this specification, and no feasibility claim constitutes verified integration. See [innovation backlog](INNOVATION_BACKLOG.md) and [master checklist](MASTER_CHECKLIST.md) for project tracking.
+
+## 10. Scope Guardian (I12)
+Optional advisory component for release alignment, idea triage, sustained drift detection, focus modes and next-task suggestions. The owner approves scope changes; the orchestrator executes. Standalone engine first, native event integration later. See [Scope Guardian specification](SCOPE_GUARDIAN_SPEC.md).

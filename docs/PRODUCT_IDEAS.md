@@ -24,7 +24,9 @@ Related: [Innovation backlog](INNOVATION_BACKLOG.md) · [Custom workspace specif
 | I10 | Weighted progress and telemetry | Show project, phase, task and sidebar bars, raw counts, each task's percentage-point contribution, verified credit, scope-aware history and activity. | Proposed |
 | I11 | Conversation portability and export | Download actual readable chat content as TXT, Markdown or PDF, with or without attachments; avoid dependency on inaccessible share URLs. | Owner-requested; future implementation |
 
-I01–I10 are detailed in the [workspace specification](CUSTOM_WORKSPACE_SPEC.md). I11 is described below. All entries are proposed independent improvements, not verified upstream omissions or shipping claims. The owner described friction based on personal experience; investigate existing Thunderbolt capabilities before building.
+| I12 | Scope Guardian and intelligent idea prioritization | Detect sustained project drift, evaluate new ideas against release goals and preserve future opportunities without suppressing creativity. | Owner-requested; implementation planned |
+
+I01–I10 are detailed in the [workspace specification](CUSTOM_WORKSPACE_SPEC.md). I11 and I12 are described below. All entries are proposed independent improvements, not verified upstream omissions or shipping claims. The owner described friction based on personal experience; investigate existing Thunderbolt capabilities before building.
 
 ## I11 — Conversation portability and export
 
@@ -74,6 +76,20 @@ Retain title, message order, visible roles (user, assistant, visible tool output
 - [ ] Record implementation limitations, test results and a sanitized portfolio demo.
 
 Suggested implementation order: TXT and Markdown without attachments; optional attachment packaging; PDF rendering and layout; optional selected scope/import/handoff enhancements. This is a proposed later workstream, not an authorization to build now.
+
+## I12 — Scope Guardian and intelligent idea prioritization
+
+### Motivation
+
+Help users finish the original project without losing creative ideas. The guardian is an optional advisory companion, not an authority over the owner.
+
+### Proposed experience
+
+Evaluate new ideas against goals, urgency, user value, effort, dependencies, risk and opportunity cost. Recommend include now, next release, Ideas Lab or separate exploration; request review when uncertain. Suggest the next ready task. Use event-driven checks, Off, Passive, Balanced, Strict focus and Brainstorming modes, cooldown and snooze. Respect intentional exploration. Require owner approval for scope changes and never silently alter the plan or progress.
+
+### Implementation
+
+Start with a standalone local engine, CLI/demo, synthetic scenarios and read-only Master Harness adapters. Integrate with native Thunderbolt sessions later when supported interfaces exist. See the [Scope Guardian specification](SCOPE_GUARDIAN_SPEC.md) for requirements and acceptance criteria.
 
 ## Learning Hub integration — owner-approved Ideas Lab
 

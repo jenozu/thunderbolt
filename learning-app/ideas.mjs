@@ -5,7 +5,7 @@ export function parseIdeas(md){
  if(start<0)throw Error('Missing idea register heading');
  const end=lines.findIndex((l,i)=>i>start&&l.startsWith('## '));
  const rows=lines.slice(start+1,end<0?undefined:end).filter(l=>/^\|\s*I\d+\s*\|/.test(l));
- const categories={I01:'Workspace',I02:'Workspace',I03:'Orchestration',I04:'Context & memory',I05:'Orchestration',I06:'Project management',I07:'Orchestration',I08:'Workspace',I09:'Workspace',I10:'Project management',I11:'Portability'};
+ const categories={I01:'Workspace',I02:'Workspace',I03:'Orchestration',I04:'Context & memory',I05:'Orchestration',I06:'Project management',I07:'Orchestration',I08:'Workspace',I09:'Workspace',I10:'Project management',I11:'Portability',I12:'Project management'};
  const ids=new Set();
  const ideas=rows.map(line=>{
   const cells=line.trim().replace(/^\||\|$/g,'').split('|').map(s=>s.trim());

@@ -145,7 +145,7 @@ function ideasLab(){
  +'<div id="idea-results">'+ideaResults()+'</div><p class="idea-source muted">Source of truth: <a href="https://github.com/jenozu/thunderbolt/blob/main/docs/PRODUCT_IDEAS.md">Product Ideas &amp; Opportunities on GitHub</a>. Ideas are proposals, not shipped features.</p>';
 }
 function ideaDetail(i){
- const spec=i.id==='I11'?'PRODUCT_IDEAS.md#i11--conversation-portability-and-export':'CUSTOM_WORKSPACE_SPEC.md';
+ const spec=i.id==='I11'?'PRODUCT_IDEAS.md#i11--conversation-portability-and-export':i.id==='I12'?'SCOPE_GUARDIAN_SPEC.md':'CUSTOM_WORKSPACE_SPEC.md';
  return '<article class="reader idea-detail"><header class="reader-head"><div class="breadcrumb"><a href="#ideas">Ideas Lab</a><span class="sep">/</span><span>'+esc(i.id)+'</span></div><h1>'+esc(i.title)+'</h1><p class="muted">'+esc(i.category)+' · '+esc(i.status)+'</p></header><div class="prose"><h2>Problem and desired outcome</h2><p>'+esc(i.summary)+'</p>'+(i.body||'<p>Read the linked workspace specification for design requirements, dependencies and acceptance criteria.</p>')+'</div><p>'+link('Read source specification','https://github.com/jenozu/thunderbolt/blob/main/docs/'+spec,'','notes','arrow')+'</p><p>'+link('Back to Ideas Lab','#ideas','','back')+'</p></article>';
 }
 function refreshIdeas(){const q=$('#idea-search'),c=$('#idea-category'),r=$('#idea-results');if(q&&c&&r)r.innerHTML=ideaResults(q.value,c.value);}

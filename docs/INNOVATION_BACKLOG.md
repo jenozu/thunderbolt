@@ -28,8 +28,9 @@ All items are ideas, not implemented or verified capabilities. Complexity and se
 | I08 | Generic UI does not match the owner's work style | Custom visual identity, accessible desktop workspace layout and keyboard navigation | Low–moderate | Proposed |
 | I09 | Finding task-specific chats requires navigating long conversations | Clickable task bars, persistent orchestrator, task-linked sessions and detachable multi-monitor windows | Moderate–high | Proposed |
 | I10 | Task counts hide meaningful project progress | Verified weighted progress, per-task percentage-point contribution, phase/sidebar bars and scope-aware history | Moderate | Proposed |
-
 | I11 | Share links are often inaccessible to receiving AI applications | Export actual conversations as TXT, Markdown or searchable PDF, with optional portable attachments and clear scope/privacy controls | Pending feasibility | Proposed; later feature |
+
+| I12 | Extended exploration and scope expansion impede release completion | Optional Scope Guardian, idea prioritization, focus modes and owner-approved scope proposals | Moderate–high; standalone first | Proposed; [specification](SCOPE_GUARDIAN_SPEC.md) |
 
 ## First demonstrator: side-by-side threaded conversations
 
