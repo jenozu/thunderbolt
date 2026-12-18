@@ -1,6 +1,6 @@
 # Project focus and workstream register
 
-Updated 2026-12-17 following owner-approved production release PR #10. This register supplements ROADMAP.md and MASTER_CHECKLIST.md. **Feature freeze is active.**
+Updated 2026-12-17 following owner-approved production release PR #10. This register supplements ROADMAP.md and MASTER_CHECKLIST.md. **Feature freeze is active, with one exception: the W12 Roadmap section.**
 
 ## North star
 Earn a paid contract discussion by demonstrating firsthand Thunderbolt understanding, technical education, marketing and community communication. D01–D05 are the primary acceptance criteria. Optional innovation D06 must not block them. No public posting or outreach without permission.
@@ -22,6 +22,7 @@ Phase 1 / Session 1: finish product identity exercise in own words; record obser
 | W09 | Custom workspace, split panes, threads, cross-agent orchestration | CUSTOM_WORKSPACE_SPEC.md and INNOVATION_BACKLOG.md on main | Optional D06; defer expansion |
 | W10 | Conversation export | PRODUCT_IDEAS.md, I11 | Preserve requirements; defer implementation |
 | W11 | Structured conversation naming | CONVERSATION_NAMING_SPEC.md, I13, on main | Adopt manual naming now; defer native implementation |
+| W12 | Roadmap & Product Innovation | R0 on `feat/roadmap-workspace` | Active; bounded to the Roadmap section and its research |
 
 PR history: https://github.com/jenozu/thunderbolt/pulls . PRs #4, #5 and #7 were marked merged through #10; #9 was closed as superseded after verifying ancestry. Original branches and commit history retained. #8 remains open and isolated.
 

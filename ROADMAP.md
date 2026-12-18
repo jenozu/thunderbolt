@@ -74,3 +74,12 @@ Completion: D01–D05 accepted internally, claims checked, presentation private 
 
 ## Parallel Track B — Product innovation and engineering
 Owner-approved learning and portfolio goal (2026-12-16): customize Thunderbolt to address firsthand AI-workflow friction. The [innovation backlog](docs/INNOVATION_BACKLOG.md) defines ideas, validation gates, first MVP (split-screen chats and child threads) and optional D06 technical case study. Preserve Track A and D01–D05; no engineering prerequisite for the initial portfolio handoff. Substantial development is separately scoped after source/license/build validation and feedback. All proposed features must be clearly distinguished from upstream and tested capabilities.
+
+## Parallel Track C — Thunderbolt roadmap research
+Workstream W12 studies [Thunderbolt's official roadmap](https://www.thunderbolt.io/roadmap/) in the Learning Hub. Canonical content: [roadmap research](research/thunderbolt-roadmap/README.md).
+
+1. **R0 foundation:** inventory, initial research and app section.
+2. **First depth pass:** command review, agent definitions, execution location and usage tracking.
+3. **Prototype gate:** one bounded, approved prototype using synthetic data.
+
+Track C does not complete D01–D05 or replace hands-on testing.

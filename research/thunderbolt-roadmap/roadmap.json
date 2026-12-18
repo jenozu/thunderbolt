@@ -1,0 +1,742 @@
+{
+ "schema": 1,
+ "workstream": "W12",
+ "meta": {
+  "title": "Thunderbolt Roadmap research workspace",
+  "status": "Draft research foundation. Owner review required before any external use.",
+  "officialSource": "https://www.thunderbolt.io/roadmap/",
+  "retrieved": "2026-12-17",
+  "retrievalMethod": "Rendered page inspected in a browser; every quarter and item read from the DOM. The page exposes no per-item links, expandable panels or supporting resources at retrieval time.",
+  "descriptionPolicy": "Item titles are recorded exactly. Descriptions are paraphrased in this project's own words; read the official page for the authoritative wording.",
+  "docsSource": "https://www.thunderbolt.io/docs/",
+  "upstream": {
+   "repo": "https://github.com/thunderbird/thunderbolt",
+   "revision": "109590d1e66521391ab2a577c8948a5a46285920",
+   "revisionDate": "2026-12-17T20:46:37Z",
+   "release": "v0.1.181",
+   "license": "MPL-2.0 for community code; admin/ is UNLICENSED (license TBD) per LICENSING.md"
+  },
+  "harness": [
+   {
+    "repo": "jenozu/master-harness-v2",
+    "revision": "6a5843f8468f2eedb1799ec7b48416602051171a",
+    "visibility": "public",
+    "license": "none declared"
+   }
+  ]
+ },
+ "quarters": [
+  {
+   "id": "2026-Q4",
+   "label": "Q4 2026"
+  },
+  {
+   "id": "2027-Q1",
+   "label": "Q1 2027"
+  },
+  {
+   "id": "2027-Q2",
+   "label": "Q2 2027"
+  }
+ ],
+ "phases": [
+  {
+   "id": "R0",
+   "name": "Discovery and requirements"
+  },
+  {
+   "id": "R1",
+   "name": "Technical research and feasibility"
+  },
+  {
+   "id": "R2",
+   "name": "Architecture and design"
+  },
+  {
+   "id": "R3",
+   "name": "Proof of concept"
+  },
+  {
+   "id": "R4",
+   "name": "Prototype implementation"
+  },
+  {
+   "id": "R5",
+   "name": "Testing and validation"
+  },
+  {
+   "id": "R6",
+   "name": "Documentation and education"
+  },
+  {
+   "id": "R7",
+   "name": "Portfolio demonstration"
+  }
+ ],
+ "upstreamStates": {
+  "no-foundation": "No related implementation found at the pinned revision",
+  "foundation": "Building blocks exist upstream; the roadmap capability itself does not",
+  "partial": "A meaningful part of the capability already exists upstream"
+ },
+ "features": [
+  {
+   "id": "enterprise-admin",
+   "ref": "RM-01",
+   "order": 1,
+   "quarter": "2026-Q4",
+   "priority": false,
+   "title": "Enterprise admin",
+   "summary": "Make a newcomer's first sign-in produce a working setup. Administrators manage who has access, pick sign-in methods and distribute models and agents to the whole team.",
+   "upstream": {
+    "state": "partial",
+    "note": "Admin screens for members, groups, identity providers, sign-in methods, domains, org connections, models, skills, agents and an audit log exist in admin/, which is UNLICENSED. Documented under Admin in the official docs."
+   },
+   "progress": {
+    "R0": "in-progress"
+   },
+   "next": {
+    "phase": "R0",
+    "title": "Confirm which onboarding gaps remain after the shipped admin screens"
+   },
+   "related": [
+    "thunderbolt-cloud",
+    "token-cost-tracking",
+    "create-your-own-agents"
+   ],
+   "ideas": []
+  },
+  {
+   "id": "token-cost-tracking",
+   "ref": "RM-02",
+   "order": 2,
+   "quarter": "2027-Q1",
+   "priority": true,
+   "title": "Token and cost tracking",
+   "summary": "Show people the tokens they consume and what those tokens cost, and give team administrators an organisation-wide view of usage against budget.",
+   "upstream": {
+    "state": "partial",
+    "note": "Managed inference already prices requests per token and records prompt, completion and cost per user in a server ledger with 5-hour and 7-day allowances. A context-usage ring exists in the composer. There is no user-facing usage history, and own-key and external-agent usage is not metered."
+   },
+   "progress": {
+    "R0": "review",
+    "R1": "in-progress"
+   },
+   "next": {
+    "phase": "R1",
+    "title": "Map every token source and decide what can be measured versus estimated"
+   },
+   "related": [
+    "enterprise-admin",
+    "background-agents",
+    "automatic-command-review",
+    "thunderbolt-cloud"
+   ],
+   "ideas": [
+    "I10"
+   ]
+  },
+  {
+   "id": "mini-apps-follow-work",
+   "ref": "RM-03",
+   "order": 3,
+   "quarter": "2027-Q1",
+   "priority": true,
+   "title": "Mini apps that follow your work",
+   "summary": "Let people ask about the exact part of a mini app they are looking at, such as a document selection, with the agent aware of what changed since the previous message and able to use the app's own tools.",
+   "upstream": {
+    "state": "partial",
+    "note": "Mini apps embed in an isolated frame, publish context, expose WebMCP tools, and let the user point at an element. The host appends a fresh snapshot of the current view on every send and supersedes stale context results. A change history between turns was not found."
+   },
+   "progress": {
+    "R0": "review",
+    "R1": "in-progress"
+   },
+   "next": {
+    "phase": "R1",
+    "title": "Specify a view-delta contract on top of the existing context note"
+   },
+   "related": [
+    "mini-app-marketplace",
+    "create-your-own-agents",
+    "automatic-command-review"
+   ],
+   "ideas": [
+    "I04"
+   ]
+  },
+  {
+   "id": "temporary-chats-retention",
+   "ref": "RM-04",
+   "order": 4,
+   "quarter": "2027-Q1",
+   "priority": true,
+   "title": "Temporary chats and retention controls",
+   "summary": "Offer conversations that never enter history or sync to other devices, and let people decide when kept conversations should expire.",
+   "upstream": {
+    "state": "foundation",
+    "note": "Local-first storage, per-device sync switch, end-to-end encrypted sync, soft-deletion and account/device deletion exist. No ephemeral chat mode or expiry policy was found. An open issue reports chat deletion slowing as history grows."
+   },
+   "progress": {
+    "R0": "review",
+    "R1": "in-progress"
+   },
+   "next": {
+    "phase": "R1",
+    "title": "Trace every place a chat persists, including search index, memory and attachments"
+   },
+   "related": [
+    "switch-workspaces",
+    "background-agents",
+    "enterprise-admin"
+   ],
+   "ideas": [
+    "I11"
+   ]
+  },
+  {
+   "id": "create-your-own-agents",
+   "ref": "RM-05",
+   "order": 5,
+   "quarter": "2027-Q1",
+   "priority": true,
+   "title": "Create your own agents",
+   "summary": "Package a frequently repeated task as a reusable agent whose tools and skills are visible, and which can be started or stopped on demand.",
+   "upstream": {
+    "state": "foundation",
+    "note": "Users can add external ACP agents, write skills, connect MCP tools and group chats in projects with shared instructions. Admins can grant agents to groups as sealed or extensible. There is no first-class agent definition that bundles instructions, skills, tools and model."
+   },
+   "progress": {
+    "R0": "review",
+    "R1": "in-progress"
+   },
+   "next": {
+    "phase": "R2",
+    "title": "Draft an agent definition schema that composes existing skills, tools and projects"
+   },
+   "related": [
+    "choose-where-agent-works",
+    "background-agents",
+    "automatic-command-review",
+    "token-cost-tracking"
+   ],
+   "ideas": [
+    "I05",
+    "I07"
+   ]
+  },
+  {
+   "id": "choose-where-agent-works",
+   "ref": "RM-06",
+   "order": 6,
+   "quarter": "2027-Q1",
+   "priority": true,
+   "title": "Choose where your agent works",
+   "summary": "Let the user decide whether a task runs in a sandbox, in the cloud, or with access to their own computer when local files are needed.",
+   "upstream": {
+    "state": "partial",
+    "note": "Three execution places already exist separately: an in-browser harness jailed to a per-thread workspace, a backend-hosted agent, and peer-to-peer bridges to agents on the user's machine. They are not presented as one user choice."
+   },
+   "progress": {
+    "R0": "review",
+    "R1": "in-progress"
+   },
+   "next": {
+    "phase": "R2",
+    "title": "Design one execution-location selector with an explicit capability and data-flow disclosure"
+   },
+   "related": [
+    "create-your-own-agents",
+    "background-agents",
+    "computer-use",
+    "automatic-command-review"
+   ],
+   "ideas": [
+    "I05"
+   ]
+  },
+  {
+   "id": "switch-workspaces",
+   "ref": "RM-07",
+   "order": 7,
+   "quarter": "2027-Q1",
+   "priority": true,
+   "title": "Switch between workspaces",
+   "summary": "Keep personal and work accounts signed in at once and move between them from a menu, with each workspace's conversations and settings kept apart.",
+   "upstream": {
+    "state": "foundation",
+    "note": "Each account that signs in on a device already gets its own local data slot (database, attachments, link cache). Switching today means another sign-in, removal of the previous account's keys and a reload; only one slot is active."
+   },
+   "progress": {
+    "R0": "review",
+    "R1": "in-progress"
+   },
+   "next": {
+    "phase": "R1",
+    "title": "Determine what concurrent sessions require from auth, sync and the device-ID model"
+   },
+   "related": [
+    "temporary-chats-retention",
+    "enterprise-admin",
+    "background-agents"
+   ],
+   "ideas": [
+    "I09"
+   ]
+  },
+  {
+   "id": "background-agents",
+   "ref": "RM-08",
+   "order": 8,
+   "quarter": "2027-Q1",
+   "priority": true,
+   "title": "Background agents",
+   "summary": "Run agent tasks on a schedule or when an event happens, such as a new email, including while the app is closed. The roadmap frames this as exploratory.",
+   "upstream": {
+    "state": "foundation",
+    "note": "Automations exist as saved prompts (for example Daily Brief) that open a chat flagged as automation-triggered when run. No scheduler, event trigger or closed-app execution was found."
+   },
+   "progress": {
+    "R0": "review",
+    "R1": "in-progress"
+   },
+   "next": {
+    "phase": "R1",
+    "title": "Compare where a trigger could run: device, self-hosted backend or hosted agent"
+   },
+   "related": [
+    "create-your-own-agents",
+    "choose-where-agent-works",
+    "automatic-command-review",
+    "token-cost-tracking"
+   ],
+   "ideas": [
+    "I05",
+    "I06"
+   ]
+  },
+  {
+   "id": "computer-use",
+   "ref": "RM-09",
+   "order": 9,
+   "quarter": "2027-Q1",
+   "priority": true,
+   "title": "Computer use",
+   "summary": "Explore letting an agent operate applications on the user's computer, so it can carry out tasks across several windows even where no Thunderbolt connection exists. The roadmap frames this as exploratory.",
+   "upstream": {
+    "state": "no-foundation",
+    "note": "No computer-use tooling was found. Related pieces: a Tauri desktop shell, an experimental in-app browser panel, and local agent bridges whose agents may bring their own tools."
+   },
+   "progress": {
+    "R0": "review",
+    "R1": "in-progress"
+   },
+   "next": {
+    "phase": "R1",
+    "title": "Assess whether computer use should arrive through external ACP agents before any native tool"
+   },
+   "related": [
+    "choose-where-agent-works",
+    "automatic-command-review",
+    "background-agents"
+   ],
+   "ideas": []
+  },
+  {
+   "id": "automatic-command-review",
+   "ref": "RM-10",
+   "order": 10,
+   "quarter": "2027-Q2",
+   "priority": true,
+   "title": "Automatic command review",
+   "summary": "Have a second model review the commands an agent proposes, so routine steps continue and only decisions that need attention come back to the user.",
+   "upstream": {
+    "state": "foundation",
+    "note": "ACP agents request permission over the wire; a store remembers allowances per agent and per tool kind and a dialog resolves the rest. Built-in tools auto-run. No second-model review exists. An open issue reports a misleading agent explanation after a cancelled edit permission."
+   },
+   "progress": {
+    "R0": "review",
+    "R1": "in-progress"
+   },
+   "next": {
+    "phase": "R2",
+    "title": "Define a layered policy: deterministic rules first, model review second, human last"
+   },
+   "related": [
+    "choose-where-agent-works",
+    "computer-use",
+    "background-agents",
+    "create-your-own-agents"
+   ],
+   "ideas": [
+    "I12"
+   ]
+  },
+  {
+   "id": "terminal-skills-sync",
+   "ref": "RM-11",
+   "order": 11,
+   "quarter": "2027-Q2",
+   "priority": false,
+   "title": "Skills and synced settings in the terminal app",
+   "summary": "Bring Thunderbolt skills to the terminal client, sync its settings across devices, and summarise older messages in long terminal sessions so work can continue.",
+   "upstream": {
+    "state": "partial",
+    "note": "The terminal client already compacts long sessions automatically near 80% of the context window and offers a compact command; it has a skill tool in its agent. Its README states profiles, models and auth are local and not synced."
+   },
+   "progress": {
+    "R0": "in-progress"
+   },
+   "next": {
+    "phase": "R0",
+    "title": "Confirm which terminal pieces are already released versus still planned"
+   },
+   "related": [
+    "create-your-own-agents",
+    "switch-workspaces"
+   ],
+   "ideas": []
+  },
+  {
+   "id": "mini-app-marketplace",
+   "ref": "RM-12",
+   "order": 12,
+   "quarter": "2027-Q2",
+   "priority": false,
+   "title": "Mini app marketplace",
+   "summary": "Let people find mini app templates themselves, or ask the agent to find and open one, for example a slide editor to turn an outline into a presentation.",
+   "upstream": {
+    "state": "foundation",
+    "note": "A mini app registry configured by the deployment, an SDK, a template and a finance sample exist. No discovery, catalogue or installation flow was found."
+   },
+   "progress": {
+    "R0": "in-progress"
+   },
+   "next": {
+    "phase": "R0",
+    "title": "Define trust, review and distribution requirements for third-party mini apps"
+   },
+   "related": [
+    "mini-apps-follow-work",
+    "thunderbolt-cloud"
+   ],
+   "ideas": []
+  },
+  {
+   "id": "thunderbolt-cloud",
+   "ref": "RM-13",
+   "order": 13,
+   "quarter": "2027-Q2",
+   "priority": false,
+   "title": "Thunderbolt Cloud",
+   "summary": "A planned paid hosted service so people can use Thunderbolt without running a server, with open-weight models, built-in search and cross-device sync.",
+   "upstream": {
+    "state": "foundation",
+    "note": "Managed inference with pricing and allowances, a hosted agent, confidential inference and encrypted sync already exist for self-hosted deployments. The FAQ states there is no hosted version currently."
+   },
+   "progress": {
+    "R0": "in-progress"
+   },
+   "next": {
+    "phase": "R0",
+    "title": "List the self-hosted capabilities a hosted service would depend on"
+   },
+   "related": [
+    "token-cost-tracking",
+    "enterprise-admin",
+    "background-agents"
+   ],
+   "ideas": []
+  }
+ ],
+ "evidence": [
+  {
+   "id": "EV-001",
+   "title": "Official roadmap inventory: 13 items across Q4 2026, Q1 2027 and Q2 2027",
+   "type": "Source snapshot",
+   "date": "2026-12-17",
+   "ref": "https://www.thunderbolt.io/roadmap/",
+   "features": [
+    "*"
+   ],
+   "phase": "R0",
+   "visibility": "candidate"
+  },
+  {
+   "id": "EV-002",
+   "title": "Official documentation review: using, customize, connections, chat, projects, skills, memory, apps and sync, admin, security and FAQ pages",
+   "type": "Source review",
+   "date": "2026-12-17",
+   "ref": "https://www.thunderbolt.io/docs/",
+   "features": [
+    "*"
+   ],
+   "phase": "R0",
+   "visibility": "internal"
+  },
+  {
+   "id": "EV-003",
+   "title": "Upstream source inspection at pinned revision 109590d (read-only; no build or runtime test)",
+   "type": "Source review",
+   "date": "2026-12-17",
+   "ref": "research/thunderbolt-roadmap/UPSTREAM_BASELINE.md",
+   "features": [
+    "*"
+   ],
+   "phase": "R1",
+   "visibility": "internal"
+  },
+  {
+   "id": "EV-004",
+   "title": "Managed inference ledger: per-token prices and per-user usage rows with settled holds",
+   "type": "Code reference",
+   "date": "2026-12-17",
+   "ref": "https://github.com/thunderbird/thunderbolt/blob/109590d1e66521391ab2a577c8948a5a46285920/backend/src/db/inference-usage-schema.ts",
+   "features": [
+    "token-cost-tracking",
+    "thunderbolt-cloud"
+   ],
+   "phase": "R1",
+   "visibility": "internal"
+  },
+  {
+   "id": "EV-005",
+   "title": "Mini app context note: fresh view snapshot per send, stale context results superseded, app text fenced as untrusted",
+   "type": "Code reference",
+   "date": "2026-12-17",
+   "ref": "https://github.com/thunderbird/thunderbolt/blob/109590d1e66521391ab2a577c8948a5a46285920/src/mini-apps/mini-app-context-note.ts",
+   "features": [
+    "mini-apps-follow-work"
+   ],
+   "phase": "R1",
+   "visibility": "internal"
+  },
+  {
+   "id": "EV-006",
+   "title": "In-browser harness workspace jail: per-thread root, path validation, symlink refusal",
+   "type": "Code reference",
+   "date": "2026-12-17",
+   "ref": "https://github.com/thunderbird/thunderbolt/blob/109590d1e66521391ab2a577c8948a5a46285920/docs/internals/architecture/in-browser-agent-harness.md",
+   "features": [
+    "choose-where-agent-works",
+    "computer-use"
+   ],
+   "phase": "R1",
+   "visibility": "internal"
+  },
+  {
+   "id": "EV-007",
+   "title": "Per-account local data slots and switch-by-reload behaviour",
+   "type": "Code reference",
+   "date": "2026-12-17",
+   "ref": "https://github.com/thunderbird/thunderbolt/blob/109590d1e66521391ab2a577c8948a5a46285920/src/lib/local-data-owner.ts",
+   "features": [
+    "switch-workspaces"
+   ],
+   "phase": "R1",
+   "visibility": "internal"
+  },
+  {
+   "id": "EV-008",
+   "title": "ACP permission store: remembered allowances per agent and tool kind; built-in tools auto-run",
+   "type": "Code reference",
+   "date": "2026-12-17",
+   "ref": "https://github.com/thunderbird/thunderbolt/blob/109590d1e66521391ab2a577c8948a5a46285920/docs/internals/architecture/chat-runtime.md",
+   "features": [
+    "automatic-command-review"
+   ],
+   "phase": "R1",
+   "visibility": "internal"
+  },
+  {
+   "id": "EV-009",
+   "title": "Automations are saved prompts (Daily Brief, Important Emails) with an automation-triggered chat flag",
+   "type": "Code reference",
+   "date": "2026-12-17",
+   "ref": "https://github.com/thunderbird/thunderbolt/blob/109590d1e66521391ab2a577c8948a5a46285920/src/defaults/automations.ts",
+   "features": [
+    "background-agents"
+   ],
+   "phase": "R1",
+   "visibility": "internal"
+  },
+  {
+   "id": "EV-010",
+   "title": "Master Harness V2 review: a public specification with no implementation at 6a5843f",
+   "type": "Source review",
+   "date": "2026-12-17",
+   "ref": "research/thunderbolt-roadmap/HARNESS_OPPORTUNITIES.md",
+   "features": [
+    "create-your-own-agents",
+    "background-agents",
+    "token-cost-tracking"
+   ],
+   "phase": "R1",
+   "visibility": "internal"
+  }
+ ],
+ "capabilities": [
+  {
+   "id": "HP-01",
+   "name": "Work classification",
+   "repo": "master-harness-v2 (public specification)",
+   "files": [
+    "master-harness-v2.md, section 8"
+   ],
+   "maturity": "specified",
+   "roadmap": [
+    "create-your-own-agents",
+    "automatic-command-review",
+    "token-cost-tracking"
+   ],
+   "value": "Sorts work into script, agent, review, hybrid or human, so a model is used only where reasoning is needed.",
+   "adaptation": "Let an agent definition name the steps that deterministic code or a person should handle.",
+   "limits": "Specification only; no implementation exists to test."
+  },
+  {
+   "id": "HP-02",
+   "name": "Deterministic execution",
+   "repo": "master-harness-v2 (public specification)",
+   "files": [
+    "master-harness-v2.md, section 10"
+   ],
+   "maturity": "specified",
+   "roadmap": [
+    "automatic-command-review",
+    "background-agents"
+   ],
+   "value": "Runs approved checks without a model, with timeouts, bounded retries and recorded results.",
+   "adaptation": "Use the result rules, not the engine: an incomplete check never counts as a pass.",
+   "limits": "Specification only; no implementation exists to test."
+  },
+  {
+   "id": "HP-03",
+   "name": "Structured handoffs",
+   "repo": "master-harness-v2 (public specification)",
+   "files": [
+    "master-harness-v2.md, section 16"
+   ],
+   "maturity": "specified",
+   "roadmap": [
+    "background-agents",
+    "create-your-own-agents"
+   ],
+   "value": "Replaces free-text summaries with a machine-readable record of scope, status and evidence.",
+   "adaptation": "Map the fields to a run record and reuse the H0 assignment and handoff references.",
+   "limits": "Specification only; no implementation exists to test."
+  },
+  {
+   "id": "HP-04",
+   "name": "Stop conditions for unattended work",
+   "repo": "master-harness-v2 (public specification)",
+   "files": [
+    "master-harness-v2.md, section 17"
+   ],
+   "maturity": "specified",
+   "roadmap": [
+    "background-agents",
+    "computer-use"
+   ],
+   "value": "Lists when work must stop: missing decisions, restricted actions, budget limits or repeated failures.",
+   "adaptation": "Turn the conditions into visible run settings and outcomes.",
+   "limits": "Specification only; no implementation exists to test. Automatic progression also needs a scheduler."
+  },
+  {
+   "id": "HP-05",
+   "name": "Focused agent context",
+   "repo": "master-harness-v2 (public specification)",
+   "files": [
+    "master-harness-v2.md, section 18"
+   ],
+   "maturity": "specified",
+   "roadmap": [
+    "create-your-own-agents",
+    "terminal-skills-sync"
+   ],
+   "value": "Gives each agent only the instructions, sources and limits its assignment needs.",
+   "adaptation": "Compare with the context handling Thunderbolt already has before proposing changes.",
+   "limits": "Specification only; no implementation exists to test."
+  },
+  {
+   "id": "HP-06",
+   "name": "Usage-aware operation",
+   "repo": "master-harness-v2 (public specification)",
+   "files": [
+    "master-harness-v2.md, section 20"
+   ],
+   "maturity": "specified",
+   "roadmap": [
+    "token-cost-tracking",
+    "mini-apps-follow-work"
+   ],
+   "value": "Avoids sending unchanged content and records only usage that can be measured.",
+   "adaptation": "Label each figure as measured, estimated or unavailable.",
+   "limits": "Specification only; no implementation exists to test. It makes no savings claim."
+  },
+  {
+   "id": "HP-07",
+   "name": "Independent review",
+   "repo": "master-harness-v2 (public specification)",
+   "files": [
+    "master-harness-v2.md, section 21"
+   ],
+   "maturity": "specified",
+   "roadmap": [
+    "automatic-command-review"
+   ],
+   "value": "Separates the agent that does the work from the one that checks it.",
+   "adaptation": "Give a command reviewer fewer permissions than the agent it reviews.",
+   "limits": "Specification only; no implementation exists to test."
+  },
+  {
+   "id": "HP-08",
+   "name": "Central approval queue",
+   "repo": "master-harness-v2 (public specification)",
+   "files": [
+    "master-harness-v2.md, section 24"
+   ],
+   "maturity": "specified",
+   "roadmap": [
+    "automatic-command-review",
+    "background-agents",
+    "computer-use",
+    "enterprise-admin"
+   ],
+   "value": "Each approval states its operation, scope, target, reason and expiry.",
+   "adaptation": "Park only the blocked step, then show its exact scope to a person.",
+   "limits": "Specification only; no implementation exists to test. It assumes a project owner, not complex organisational roles."
+  },
+  {
+   "id": "HP-09",
+   "name": "Restricted execution",
+   "repo": "master-harness-v2 (public specification)",
+   "files": [
+    "master-harness-v2.md, section 25"
+   ],
+   "maturity": "specified",
+   "roadmap": [
+    "choose-where-agent-works",
+    "automatic-command-review",
+    "computer-use"
+   ],
+   "value": "Limits file access, inherited secrets and instructions from untrusted content.",
+   "adaptation": "Apply limits according to where the agent runs.",
+   "limits": "Specification only; no implementation exists to test."
+  },
+  {
+   "id": "HP-10",
+   "name": "Scope Guardian",
+   "repo": "thunderbolt (this repository)",
+   "files": [
+    "docs/SCOPE_GUARDIAN_SPEC.md"
+   ],
+   "maturity": "prototype-isolated",
+   "roadmap": [
+    "automatic-command-review",
+    "background-agents"
+   ],
+   "value": "Flags work that may be moving away from its agreed scope.",
+   "adaptation": "Treat scope drift as a signal for review, not proof that a command is unsafe.",
+   "limits": "Separate draft prototype; not connected to Thunderbolt."
+  }
+ ]
+}
