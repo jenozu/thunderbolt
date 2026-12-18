@@ -95,4 +95,16 @@ Status: Phase 0 complete for repository foundation; Phase 1 ready. All remaining
 
 - [x] I0.10 Consolidate I01–I13 idea details, decisions and deferred restart gates in [Ideas Lab source](PRODUCT_IDEAS.md) and [innovation backlog](INNOVATION_BACKLOG.md); documentation-only closure.
 
+## Parallel Track C — Roadmap & Product Innovation (W12)
+- [x] R0.01 Record the official 13-item inventory with source and retrieval date.
+- [x] R0.02 Pin and inspect upstream source; record foundations, gaps and licensing boundaries.
+- [x] R0.03 Map public agent coordination patterns to roadmap features.
+- [x] R0.04 Add the Roadmap section, timeline, feature framework, evidence and progress views.
+- [x] R0.05 Draft initial research for nine priority features.
+- [ ] R0.06 Owner accepts R0.
+- [ ] R0.07 Run Thunderbolt and verify the behaviours cited from source.
+- [ ] R0.08 Verify competitor claims against official sources.
+- [ ] R0.09 Investigate the four remaining features and other open sections.
+- [ ] R2.01 Design and approve the command review policy (RM-10).
+
 Track B does not block original D01–D05 acceptance or initial presentation.

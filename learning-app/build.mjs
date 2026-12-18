@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import { parseCatalog } from './src/studio-model.js';
 import {parseIdeas} from './ideas.mjs';
+import {loadRoadmap} from './roadmap.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const app = path.dirname(fileURLToPath(import.meta.url));
@@ -72,7 +73,7 @@ export function loadContent(base=root,out=null){
  for(const block of details){const id=block.match(/^## (I\d{2,})/)[1],idea=ideas.find(i=>i.id===id);ensure(idea,'Idea detail without register row: '+id);idea.body=render(block.replace(/^## .+\n/,''),ideaFile,asset,known,base).html;}
  const videoFile=path.join(learning,'track-c','VIDEO_IDEAS.md');const videos=fs.existsSync(videoFile)?render(read(videoFile),videoFile,asset,known,base).html:'';
  const wordBank=loadWordBank(base,sessions);
- return {version:'0.1.0',sessions,articles,ideas,videos,wordBank};
+ return {version:'0.1.0',sessions,articles,ideas,videos,wordBank,roadmap:loadRoadmap(base,render,asset)};
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  const out=path.join(app,'dist');fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out);fs.cpSync(path.join(app,'src'),out,{recursive:true});const studio=parseCatalog(read(path.join(app,'src','studio-opportunities.md')));fs.writeFileSync(path.join(out,'studio-catalog.js'),'export default '+JSON.stringify(studio)+';\n');fs.rmSync(path.join(out,'studio-opportunities.md'));const content=loadContent(root,out);fs.writeFileSync(path.join(out,'content.js'),'export default '+JSON.stringify(content)+';\n');console.log('Built '+content.sessions.length+' sessions; '+content.sessions.flatMap(s=>s.modules.flatMap(m=>m.lessons)).length+' lessons.');

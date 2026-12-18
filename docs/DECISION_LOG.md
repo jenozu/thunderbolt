@@ -16,5 +16,8 @@
 | D-010 | 2026-12-16 | Preserve export portability, weighted progress, stable task/session naming and human-controlled orchestration | Owner requested these features; proposed technical defaults remain subject to validation. Manual naming usable now. |
 | D-011 | 2026-12-16 | Scope Guardian is advisory; standalone before native integration | Owner requested prototype, preserve draft PR #8; native monitoring and automatic scope mutation are not authorized. |
 | D-012 | 2026-12-16 | Conclude innovation-design workstream; defer additional implementation | Explicit owner direction. D01–D05 and firsthand learning take precedence; H0 is next only when reopened. No merge of other workstreams. |
+| D-013 | 2026-12-18 | Open W12 as a bounded exception to the feature freeze | Owner-assigned. Covers the Learning Hub Roadmap section and its research only. |
+| D-014 | 2026-12-18 | Keep roadmap research in versioned files, with progress derived from evidence | Proposed default. Adds no storage schema and leaves browser data unchanged. |
+| D-015 | 2026-12-18 | Research command review first, although its official target is Q2 2027 | Proposed. It reduces risk for agents and background work; this is not Thunderbolt's delivery order. |
 
 Record subsequent decisions with date, rationale and whether owner-approved, proposed or pending.
