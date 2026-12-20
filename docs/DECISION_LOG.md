@@ -20,4 +20,6 @@
 | D-014 | 2026-12-18 | Keep roadmap research in versioned files, with progress derived from evidence | Proposed default. Adds no storage schema and leaves browser data unchanged. |
 | D-015 | 2026-12-18 | Research command review first, although its official target is Q2 2027 | Proposed. It reduces risk for agents and background work; this is not Thunderbolt's delivery order. |
 
+| D-016 | 2026-12-19 | Roadmap-first portfolio and bounded delivery | Owner direction: consolidate W12 and research; prioritize practical execution over speculative alternatives. Master Harness is separate and deferred, not a dependency. Preserve Scope Guardian separately. |
+
 Record subsequent decisions with date, rationale and whether owner-approved, proposed or pending.
