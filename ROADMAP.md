@@ -1,5 +1,8 @@
 # Thunderbolt — Product Education & Growth Roadmap
 
+> **Current owner directive — 2026-12-20:** Owner-led roadmap learning and implementation is the primary strategy. This supersedes conflicting autonomous implementation, marketing-first and Master Harness priorities below; historical material is retained. See [Owner-led curriculum](docs/OWNER_LED_ROADMAP_CURRICULUM.md). AI mentors must not generate complete feature implementations without explicit owner authorization. Preserve Learning Hub and existing release; no production changes or external publication without approval.
+
+
 Owner: Andel O'Bryan | Version 1.2 | 2026-12-16
 
 This is the repository edition of the agreed ten-session roadmap. Phase 0 establishes the project; sessions 1–10 cover discovery through presentation. Estimated effort: 15–20 hours, adjustable around employment; prioritize polish over volume.
@@ -83,3 +86,6 @@ Workstream W12 studies [Thunderbolt's official roadmap](https://www.thunderbolt.
 3. **Prototype gate:** one bounded, approved prototype using synthetic data.
 
 Track C does not complete D01–D05 or replace hands-on testing.
+
+## Active Track C sequence
+Start RM-10 Automatic command review, then RM-02 usage tracking, RM-05 agent definitions, RM-04 retention, RM-07 workspaces, RM-06 execution location, RM-03 mini apps, RM-12 marketplace, RM-11 terminal sync, RM-01 enterprise admin, RM-08 background agents, RM-09 computer use, RM-13 cloud. This is a proposed learning order, not official delivery order. Use the nine owner-led gates in the curriculum for every feature. Earlier tracks remain supporting or deferred.

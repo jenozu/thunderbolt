@@ -1,5 +1,8 @@
 # Project focus and workstream register
 
+> **Current owner directive — 2026-12-20:** Owner-led roadmap learning and implementation is the primary strategy. This supersedes conflicting autonomous implementation, marketing-first and Master Harness priorities below; historical material is retained. See [Owner-led curriculum](OWNER_LED_ROADMAP_CURRICULUM.md). AI mentors must not generate complete feature implementations without explicit owner authorization. Preserve Learning Hub and existing release; no production changes or external publication without approval.
+
+
 Updated 2026-12-17 following owner-approved production release PR #10. This register supplements ROADMAP.md and MASTER_CHECKLIST.md. **Feature freeze is active, with one exception: the W12 Roadmap section.**
 
 ## North star
