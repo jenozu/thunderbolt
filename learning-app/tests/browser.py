@@ -229,7 +229,7 @@ with sync_playwright() as p:
             expect(page.get_by_role("button", name="Copy assignment brief")).to_be_visible()
             page.screenshot(path=str(OUT / f"{engine.name}-{width}-roadmap-feature.png"), full_page=True)
             page.goto(BASE + "#roadmap/progress")
-            page.wait_for_function("(() => { const n = document.querySelector('.rm-nav').getBoundingClientRect(), a = document.querySelector('.rm-nav [aria-current]').getBoundingClientRect(); return a.left >= n.left - 1 && a.right <= n.right + 1; })()")
+            page.wait_for_function("() => { const n = document.querySelector('.rm-nav').getBoundingClientRect(), a = document.querySelector('.rm-nav [aria-current]').getBoundingClientRect(); return a.left >= n.left - 1 && a.right <= n.right + 1; }")
             page.goto(BASE + "#roadmap/evidence")
             expect(page.get_by_role("heading", name="Internal research")).to_be_visible()
             page.goto(BASE + "#roadmap/unknown")
