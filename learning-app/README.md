@@ -34,3 +34,6 @@ Open `#ideas` from the sidebar (on phones, open navigation). The build parses th
 
 ## Content Studio
 The private editorial workspace is documented in [Content Studio authoring and implementation guide](CONTENT_STUDIO.md). It uses separate versioned browser storage and backup; no AI service or public publication workflow is connected.
+
+## Roadmap
+`#roadmap` presents the [Thunderbolt roadmap research](../research/thunderbolt-roadmap/README.md). `roadmap.mjs` validates and renders that folder during the build; `src/roadmap.js` is a read-only view. It writes nothing to browser storage, so learning and Studio backups are unaffected. To update official items or research, follow the folder's README. Visibility labels organise content inside this protected app; they are not access control.

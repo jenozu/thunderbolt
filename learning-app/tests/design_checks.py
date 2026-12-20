@@ -13,7 +13,8 @@ SEED = {"version": 1, "theme": "dark", "completed": {L + "lesson-1.1": "2026-12-
         "answers": {}, "notes": [{"id": "synthetic-1", "title": "Synthetic note", "body": "Synthetic body.", "category": "Question",
                                   "scope": "general", "created": "2026-12-15T09:00:00.000Z", "modified": "2026-12-15T09:00:00.000Z"}]}
 VIEWS = ["#dashboard", "#library", "#lesson/" + L + "lesson-1.1", "#lesson/" + L + "lesson-1.3",
-         "#exercise/" + L + "exercise-01", "#exercises", "#notes", "#articles", "#ideas", "#ideas/I11", "#studio", "#studio/ideas", "#studio/idea/cs-01", "#studio/generate/cs-01/Article", "#studio/visuals", "#studio/calendar", "#studio/publisher", "#documentation", "#videos", "#wordbank", "#wordbank/mcp", "#settings"]
+         "#exercise/" + L + "exercise-01", "#exercises", "#notes", "#articles", "#ideas", "#ideas/I11", "#studio", "#studio/ideas", "#studio/idea/cs-01", "#studio/generate/cs-01/Article", "#studio/visuals", "#studio/calendar", "#studio/publisher", "#documentation", "#videos", "#wordbank", "#wordbank/mcp", "#settings",
+         *["#roadmap" + v for v in ("", "/timeline", "/features", "/architecture", "/harness", "/prototypes", "/education", "/evidence", "/progress", "/feature/automatic-command-review", "/feature/mini-app-marketplace")]]
 
 with sync_playwright() as p:
     for engine in (p.chromium, p.webkit):
@@ -36,6 +37,7 @@ with sync_playwright() as p:
                 # Representative later core and optional plates in both themes.
                 for view in ("#lesson/session-08/module-01/lesson-8.1", "#lesson/track-b/module-03/lesson-11.6", "#lesson/track-b/module-05/lesson-11.9", "#lesson/track-c/module-02/lesson-2.6", "#lesson/track-c/module-03/lesson-3.1", "#lesson/track-c/module-05/lesson-5.3"):
                     page.goto(BASE + view)
+                    page.reload()  # Render this lesson before listing images; lesson 11.9 has none.
                     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (engine.name, width, view, theme)
                     for img in page.locator("main img").all():
                         img.scroll_into_view_if_needed()
@@ -50,7 +52,7 @@ with sync_playwright() as p:
                 assert outline[0] != "none" and outline[1] >= 2, outline
                 # Diagrams stay labelled conceptual / not official.
                 for svg in ("workspace", "workspace-mobile", "layers", "routes", "protocols", "billing"):
-                    body = page.request.get(BASE + f"assets/diagrams/{svg}.svg").text()
+                    body = page.request.get(BASE + f"assets/diagrams/{svg}.svg", max_retries=2).text()  # Retries connection resets only.
                     assert "CONCEPTUAL · NOT OFFICIAL" in body, svg
                 if width <= 820:
                     page.goto(BASE + "#library")

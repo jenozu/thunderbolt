@@ -48,3 +48,9 @@ Owner approved exact candidate `566e8e7`; [PR #10](https://github.com/jenozu/thu
 
 ## Owner-authorized sidebar fix — 2026-12-17
 Owner explicitly requested a shorter left menu under the feature freeze. The full 84-lesson curriculum tree is replaced by a compact "Now studying" summary (current module, its lessons, progress, link to full library); primary links grouped as Learn / Create. Navigation markup and CSS only; no schema, content or test changes.
+
+## W12 Roadmap & Product Innovation — 2026-12-18
+R0 is ready for review on `feat/roadmap-workspace`: a Roadmap section with the 13 official items and initial research. No Thunderbolt feature or prototype was built, and no product testing or D01–D05 completion is claimed. See the [W12 handoff](W12_R0_HANDOFF.md).
+
+## Roadmap reconciliation — 2026-12-19
+Owner approved consolidation of W12 and research PRs #13/#14. Candidate starts at W12 head 8261f6b; research documents copied verbatim from pinned heads 94a76c3 and ed28f0d, preserving original branches. Main and production were verified at 5b15446 with quality and privacy checks passed. PR #11 is closed unmerged; its relevant governance evidence is superseded by this reconciliation, not silently credited as merged. Scope Guardian #8 remains closed unmerged. Master Harness is deferred as a separate personal project. No learning or prototype completion inferred. Combined CI, protected preview and owner release approval remain gates. Repository visibility was public at audit; owner must review privacy before sharing.

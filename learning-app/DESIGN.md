@@ -43,3 +43,6 @@ Reviewed every view in Chromium and WebKit at 390/768/1440px in both themes (`te
 - CSP unchanged: no inline styles or scripts (width utilities `.w0…w100` instead of style attributes), fonts served from the same origin.
 - No new runtime dependencies, services, analytics or APIs.
 - Existing automated tests unchanged and passing.
+
+## Roadmap section
+Violet marks product research: section tabs, feature references and the next-assignment panel. Amber remains the action colour, and green/cyan show status alongside text. Feature pages use a sticky outline above 1000px and a single column below it. Dashed sections need investigation. The phone tab bar has seven items; the section tabs scroll horizontally and bring the current tab into view.
