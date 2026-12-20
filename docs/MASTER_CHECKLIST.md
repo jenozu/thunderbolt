@@ -1,5 +1,8 @@
 # Master completion checklist
 
+> **Current owner directive — 2026-12-20:** Owner-led roadmap learning and implementation is the primary strategy. This supersedes conflicting autonomous implementation, marketing-first and Master Harness priorities below; historical material is retained. See [Owner-led curriculum](OWNER_LED_ROADMAP_CURRICULUM.md). AI mentors must not generate complete feature implementations without explicit owner authorization. Preserve Learning Hub and existing release; no production changes or external publication without approval.
+
+
 **Feature freeze (2026-12-17):** Learning Hub production release [PR #10](https://github.com/jenozu/thunderbolt/pull/10) is owner-approved and merged. Only material defect/security fixes, verification and documentation maintenance are permitted; optional innovation implementation is deferred. This does not complete any educational deliverable.
 
 **Current focus:** [Portfolio-first priorities and workstream register](PROJECT_FOCUS.md). Phase 1 firsthand learning and D01–D05 take precedence over optional tooling and innovation.
@@ -108,3 +111,13 @@ Status: Phase 0 complete for repository foundation; Phase 1 ready. All remaining
 - [ ] R2.01 Design and approve the command review policy (RM-10).
 
 Track B does not block original D01–D05 acceptance or initial presentation.
+
+## Active owner-led W12 checklist
+- [x] PR #16 foundation released; post-merge quality 50567469765 and privacy 50567469674 passed.
+- [x] W12.03 documentary research delivered in PR #17 at a8fed968; incorporated in this candidate by ancestry. Runtime and competitor checks remain open.
+- [ ] Owner reviews research and chooses first learning exercise.
+- [ ] Owner verifies local toolchain and upstream baseline.
+- [ ] Owner completes RM-10 learning gates L1–L9 with evidence.
+- [ ] Owner reviews and approves first article and recorded demo.
+- [ ] Repeat L1–L9 for remaining 12 features using curriculum matrix; no automatic completion credit.
+- [ ] Coordinator reviews evidence and private portfolio readiness.
