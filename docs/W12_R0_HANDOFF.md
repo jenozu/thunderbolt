@@ -38,3 +38,6 @@ Date: 2026-12-18. Branch: `feat/roadmap-workspace`, from `main` at `5b15446`. Ho
 2. `W12 / RM-05 / R2 — Create your own agents — Architecture`: define an agent record that uses H0 references.
 3. `W12 / RM-02 / R1 — Token and cost tracking — Technical research`: map every usage source as measured, estimated or unavailable.
 4. `Phase 1 / Session 2 — Hands-on Thunderbolt testing`: verify the behaviours cited here.
+
+## Coordinator scope clarification — 2026-12-19
+Master Harness and V2 are separate personal projects, deferred by owner direction. Historical mapping is not a current implementation audit and must not be treated as a dependency or verified claim about current V2 implementation. Focus on Thunderbolt roadmap evidence and independently runnable prototypes. H0 and ACP documents are included in the reconciliation candidate; original PRs retained.
