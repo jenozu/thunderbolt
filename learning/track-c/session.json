@@ -2,16 +2,17 @@
   "id": "track-c",
   "title": "Track C — Documentation Deep Dive",
   "phase": "Independent documentation study",
-  "description": "Source-linked, unofficial technical study; initial reviewed lessons and a tracked coverage backlog. No personal product verification claimed.",
+  "description": "Source-linked, unofficial technical study; Module 1 rewritten; modules 2–5 are still the initial summaries. No personal product verification claimed.",
   "order": 12,
-  "minutes": 725,
+  "minutes": 775,
   "optional": true,
   "modules": [
     {
       "id": "module-01",
       "title": "Start Here",
       "order": 1,
-      "minutes": 50,
+      "minutes": 100,
+      "note": "Rewritten from official documentation and source. Awaiting your review.",
       "status": "available",
       "file": "01-start.md"
     },
