@@ -166,7 +166,7 @@ with sync_playwright() as p:
             expect(page.get_by_role("heading", name="Documentation progress")).to_be_visible()
             # Catch collapsed grid tracks even when text wraps without page overflow.
             rows = page.locator("#doc-results .lesson-link")
-            assert rows.count() == 35
+            assert rows.count() == 37
             for row in rows.all():
                 title_cell = row.locator("span").nth(1)
                 assert title_cell.evaluate("(el) => el.getBoundingClientRect().width >= 100"), title_cell.inner_text()
@@ -177,7 +177,7 @@ with sync_playwright() as p:
             page.screenshot(path=str(OUT / f"{engine.name}-{width}-documentation.png"), full_page=True)
             page.get_by_label("Category", exact=True).select_option("module-01")
             expect(page.locator("#doc-results .session")).to_have_count(1)
-            expect(page.locator("#doc-results .lesson-link")).to_have_count(4)
+            expect(page.locator("#doc-results .lesson-link")).to_have_count(6)
             page.get_by_label("Search documentation").fill("MCP tools versus ACP agents")
             expect(page.get_by_text("No documentation lessons match.", exact=False)).to_be_visible()
             page.get_by_label("Category", exact=True).select_option("")
@@ -190,10 +190,24 @@ with sync_playwright() as p:
             page.wait_for_function("(img) => img.complete && img.naturalWidth > 0", arg=diagram.element_handle())
             page.get_by_role("button", name="Mark lesson complete").click()
             page.goto(BASE + "#documentation")
-            expect(page.locator("main .panel .meter-label")).to_have_text("1 of 30 lessons · 3%")
+            expect(page.locator("main .panel .meter-label")).to_have_text("1 of 31 lessons · 3%")
             expect(page.locator("main .panel").get_by_role("link", name="MCP tools versus ACP agents")).to_be_visible()
             page.goto(BASE)
             expect(page.locator("main .progress-panel .meter-label")).to_have_text("0 of 45 lessons · 0%")
+            # Rewritten module: sequence, expandable depth, diagram and pager.
+            page.goto(BASE + "#lesson/track-c/module-01/lesson-1.1")
+            page.locator(".pager .primary-next").click()
+            expect(page.get_by_role("heading", name="Follow one message from Send to reply", exact=True)).to_be_visible()
+            expect(page.locator(".reader-meta .lnum")).to_have_text("LESSON 1.2")
+            deeper = page.locator("details.deeper").first
+            expect(deeper.locator(".deeper-body")).to_be_hidden()
+            deeper.locator("summary").click()
+            expect(deeper.locator(".deeper-body")).to_be_visible()
+            figure = page.locator('main img[src$="t1-lifecycle.svg"]')
+            figure.scroll_into_view_if_needed()
+            page.wait_for_function("(img) => img.complete && img.naturalWidth > 0", arg=figure.element_handle())
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            page.screenshot(path=str(OUT / f"{engine.name}-{width}-module1.png"), full_page=True)
             page.goto(BASE + "#videos")
             expect(page.get_by_role("heading", name="Video Ideas", exact=True)).to_be_visible()
             page.screenshot(path=str(OUT / f"{engine.name}-{width}-videos.png"), full_page=True)
@@ -284,7 +298,7 @@ with sync_playwright() as p:
             optional = [s for s in curriculum if s.get("optional")]
             assert len(core) == 10 and [s["id"] for s in optional] == ["track-b", "track-c"]
             assert sum(len(m["lessons"]) for m in optional[0]["modules"]) == 9
-            assert sum(len(m["lessons"]) for m in optional[1]["modules"]) == 30
+            assert sum(len(m["lessons"]) for m in optional[1]["modules"]) == 31
             assert sum(len(m["lessons"]) for s in core for m in s["modules"]) == 45
             page.goto(BASE + "#library")
             expect(page.get_by_role("heading", name="Optional Track B — Product innovation and engineering")).to_be_visible()

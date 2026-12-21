@@ -41,4 +41,4 @@ Indexed authored coverage: 30/30 accessible sidebar pages (100%). The upstream p
 - Foundational: 5 lessons × 15 minutes = 75 minutes.
 - Intermediate: 10 lessons × 20 minutes = 200 minutes.
 - Advanced: 15 lessons × 30 minutes = 450 minutes.
-Total 725 minutes (12h 5m). Hands-on owner study may take longer. See [source review](SOURCE_REVIEW.md).
+Module 1 was rewritten on 2026-12-21 (four lessons, estimated 100 minutes), making the current total 775 minutes; the table and counts above describe the original 2026-12-16 pass. Hands-on owner study may take longer. See [source review](SOURCE_REVIEW.md).
