@@ -15,7 +15,7 @@
       "file": "01-product-identity.md",
       "diagrams": {
         "lesson-1.1": [
-          "workspace.svg"
+          "product-identity-route.svg"
         ],
         "discussion": [
           "layers.svg",
