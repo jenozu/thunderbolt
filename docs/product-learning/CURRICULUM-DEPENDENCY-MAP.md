@@ -1,6 +1,7 @@
 # Curriculum dependency map — PL.00.02
 
 Status: **Provisional; await PL.00.01 reconciliation.** Baseline `f79f1e1095a0cea06da16cc4038e4b983a481662`; 2026-12-28. This map proposes study order only. P labels are not app IDs. See [plan and module outcomes](PL.00.02-CURRICULUM-PLAN.md) and [existing lesson crosswalk](CURRICULUM-LESSON-MAPPING.md).
+PL.00.03 coordinator disposition: use this as the recommended conceptual dependency map, subject to the evidence and blocked-practice qualifications in [reconciliation](PL.00.03-RECONCILIATION.md); it is not app navigation.
 
 ## Required concept relationships
 

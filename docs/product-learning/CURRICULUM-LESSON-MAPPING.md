@@ -1,6 +1,7 @@
 # Curriculum lesson mapping — PL.00.02
 
 Status: **Provisional; subject to PL.00.01 audit reconciliation.** Baseline `f79f1e1095a0cea06da16cc4038e4b983a481662`; 2026-12-28.
+PL.00.03 coordinator disposition: qualified placements are retained as a study crosswalk, not endorsements of current lesson quality. See [reconciliation](PL.00.03-RECONCILIATION.md) for priority, correction and W03.01 overlap; the baseline titles below remain historical.
 
 ## Identity and mapping rules
 

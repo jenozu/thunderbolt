@@ -1,6 +1,7 @@
 # PL.00.02 — Product Learning Curriculum Plan
 
 Status: **Provisional; independent planning complete, awaiting PL.00.01 reconciliation.**
+PL.00.03 coordinator disposition: the nine-module study overlay is recommended with the qualifications in [the reconciliation](PL.00.03-RECONCILIATION.md). This original planning record retains its historical provisional wording and source baseline.
 Prepared: 2026-12-28. Repository baseline: `f79f1e1095a0cea06da16cc4038e4b983a481662`.
 Branch: `docs/pl-00-02-curriculum-planning`.
 
