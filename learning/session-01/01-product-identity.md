@@ -32,19 +32,19 @@ For this example, a reasonable *predicted* summary is “Pack two shirts, a char
 
 A colleague says: “I switched the model selected for Thunderbolt's built-in assistant, so my external agent must now use that model; also, my chat history is on my device, so my packing list cannot reach a provider.” Identify **two** unsupported conclusions and the evidence you would inspect before choosing a route.
 
-<details><summary>Compare your route reasoning</summary>
+**Check after answering — route reasoning:**
 
 **Answer and why:** The external agent chooses its own model; the built-in assistant's picker does not control it ([Using Thunderbolt](https://www.thunderbolt.io/docs/using/)). Local chat storage does not determine where an inference request travels; inspect the selected agent, model/provider and client/proxy route ([FAQ](https://www.thunderbolt.io/docs/faq/)). If you answered “all data stays local because the database is local,” revisit step 3; storage and inference are different operations. If you answered “the model picker changes every agent,” revisit step 4. Do not infer a successful request or a price from either setting alone.
 
-</details>
+
 
 **Classify the evidence:** (A) The official FAQ says a cloud model with your key sends prompts to its provider. (B) A screenshot of a reply in one named build shows the charger in the summary. (C) A roadmap proposes a future feature. Which is documented, observed, or planned? Does B prove all clients and routes behave that way?
 
-<details><summary>Check the evidence classification</summary>
+**Check after answering — evidence classification:**
 
 A is **documented**, not tested by reading it. B is an **observation of that named run**, if its origin is trustworthy; it cannot prove every client or route behaves the same way, nor that the answer is correct without checking the original list. C is **planned**, not current functionality. Calling A firsthand tested confuses reading with execution; calling C available confuses intention with delivery.
 
-</details>
+
 
 **Independent teach-back:** Without copying the definitions above, explain Thunderbolt to someone who has only used a hosted chat app. Use a different harmless question. Name the client, assistant or external agent, model/provider and backend; explain one condition under which data or cost changes. Mark which parts are documented and which you have personally observed. A paper trace demonstrates understanding of roles; it does not count as a successful product test.
 
