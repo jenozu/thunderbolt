@@ -51,9 +51,9 @@ with sync_playwright() as p:
                 outline = page.evaluate("(() => { const s = getComputedStyle(document.activeElement); return [s.outlineStyle, parseFloat(s.outlineWidth), document.activeElement.tagName]; })()")
                 assert outline[0] != "none" and outline[1] >= 2, outline
                 # Diagrams stay labelled conceptual / not official.
-                for svg in ("workspace", "workspace-mobile", "layers", "routes", "protocols", "billing"):
+                for svg in ("product-identity-route", "workspace-mobile", "layers", "routes", "protocols", "billing"):
                     body = page.request.get(BASE + f"assets/diagrams/{svg}.svg", max_retries=2).text()  # Retries connection resets only.
-                    assert "CONCEPTUAL · NOT OFFICIAL" in body, svg
+                    assert ("Conceptual paths" in body and "external agent" in body.lower()) if svg == "product-identity-route" else ("CONCEPTUAL · NOT OFFICIAL" in body), svg
                 if width <= 820:
                     page.goto(BASE + "#library")
                     small = page.evaluate("""() => [...document.querySelectorAll('#tabbar a, main button, main .button, main input, main select, #menu')]
