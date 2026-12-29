@@ -1,14 +1,16 @@
 # Product Learning status
 
-**IM.00.04: educational standards integrated in a draft PR. Awaiting coordinator approval.** 28 December 2026 (America/Toronto).
+**IM.00.04 Revision 02: QA corrections made. PR #25 is ready for final coordinator review.** 29 December 2026 (America/Toronto).
 
-- The PL.00.04 standards and reference chapter are in the repository and **provisional, pending owner approval**.
-- The audit, plan and reconciliation from PRs #20 to #22 are here with their full commit history. Those PRs are open and weren't merged separately.
-- The lesson rewrite and review from PRs #23 and #24 are kept as history. Their [supersession](SUPERSESSION-PR-23-24.md) is proposed. Both PRs are open.
+- The independent [QA.00.04 review](reviews/QA.00.04-REVIEW.md) returned **REVISE**. Its six corrections, R1 to R6, are made. [What changed](IM.00.04-INTEGRATION-RECORD.md#revision-02).
+- The standards and reference chapter are still **provisional, pending owner approval**.
+- [Eight decisions](IM.00.04-OWNER-DECISIONS.md) are ready for the owner. None is approved.
+- The [phase 1 plan](PL.00.04-PHASE-1-PLAN.md) covers the corrections needed before the lessons go into the Hub. It hasn't started.
 - No live lesson, lesson ID, exercise, progress storage or application code has changed. The supplied patch hasn't been applied.
+- PRs #19 to #24 are open and untouched. [Supersession](SUPERSESSION-PR-23-24.md) of #23 and #24 is only proposed.
 - No learner has completed the reference chapter.
 
-What was imported, withheld and checked is in the [integration record](IM.00.04-INTEGRATION-RECORD.md). Tasks are in the [checklist](MASTER-CHECKLIST.md).
+Tasks are in the [checklist](MASTER-CHECKLIST.md).
 
 **Stop here.** Don't start phase 1, merge, deploy or close pull requests without direction.
 

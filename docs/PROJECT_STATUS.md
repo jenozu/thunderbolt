@@ -57,3 +57,6 @@ Owner approved consolidation of W12 and research PRs #13/#14. Candidate starts a
 
 ## Educational standards integration (IM.00.04) — 2026-12-28
 Branch `feat/im-00-04-educational-integration` adds the PL.00.04 teaching standards and reference chapter, and carries the unmerged audit and planning history of PRs #20–#22. Everything is **provisional pending owner approval**. No live lesson, ID, exercise, progress storage or application code changed, and the supplied patch was not applied. PRs #23 and #24 are proposed for supersession and remain open. The owner has directed that the repository stays public; earlier statements here that it is private are historical. See the [integration record](product-learning/IM.00.04-INTEGRATION-RECORD.md). No educational milestone credited.
+
+### IM.00.04 Revision 02 — 2026-12-29
+The independent QA.00.04 review returned REVISE. Its six documentation corrections are made on the same branch, and PR #25 awaits final coordinator review. Eight [owner decisions](product-learning/IM.00.04-OWNER-DECISIONS.md) are proposed and none is approved. No live lesson or application code changed. No educational milestone credited.

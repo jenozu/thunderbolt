@@ -56,7 +56,7 @@ Reading about a menu isn't the same as using it. Whenever the learner can reach 
 
 ### Teaching and verification are separate jobs
 
-Every claim must be checked, and the checking must be recorded. That record goes in a companion file. Evidence labels, commit numbers, audit codes and "not tested" notes don't belong in the lesson.
+Every claim must be checked, and the checking must be recorded. That record goes in companion notes. Evidence labels, commit numbers, audit codes and "not tested" notes don't belong in the lesson.
 
 There is one exception. If a fact affects what the learner will see, decide, spend or risk, tell them in one plain sentence.
 

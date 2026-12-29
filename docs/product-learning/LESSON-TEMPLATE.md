@@ -120,7 +120,14 @@ Watch for: a list of fixes with no reasoning. The learner should be able to hand
 
 ## Companion notes
 
-Every lesson has a separate notes file at `docs/product-learning/verification/<session>-<lesson>.md`:
+Every lesson needs notes, kept outside the lesson in `docs/product-learning/verification/`. Choose by how the lesson was written:
+
+- **A lesson on its own:** one file, `<session>-<lesson>.md`. For example, `session-03-lesson-3.2.md`.
+- **Lessons written together as a chapter:** one folder, `<chapter>/`. Share the sources and tests, and include a table showing which lesson each claim belongs to. [`intro-chapter/`](verification/intro-chapter/TECHNICAL-VERIFICATION.md) is the example.
+
+Don't keep both for the same lesson. If a lesson from a chapter is later revised alone, update the chapter's notes.
+
+Either way, cover this:
 
 ~~~md
 # Notes for session-01 / lesson-1.1

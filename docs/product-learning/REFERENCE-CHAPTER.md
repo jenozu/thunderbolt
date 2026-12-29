@@ -34,4 +34,4 @@ Reusing the tool library is encouraged when the learner benefits from a familiar
 
 - No learner has completed it yet.
 - Lesson 4 shows a test stand-in, not a real model's answer.
-- Small wording corrections are proposed in [`PROPOSED-WORDING-EDITS.md`](verification/intro-chapter/PROPOSED-WORDING-EDITS.md).
+- Seven wording corrections are proposed in [`PROPOSED-WORDING-EDITS.md`](verification/intro-chapter/PROPOSED-WORDING-EDITS.md). **Read them with the lessons.** Edits 2 and 6 fix privacy statements that could mislead, so don't copy those sentences.

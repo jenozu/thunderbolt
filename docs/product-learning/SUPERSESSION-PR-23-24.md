@@ -25,4 +25,9 @@ The changes in #23 to the session manifest, tests and workflow. They only make s
 
 ## If the owner disagrees
 
-Nothing has been lost. Both pull requests can continue, and the earlier standards are in [history](history/PL.00.03/LESSON-QUALITY-STANDARDS.md).
+Nothing has been lost, but neither pull request would simply carry on:
+
+- **#23** can continue only if the new chapter doesn't go ahead. The two change the same lesson, and the chapter's patch doesn't apply on top of #23.
+- **#24** would conflict with this branch, because a copy of its review is already stored here with a history note. Keep one copy when resolving it.
+
+The earlier standards are in [history](history/PL.00.03/LESSON-QUALITY-STANDARDS.md).

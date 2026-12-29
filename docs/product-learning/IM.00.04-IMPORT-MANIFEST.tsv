@@ -36,7 +36,7 @@ chapter/original-assets/screenshots-png/slash-menu-unused.png	50931d2783066bce01
 chapter/original-assets/screenshots-png/step.png	4efff39cd726d3d1b4503664a13ccc1e32cd6c262386c259e4a6a8b8efaf451a	identical	docs/product-learning/reference-chapter/original-assets/screenshots-png/step.png
 chapter/original-assets/screenshots-png/welcome.png	bacf76dbb3efca1412d80a8cae1ee7904c289a9b8d3115c25de02f42b8ad85f1	identical	docs/product-learning/reference-chapter/original-assets/screenshots-png/welcome.png
 chapter/original-assets/thunderbolt-marketing-desktop-light.webp	91fc8c1abd1e9ea6893db3233cd79d693a58115a33f54480f9d5e4d51c48cfbc	withheld (image rights)	
-evidence/README.md	a105a579f37e3037c1a45129b19cb6f8cb1244b878dbbe774b405424ad645818	identical	docs/product-learning/verification/intro-chapter/evidence/README.md
+evidence/README.md	a105a579f37e3037c1a45129b19cb6f8cb1244b878dbbe774b405424ad645818	edited (see integration record)	docs/product-learning/verification/intro-chapter/evidence/README.md
 evidence/captures/run-1-original/cap-01.json	222d2fdedb6c23da5502588e5fba88610b95c5556f89f054443598f694855a5b	identical	docs/product-learning/verification/intro-chapter/evidence/captures/run-1-original/cap-01.json
 evidence/captures/run-1-original/cap-02.json	4fb4310e21a9b5c56ea5f184725a1d691ed41cde714fc2ed462e683ff0c276d0	identical	docs/product-learning/verification/intro-chapter/evidence/captures/run-1-original/cap-02.json
 evidence/captures/run-1-original/cap-03.json	c503a50ab92d53c86af3a495b43b63d07229f6b3a931130518dcf1aa8b1aa412	identical	docs/product-learning/verification/intro-chapter/evidence/captures/run-1-original/cap-03.json
@@ -63,10 +63,10 @@ integration/trial-screenshots/hub-390px-lesson-1.1.webp	5eda9ae6d02aa2cb196b03bd
 integration/trial-screenshots/hub-390px-lesson-1.2.webp	572b5f1e95ed9b53e05332e8d9f2d19ba89375e0930f4de5f3c197ac740588d4	identical	docs/product-learning/verification/intro-chapter/integration-trial/hub-390px-lesson-1.2.webp
 integration/trial-screenshots/hub-390px-lesson-1.3.webp	8b91ad19cad6a563c65fa1d421605b6e75fec2a9a2adc27e23183bf535eda301	identical	docs/product-learning/verification/intro-chapter/integration-trial/hub-390px-lesson-1.3.webp
 integration/trial-screenshots/hub-390px-lesson-1.4.webp	bed168a142cedd1bc279417793d9798e3a558008d94c196519895366f85a4fbc	identical	docs/product-learning/verification/intro-chapter/integration-trial/hub-390px-lesson-1.4.webp
-notes/PROPOSED-WORDING-EDITS.md	8c6c8f1da7cfa90511918a9be3bf6f4bc894fc7b1f9d122b6987fe5663246de5	identical	docs/product-learning/verification/intro-chapter/PROPOSED-WORDING-EDITS.md
-notes/SOURCES.md	39d0125d3561abc3c481ae396a307576d195f21dc5127e7b11c7a2245fd9786c	identical	docs/product-learning/verification/intro-chapter/SOURCES.md
+notes/PROPOSED-WORDING-EDITS.md	8c6c8f1da7cfa90511918a9be3bf6f4bc894fc7b1f9d122b6987fe5663246de5	edited (see integration record)	docs/product-learning/verification/intro-chapter/PROPOSED-WORDING-EDITS.md
+notes/SOURCES.md	39d0125d3561abc3c481ae396a307576d195f21dc5127e7b11c7a2245fd9786c	edited (see integration record)	docs/product-learning/verification/intro-chapter/SOURCES.md
 notes/TEACHING-NOTES.md	e58c90ac7c29affb576fa1f003ffc8cc1aeda941d8ad47fc40cdde91f580b08a	identical	docs/product-learning/verification/intro-chapter/TEACHING-NOTES.md
-notes/TECHNICAL-VERIFICATION.md	31afee1ef31b173f8b3668abdcb4cd329b80114d01ebcf9569cdc78992d9ec74	identical	docs/product-learning/verification/intro-chapter/TECHNICAL-VERIFICATION.md
+notes/TECHNICAL-VERIFICATION.md	31afee1ef31b173f8b3668abdcb4cd329b80114d01ebcf9569cdc78992d9ec74	edited (see integration record)	docs/product-learning/verification/intro-chapter/TECHNICAL-VERIFICATION.md
 repository-files/AGENTS.md	bc28c891bca120c64dda2a045c0bbebfd82eeba8721cd6d46d2532f2d3dc414c	edited (see integration record)	AGENTS.md
 repository-files/CLAUDE.md	336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49	identical	CLAUDE.md
 repository-files/docs/product-learning/AGENT-LESSON-BRIEF.md	68b36ab4d83f85497eefb379bfd7b160962eef4dac85acca3e7025e25f7058b9	edited (see integration record)	docs/product-learning/AGENT-LESSON-BRIEF.md

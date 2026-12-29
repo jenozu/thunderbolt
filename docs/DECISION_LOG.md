@@ -2,7 +2,7 @@
 
 | ID | Date | Decision | Rationale / status |
 |---|---|---|---|
-| D-001 | 2026-12-16 | Private independent portfolio | Verified repository privacy; no public representation. |
+| D-001 | 2026-12-16 | Private independent portfolio | Verified repository privacy; no public representation. **Repository privacy replaced by D-019 on 2026-12-28.** The rest still applies. |
 | D-002 | 2026-12-16 | Ten-session scope, five deliverables | Avoid excessive unpaid work; owner accepted revised roadmap. |
 | D-003 | 2026-12-16 | Proceed to discovery based on owner's assessment of Nat's interest | Owner believes Nat would consider him; direct confirmation and permission to share remain open. |
 | D-004 | 2026-12-16 | Static portfolio, no database or paid services initially | Proposed implementation default; revisit only if required. |
@@ -24,5 +24,6 @@
 | D-017 | 2026-12-28 | Replace rubric-driven lesson approval with the PL.00.04 standards: two gates, no score, and only the owner approves | **Pending owner approval.** A lesson scored 16/18 while the owner found it confusing. Until decided, the standards are provisional working guidance and no lesson may be approved under either method. |
 | D-018 | 2026-12-28 | Supersede PRs #23 and #24 | **Proposed, pending owner approval.** Both stay open and unmerged. Their lesson and review are kept as history. |
 | D-019 | 2026-12-28 | Keep this repository public | Owner direction in IM.00.04. Replaces the repository-privacy part of D-001. The deployed Hub's access protection and the no-outreach rule are unchanged. |
+| D-020 | 2026-12-29 | Six further proposals for the reference chapter: picture, wording, lesson IDs, progress backup, interactions and a text-box fix | **Proposed, pending owner approval.** See [Decisions for the owner](product-learning/IM.00.04-OWNER-DECISIONS.md), numbers 3 to 8. |
 
 Record subsequent decisions with date, rationale and whether owner-approved, proposed or pending.

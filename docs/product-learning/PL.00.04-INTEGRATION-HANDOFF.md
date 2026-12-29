@@ -7,6 +7,7 @@
 > - The history of PRs #20 to #22 came in through the IM.00.04 branch, not by merging #22 first. PRs #23 and #24 stay open until the owner decides.
 > - The full patch isn't stored here, because it contains a marketing image whose rights are undecided. A [text-only version](verification/intro-chapter/integration-trial/README.md) is.
 > - The owner has decided that the repository stays public. That settles decision 5 and the "Privacy" section.
+> - **Updated 29 December, Revision 02.** There are now [seven wording edits](verification/intro-chapter/PROPOSED-WORDING-EDITS.md), not five. Old completion marks carry over to **all four** replaced lessons, not only 1.3. The [phase 1 plan](PL.00.04-PHASE-1-PLAN.md) corrects the study times and exercise questions below.
 > - Paths starting `chapter/`, `notes/`, `evidence/` and `integration/` refer to the original package.
 
 Prepared 28 December 2026 against `main` at `f79f1e1095a0cea06da16cc4038e4b983a481662`.

@@ -29,7 +29,7 @@ Demonstrate firsthand product understanding, accessible technical writing, compe
 
 ## Ground rules
 
-Unofficial and independent; not commissioned, endorsed or affiliated with Thunderbolt, Thunderbird, Mozilla or their affiliates. Keep samples private; no public campaign or outreach without approval. Verify technical claims, distinguish planned from available features, use synthetic data, and never commit secrets. Andel personally tests and understands the work; AI assists with research, feedback and editing.
+Unofficial and independent; not commissioned, endorsed or affiliated with Thunderbolt, Thunderbird, Mozilla or their affiliates. This repository is public, so never commit anything private. No public campaign or outreach without approval. Verify technical claims, distinguish planned from available features, use synthetic data, and never commit secrets. Andel personally tests and understands the work; AI assists with research, feedback and editing.
 
 Official starting point: https://www.thunderbolt.io/
 

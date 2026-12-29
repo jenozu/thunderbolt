@@ -56,7 +56,7 @@ One or two per lesson is usually enough. Our own [philosophy](EDUCATIONAL-PHILOS
 - **License:** CC BY 4.0 (credit Michelle Macfarlane if you reuse text)
 - **Read:** `humanizing-course-design` and `accessible-language`, in full.
 - **Contributed:** starting from the learner, a warm and direct voice, plain words in place of academic ones.
-- **Limits:** `accessible-language` is written for one college's staff. Use its word choices and skip its local rules. `humanizing-course-design` asks for design notes in the output. Ours go in the companion file.
+- **Limits:** `accessible-language` is written for one college's staff. Use its word choices and skip its local rules. `humanizing-course-design` asks for design notes in the output. Ours go in the companion notes.
 
 ### teaching-explainer
 

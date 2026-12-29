@@ -29,7 +29,7 @@ Read the official documentation for the topic, then the matching notes in the up
 
 When sources disagree, prefer what the current app does, and record the conflict in the companion notes.
 
-Collect facts in a separate notes file as you go, using this shape:
+Collect facts in separate notes as you go. [Where to keep them](LESSON-TEMPLATE.md#companion-notes) depends on whether you're writing one lesson or a chapter. Use this shape:
 
 | Claim | How we know | Source and version | Still uncertain |
 | --- | --- | --- | --- |

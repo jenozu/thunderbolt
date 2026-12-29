@@ -116,8 +116,8 @@ Gate 2: pass / not yet, because (link to notes)
 Owner decision:
 ~~~
 
-## Why the old rubric was retired
+## Why the old rubric is proposed for retirement
 
 It gave 0 to 3 points in six areas and approved a lesson at 14 out of 18. The areas mainly rewarded accuracy, sourcing and assessment design. None asked whether a beginner had understood. PR 23's Lesson 1.1 reached 16, and the owner found it confusing. The reviewer had noted that no learner was tested, and the process approved it anyway.
 
-Its safeguards about unsupported claims, secrets, false testing and lesson IDs were good, and they're kept above.
+Its safeguards about unsupported claims, secrets, false testing and lesson IDs were good, and they're kept above. Retiring the rubric needs the owner's approval (D-017).

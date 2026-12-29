@@ -125,6 +125,9 @@ Track B does not block original D01–D05 acceptance or initial presentation.
 ## Product Learning (PL)
 Tracked in the [Product Learning checklist](product-learning/MASTER-CHECKLIST.md). These items don't complete any phase above.
 - [x] IM.00.04 Prepare the educational standards and reference chapter in a draft PR.
-- [ ] QA.00.04 Independent check of the integration.
+- [x] QA.00.04 Independent check of the integration: verdict REVISE.
+- [x] IM.00.04 Revision 02: make the six required corrections.
+- [ ] Reassess the revision.
+- [ ] Owner answers the [eight proposed decisions](product-learning/IM.00.04-OWNER-DECISIONS.md).
 - [ ] Owner studies the reference chapter and decides on the standards.
 - [ ] Owner decides on PRs #23 and #24.

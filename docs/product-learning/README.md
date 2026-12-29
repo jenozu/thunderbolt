@@ -19,6 +19,9 @@ How lessons are planned, written and judged. The teaching standards and the refe
 ## Integration
 
 - [Integration record](IM.00.04-INTEGRATION-RECORD.md): what came in, what was withheld, what was checked
+- [Decisions for the owner](IM.00.04-OWNER-DECISIONS.md): eight proposals, none approved
+- [Independent review, QA.00.04](reviews/QA.00.04-REVIEW.md): verdict REVISE, answered in Revision 02
+- [Phase 1 plan](PL.00.04-PHASE-1-PLAN.md): what to correct when the chapter goes in
 - [Integration handoff](PL.00.04-INTEGRATION-HANDOFF.md): the later phases, not started
 - [Verification notes](verification/intro-chapter/TECHNICAL-VERIFICATION.md) for the reference chapter
 

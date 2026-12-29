@@ -9,7 +9,17 @@
 | `captures/run-2-with-key/` | The repeat with a dummy key, which uses the app's other route |
 | `reproduce/` | Three scripts, tidied from the originals. Run 2 used these |
 
-The captures contain only invented data. They include Thunderbolt's own instructions to the model, which are part of its open-source code.
+The captures contain only invented data, plus Thunderbolt's own instructions to the model.
+
+### License notice for the captures
+
+The 11 files in `captures/` reproduce long passages of Thunderbolt's instructions, skill descriptions and tool descriptions. That text is copyright its authors and comes from [Thunderbolt](https://github.com/thunderbird/thunderbolt/tree/05c60e44cc060177a27bf18ab4e05555198d5eac), commit `05c60e4`.
+
+> This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+- **Where it comes from:** mainly `src/ai/prompt.ts`, `src/ai/prompts/`, `src/defaults/skills.ts`, `src/skills/` and `shared/agent-core/`. We searched the source for the opening or closing words of 104 longer lines. All but 8 were found, and those 8 are dates and our own invented text. No match was in the separately licensed `admin/` folder.
+- **What we changed:** nothing in Thunderbolt's text. The files are recordings of requests, saved as JSON.
+- **Not covered:** the invented messages, project text and `volunteer-update` skill, which are ours.
 
 ## Repeat it
 

@@ -29,7 +29,10 @@ I need to understand this. I don't need a document that proves you were careful.
 
 ## Read first
 
-From https://github.com/jenozu/thunderbolt, in `docs/product-learning/`:
+From https://github.com/jenozu/thunderbolt, in `docs/product-learning/`.
+
+**Which branch:** use `main` if these files are there. Until PR #25 is merged they aren't, so use the branch `feat/im-00-04-educational-integration`. If you find them in neither place, stop and tell me.
+
 
 1. `EDUCATIONAL-PHILOSOPHY.md`
 2. `LESSON-AUTHORING-GUIDE.md`
@@ -91,7 +94,7 @@ If a fact affects what I'll see, decide, spend or risk, tell me in one plain sen
 ## Deliver
 
 1. The complete lesson, ready to study.
-2. Separate companion notes: claims and sources, versions, what you tried, what you couldn't check.
+2. Separate companion notes: claims and sources, versions, what you tried, what you couldn't check. `LESSON-TEMPLATE.md`, "Companion notes", says where they go.
 3. Three questions for me to answer after studying it with the page closed. At least one must use a situation the lesson didn't mention.
 4. In your message: what I should know before relying on it, in a few sentences.
 

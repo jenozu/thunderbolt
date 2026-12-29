@@ -18,7 +18,7 @@ Then use what fits: [LESSON-TEMPLATE.md](docs/product-learning/LESSON-TEMPLATE.m
 The short version:
 
 - Give the learner a reason to care before introducing a term.
-- Keep verification notes out of lessons. They go in `docs/product-learning/verification/`.
+- Keep verification notes out of lessons. They go in `docs/product-learning/verification/`: [one file for a single lesson, one folder for a chapter](docs/product-learning/LESSON-TEMPLATE.md#companion-notes).
 - An AI review can't approve a lesson. Only the owner can, after studying it.
 - Never claim something was tested, installed or observed unless it was.
 
