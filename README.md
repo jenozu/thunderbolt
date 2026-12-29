@@ -2,6 +2,8 @@
 
 **Current focus:** [Portfolio-first priorities and workstream register](docs/PROJECT_FOCUS.md). Phase 1 firsthand learning and D01–D05 take precedence over optional tooling and innovation.
 
+**Writing, changing or reviewing a lesson?** Start with [AGENTS.md](AGENTS.md). It lists the educational standards to read first. They are provisional until the owner approves them.
+
 Independent work samples by Andel O'Bryan for a potential technical content, product marketing and community engagement contract.
 
 **Current phase:** Phase 1 — Product discovery (ready to begin).  
@@ -27,7 +29,7 @@ Demonstrate firsthand product understanding, accessible technical writing, compe
 
 ## Ground rules
 
-Unofficial and independent; not commissioned, endorsed or affiliated with Thunderbolt, Thunderbird, Mozilla or their affiliates. Keep samples private; no public campaign or outreach without approval. Verify technical claims, distinguish planned from available features, use synthetic data, and never commit secrets. Andel personally tests and understands the work; AI assists with research, feedback and editing.
+Unofficial and independent; not commissioned, endorsed or affiliated with Thunderbolt, Thunderbird, Mozilla or their affiliates. This repository is public, so never commit anything private. No public campaign or outreach without approval. Verify technical claims, distinguish planned from available features, use synthetic data, and never commit secrets. Andel personally tests and understands the work; AI assists with research, feedback and editing.
 
 Official starting point: https://www.thunderbolt.io/
 

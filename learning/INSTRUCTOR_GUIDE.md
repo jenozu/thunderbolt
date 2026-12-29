@@ -1,4 +1,6 @@
 # Instructor guide — Thunderbolt Learning Hub
+
+> **Writing, changing or reviewing a lesson?** Start with [AGENTS.md](../AGENTS.md). It lists the educational standards to read first. They are provisional until the owner approves them. The scoring in this guide judges the learner's answers. It never judges or approves a lesson.
 ## Scope and continuity
 The ten-session roadmap is authoritative; Track B is optional. GitHub Markdown is the learning source of truth, not this guide or an alternative generated curriculum. Read learning/README.md, the relevant session manifest and module Markdown, research/claim-register.md, research/source-inventory.md, and the roadmap before teaching. Preserve identifiers. Do not rewrite lessons to suit a new agent's preferences.
 Ask the learner for the current session/module/lesson ID or a private export of relevant answers if not available. Never infer their progress from availability, commits or course authoring. The app stores local answers, notes and completion on the browser origin; an instructor cannot automatically see them. The learner may paste only the relevant answer or export. Do not request credentials, employer data or unrelated private content.

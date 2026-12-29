@@ -1,0 +1,399 @@
+{
+  "note": "Extracted from chapter/html/index.html. The HTML is the original; keep these in step with it.",
+  "lesson-1": {
+    "switcher": {
+      "options": [
+        "A cloud model",
+        "A model on your computer",
+        "A coding agent"
+      ],
+      "changes": [
+        [
+          "The writer: a large model run by a company",
+          "Your question travels to that company"
+        ],
+        [
+          "The writer: a smaller model on your own machine",
+          "Your question stays on your computer"
+        ],
+        [
+          "The writer: a separate program, such as Claude Code, using its own model",
+          "Your question travels to wherever that program runs, and on to its model"
+        ]
+      ],
+      "stays": [
+        "Your chats and your projects",
+        "Your saved instructions",
+        "The window you work in"
+      ]
+    },
+    "quiz": {
+      "title": "Two quick ones",
+      "questions": [
+        {
+          "id": "1",
+          "prompt": "You switch a chat from one model to another. What is most likely to change?",
+          "options": [
+            "The chats in your sidebar",
+            "The quality and style of the answers",
+            "The project the chat belongs to"
+          ],
+          "answer": 1,
+          "correctFeedback": "The model does the writing, so the writing changes. The rest belongs to the workspace.",
+          "hint": "Ask yourself who owns that thing: the workspace or the model? Chats and projects belong to the workspace. Try again."
+        },
+        {
+          "id": "2",
+          "prompt": "You install Thunderbolt on a new computer, open it, and find nowhere to type a question. What's the likeliest reason?",
+          "options": [
+            "The installation failed",
+            "You need to pay for Thunderbolt",
+            "No AI has been connected yet"
+          ],
+          "answer": 2,
+          "correctFeedback": "With no model behind it, the app has nothing that could answer.",
+          "hint": "Look again at the first picture in this lesson. What is that screen asking for?"
+        }
+      ]
+    }
+  },
+  "lesson-2": {
+    "routes": {
+      "options": [
+        "A company's model, with my key",
+        "A local model",
+        "A model on our own server",
+        "A model marked Private"
+      ],
+      "results": [
+        {
+          "where": "It goes to that company.",
+          "explanation": "The provider receives the full text, names included, and handles it under its own terms. Before sending member feedback this way you would read those terms, or remove the names.",
+          "whoPays": "You, at the provider's rates"
+        },
+        {
+          "where": "It stays on your computer.",
+          "explanation": "Nobody else receives it. The price is a weaker model. For summarizing complaints, that may be perfectly fine.",
+          "whoPays": "Nobody, beyond your own hardware"
+        },
+        {
+          "where": "It stays inside the organization's own network.",
+          "explanation": "This is the case Thunderbolt was built for. It takes someone with the skills to run it.",
+          "whoPays": "The organization, for its own computers"
+        },
+        {
+          "where": "It goes to a sealed area of an outside computer.",
+          "explanation": "Models marked Private run where even the operator of the machine can't read the request, and the app checks the seal before sending. The text does leave your device, but in locked form.",
+          "whoPays": "Whoever holds the account for that service"
+        }
+      ]
+    },
+    "quiz": {
+      "title": "",
+      "questions": [
+        {
+          "id": "1",
+          "prompt": "<strong>Your aunt</strong> wants to ask cooking questions on her phone. She hates setting things up.",
+          "options": [
+            "Good fit",
+            "Suggest something else"
+          ],
+          "answer": 1,
+          "correctFeedback": "A hosted app is a better answer today. She'd gain nothing she cares about, and the phone apps aren't in public stores yet.",
+          "hint": "What would she gain by choosing a model? What would she have to do first? Weigh those two."
+        },
+        {
+          "id": "2",
+          "prompt": "<strong>A clinic</strong> has its own IT staff, and patient notes may not leave its servers.",
+          "options": [
+            "Good fit",
+            "Suggest something else"
+          ],
+          "answer": 0,
+          "correctFeedback": "This is who Thunderbolt was built for, as long as the model also runs on their servers. They'd still need their own legal and security review.",
+          "hint": "They have the staff to run it, and a firm rule about where text may travel. Reread “Who it's for” in Lesson 1."
+        },
+        {
+          "id": "3",
+          "prompt": "<strong>A freelancer</strong> pays for two AI subscriptions and keeps pasting the same client brief into both. She's comfortable with settings.",
+          "options": [
+            "Worth trying",
+            "Suggest something else"
+          ],
+          "answer": 0,
+          "correctFeedback": "One project could hold the brief, with a choice of models beside it. Warn her that her subscriptions probably won't carry over: she'd pay by use through keys instead.",
+          "hint": "Her complaint is that her work is split between two sealed apps. What did Lesson 1 say about that?"
+        },
+        {
+          "id": "4",
+          "prompt": "<strong>A journalist</strong> wants to protect a source. He installs Thunderbolt and connects a large commercial model with his key. Is his question now kept from other companies?",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "answer": 1,
+          "correctFeedback": "His chats are kept on his device, but each question goes to that company. He needs a local model, and for something this serious, advice from a security specialist.",
+          "hint": "You've found the most common mistake. Where is it kept? Where does it go to be answered?"
+        }
+      ]
+    }
+  },
+  "lesson-3": {
+    "tour": {
+      "image": "chat.webp",
+      "parts": [
+        {
+          "n": 1,
+          "leftPercent": 34,
+          "topPercent": 3,
+          "name": "Agent menu",
+          "description": "Who handles the chat. Leave it on Thunderbolt for now."
+        },
+        {
+          "n": 2,
+          "leftPercent": 47.5,
+          "topPercent": 3,
+          "name": "Project menu",
+          "description": "Which project this chat belongs to, if any."
+        },
+        {
+          "n": 3,
+          "leftPercent": 16.5,
+          "topPercent": 21.5,
+          "name": "Projects and chats",
+          "description": "Your saved work, with chats grouped under their projects."
+        },
+        {
+          "n": 4,
+          "leftPercent": 47,
+          "topPercent": 57,
+          "name": "Message box",
+          "description": "Type here. Press / to see your skills. When it's empty, the round button starts a voice conversation."
+        },
+        {
+          "n": 5,
+          "leftPercent": 69,
+          "topPercent": 63,
+          "name": "Model menu",
+          "description": "Which AI writes the answer. You can change it part-way through a chat."
+        },
+        {
+          "n": 6,
+          "leftPercent": 37.5,
+          "topPercent": 63,
+          "name": "Add",
+          "description": "Attach a file, or reach your connections."
+        },
+        {
+          "n": 7,
+          "leftPercent": 57.5,
+          "topPercent": 50,
+          "name": "Skill shortcuts",
+          "description": "One-click versions of the skills you use most."
+        },
+        {
+          "n": 8,
+          "leftPercent": 17.9,
+          "topPercent": 8.8,
+          "name": "Settings",
+          "description": "The gear. The magnifying glass beside it searches your past work."
+        }
+      ]
+    },
+    "quiz": {
+      "title": "Where would you put it?",
+      "questions": [
+        {
+          "id": "1",
+          "prompt": "“This is the kitchen renovation. Our budget is $18,000.”",
+          "options": [
+            "Project",
+            "Skill",
+            "Memory"
+          ],
+          "answer": 0,
+          "correctFeedback": "It matters to every chat about the renovation and to nothing else.",
+          "hint": "Would you want this mentioned while planning a birthday party? Or only when you do one kind of task?"
+        },
+        {
+          "id": "2",
+          "prompt": "“When I share meeting notes, list the decisions first, then who owes what.”",
+          "options": [
+            "Project",
+            "Skill",
+            "Memory"
+          ],
+          "answer": 1,
+          "correctFeedback": "It's a way of doing one kind of task, whatever the subject.",
+          "hint": "It applies only when you share meeting notes, but across all your projects. Which one is called on when needed?"
+        },
+        {
+          "id": "3",
+          "prompt": "“I'm colour-blind, so don't rely on red and green in charts.”",
+          "options": [
+            "Project",
+            "Skill",
+            "Memory"
+          ],
+          "answer": 2,
+          "correctFeedback": "It's about you, and it's true everywhere.",
+          "hint": "Is there any project where this would stop being true?"
+        }
+      ]
+    },
+    "checklist": [
+      "Create a project with two or three instructions you could check",
+      "Ask for something you need, and find one thing to correct",
+      "Turn a repeated request into a skill with a clear description",
+      "Find an old message with Ctrl K or Cmd K",
+      "Open Preferences and decide about usage reporting"
+    ]
+  },
+  "lesson-4": {
+    "guess": {
+      "options": [
+        "Nothing extra",
+        "A few sentences",
+        "About a page",
+        "Several pages"
+      ],
+      "answer": 3,
+      "explanation": "About 13,750 characters of instructions, over 2,100 words, plus descriptions of 12 tools. Your message was a tiny part of what the model read."
+    },
+    "envelope": [
+      {
+        "layer": "Who the assistant is",
+        "from": "from Thunderbolt",
+        "excerpt": "You are Thunderbolt's executive assistant, using the **Request Recorder** model.",
+        "note": "Thunderbolt introduces the job and names the model. Several general rules follow, such as never inventing information.",
+        "isUserMessage": false
+      },
+      {
+        "layer": "Your project",
+        "from": "from you",
+        "excerpt": "# Project: Tool Library\nWe are a volunteer-run tool library. Write in Canadian English. Use plain language. Never include a member's full name in anything you draft.",
+        "note": "Your own words, copied in exactly.",
+        "isUserMessage": false
+      },
+      {
+        "layer": "The list of skills",
+        "from": "from Thunderbolt and you",
+        "excerpt": "- research: Use this skill when the user wants an exhaustive, multi-source deep dive…\n- volunteer-update: Use when I ask for a message to our volunteers about schedules, events or changes.",
+        "note": "One line per skill. Yours sits among the built-in ones. Now you can see why the description matters so much.",
+        "isUserMessage": false
+      },
+      {
+        "layer": "The date and time",
+        "from": "from Thunderbolt",
+        "excerpt": "Current date/time: Monday, December 28, 2026",
+        "note": "A model has no clock. Without this line it couldn't work out what “Saturday” means.",
+        "isUserMessage": false
+      },
+      {
+        "layer": "The tools it may ask for",
+        "from": "from Thunderbolt",
+        "excerpt": "skill · save_memory · search_project_chats · run_office_script · and 8 more",
+        "note": "A menu of actions. We come to these next.",
+        "isUserMessage": false
+      },
+      {
+        "layer": "Your message",
+        "from": "from you",
+        "excerpt": "Draft a note to volunteers: Saturday drop-off now starts at 10 a.m.",
+        "note": "All 67 characters of it.",
+        "isUserMessage": true
+      }
+    ],
+    "steps": [
+      {
+        "actor": "You",
+        "title": "You press Send.",
+        "text": "Your message goes no further than the app for the moment.",
+        "excerpt": "“Draft a note to volunteers…”"
+      },
+      {
+        "actor": "Thunderbolt",
+        "title": "Thunderbolt packs the envelope.",
+        "text": "It adds your project instructions, the skill list, the tools and the date, and sends it to the model.",
+        "excerpt": ""
+      },
+      {
+        "actor": "Model",
+        "title": "The model asks for something.",
+        "text": "It has seen that a skill called volunteer-update fits this request, but hasn't seen what it says. So instead of answering, it returns a tool call.",
+        "excerpt": "skill { \"name\": \"volunteer-update\" }"
+      },
+      {
+        "actor": "Thunderbolt",
+        "title": "Thunderbolt does the work.",
+        "text": "It looks up the skill on your device and sends the envelope again, now with the result added.",
+        "excerpt": "“Write a short message to volunteers. Lead with what changed, then what they need to do, then who to contact…”"
+      },
+      {
+        "actor": "Model",
+        "title": "The model writes.",
+        "text": "With the full instructions in front of it, it needs nothing more, so it replies with the finished note.",
+        "excerpt": ""
+      },
+      {
+        "actor": "You",
+        "title": "You read the answer.",
+        "text": "Two trips to the model took place. You saw one reply. (Our stand-in was set up to make this tool call; a real model decides for itself. The messages shown are the ones Thunderbolt exchanged.)",
+        "excerpt": ""
+      }
+    ],
+    "quiz": {
+      "title": "",
+      "questions": [
+        {
+          "id": "1",
+          "prompt": "You connect your company wiki by MCP. It works in your usual chats. In a chat using Claude Code, the agent says it has no wiki. Why?",
+          "options": [
+            "The wiki connection has failed",
+            "An outside agent uses its own tools, not your connections",
+            "The model is too small"
+          ],
+          "answer": 1,
+          "correctFeedback": "You changed the worker, and this one brought its own tools. You'd add the wiki on Claude Code's side.",
+          "hint": "It still works elsewhere, so the connection is fine. What changes when you swap the agent rather than the model?"
+        },
+        {
+          "id": "2",
+          "prompt": "You add a model and its key on your laptop. The model appears on your phone, but can't be used there.",
+          "options": [
+            "Keys never sync, so the phone needs its own",
+            "The phone has run out of space",
+            "The provider blocks phones"
+          ],
+          "answer": 0,
+          "correctFeedback": "The model entry syncs and the secret doesn't. Enter the key once on the phone.",
+          "hint": "Part of the information arrived and part didn't. Which part would you be careful about copying?"
+        },
+        {
+          "id": "3",
+          "prompt": "In a project chat you ask, “What did we decide about cost?” It finds nothing, though you settled it last week in another chat. In that chat you wrote “pricing”.",
+          "options": [
+            "Projects can't see their other chats",
+            "The model forgot",
+            "The search looks for matching words"
+          ],
+          "answer": 2,
+          "correctFeedback": "“Cost” and “pricing” mean the same to you, but the search only compares words. Ask again with the word you used.",
+          "hint": "The model never remembered in the first place, and a project can search its other chats. So how does that search work?"
+        },
+        {
+          "id": "4",
+          "prompt": "After two hours in one chat, replies get slower and dearer, although your questions are short.",
+          "options": [
+            "Your account is being charged twice",
+            "Each turn resends the whole conversation",
+            "The model is learning about you"
+          ],
+          "answer": 1,
+          "correctFeedback": "The envelope keeps growing. Start a new chat and carry over only what matters.",
+          "hint": "What goes into the envelope besides your latest question?"
+        }
+      ]
+    }
+  }
+}

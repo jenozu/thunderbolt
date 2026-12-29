@@ -8,6 +8,9 @@ Updated 2026-12-17 following owner-approved production release PR #10. This regi
 ## North star
 Earn a paid contract discussion by demonstrating evidence-backed product research, practical prototypes and technical education aligned with Thunderbolt's official roadmap. W12 is the flagship; D01–D05 support this direction rather than driving standalone marketing work. No public posting or outreach without permission.
 
+## Product Learning (PL)
+Lesson quality work is tracked in the [Product Learning checklist](product-learning/MASTER-CHECKLIST.md). New [educational standards](product-learning/README.md) are in the repository, provisional pending owner approval. Documentation only: the feature freeze still applies, and lesson interactions need the owner's explicit exception.
+
 ## Current focus
 Consolidate W12 and the H0/ACP research, verify the combined release, then deliver bounded roadmap-aligned prototypes with execution evidence. Continue firsthand learning and education as supporting activities.
 

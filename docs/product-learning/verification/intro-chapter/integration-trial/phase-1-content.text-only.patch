@@ -1,0 +1,761 @@
+diff --git a/learning-app/tests/browser.py b/learning-app/tests/browser.py
+index 06bcc49..e185fcc 100644
+--- a/learning-app/tests/browser.py
++++ b/learning-app/tests/browser.py
+@@ -18,9 +18,10 @@ with sync_playwright() as p:
+             page.screenshot(path=str(OUT / f"{engine.name}-{width}-dashboard.png"), full_page=True)
+             page.get_by_role("link", name="Open lesson").click()
+             expect(page.get_by_role("heading", name="What is Thunderbolt?")).to_be_visible()
+-            img = page.locator("figure img").first
++            img = page.locator(".prose img").first
++            img.scroll_into_view_if_needed()
+             expect(img).to_be_visible()
+-            assert img.evaluate("(img) => img.complete && img.naturalWidth > 0")
++            page.wait_for_function("(img) => img.complete && img.naturalWidth > 0", arg=img.element_handle())
+             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+             page.screenshot(path=str(OUT / f"{engine.name}-{width}-lesson.png"), full_page=True)
+             page.get_by_role("button", name="Mark lesson complete").click()
+@@ -28,10 +29,10 @@ with sync_playwright() as p:
+             expect(page.get_by_role("button", name="Completed — undo")).to_be_visible()
+             page.get_by_role("button", name="Completed — undo").click()
+             page.get_by_role("link", name="Next lesson").click()
+-            expect(page.get_by_role("heading", name="Three pillars")).to_be_visible()
++            expect(page.get_by_role("heading", name="Why use Thunderbolt?")).to_be_visible()
+             page.get_by_role("link", name="Next lesson").click()
+-            expect(page.get_by_role("heading", name="Features versus benefits")).to_be_visible()
+-            expect(page.locator("table")).to_be_visible()
++            expect(page.get_by_role("heading", name="Exploring Thunderbolt")).to_be_visible()
++            expect(page.locator("table").first).to_be_visible()
+             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+             page.get_by_role("link", name="Open exercise").click()
+             page.locator("[data-question]").first.fill("Synthetic test response")
+diff --git a/learning-app/tests/content.test.mjs b/learning-app/tests/content.test.mjs
+index 6705d1a..05f816b 100644
+--- a/learning-app/tests/content.test.mjs
++++ b/learning-app/tests/content.test.mjs
+@@ -1,10 +1,10 @@
+ import test from 'node:test';import assert from 'node:assert/strict';import {loadContent,sections,render} from '../build.mjs';import path from 'node:path';
+-test('foundation content, stable IDs and ordering',()=>{const c=loadContent(),s=c.sessions.find(x=>x.id==='session-01'),m=s.modules[0];assert.equal(m.id,'module-01');assert.deepEqual(m.lessons.map(l=>l.id),['session-01/module-01/lesson-1.1','session-01/module-01/lesson-1.2','session-01/module-01/lesson-1.3']);assert.equal(m.exercises[0].questions.length,6);assert.ok(s.modules.slice(1).every(m=>m.status==='available'&&m.lessons.length>0&&m.exercises.length>0));assert.match(m.lessons[0].body,/workspace.svg/);assert.doesNotMatch(m.lessons[0].body,/flowchart TD/);assert.match(m.lessons[2].body,/<table>/);assert.match(c.articles,/Can You Use Your Existing AI Subscriptions/);});
++test('foundation content, stable IDs and ordering',()=>{const c=loadContent(),s=c.sessions.find(x=>x.id==='session-01'),m=s.modules[0];assert.equal(m.id,'module-01');assert.deepEqual(m.lessons.map(l=>l.id),['session-01/module-01/lesson-1.1','session-01/module-01/lesson-1.2','session-01/module-01/lesson-1.3']);assert.equal(m.exercises[0].questions.length,6);assert.ok(s.modules.slice(1).every(m=>m.status==='available'&&m.lessons.length>0&&m.exercises.length>0));assert.match(m.lessons[0].body,/intro-chapter\/connect.webp/);assert.match(m.discussion.body,/workspace.svg/);assert.doesNotMatch(m.lessons[0].body,/flowchart TD/);assert.match(m.lessons[2].body,/<table>/);assert.match(c.articles,/Can You Use Your Existing AI Subscriptions/);});
+ test('duplicate headings rejected, HTML escaped, missing reference rejected',()=>{assert.throws(()=>sections('## Lesson 1.1 — First\nA\n## Lesson 1.1 — Second\nB'));assert.match(render('<script>alert(1)</script>',path.resolve('../learning/session-01/01-product-identity.md'),()=>null).html,/&lt;script&gt;/);assert.throws(()=>render('[bad](missing.md)',path.resolve('../learning/session-01/01-product-identity.md'),()=>null));});
+ 
+ test('all ten core sessions have authored lessons and stable exercise IDs',()=>{const c=loadContent(),core=c.sessions.filter(s=>/^session-(0[1-9]|10)$/.test(s.id));assert.equal(core.length,10);assert.deepEqual(core.map(s=>s.order),[1,2,3,4,5,6,7,8,9,10]);for(const s of core)for(const m of s.modules){assert.equal(m.status,'available');assert.ok(m.lessons.length&&m.exercises.length);for(const x of m.exercises){assert.ok(x.questions.length>=3);assert.equal(new Set(x.questions.map(q=>q.id)).size,x.questions.length);}}});
+ 
+-test('optional track, glossary and all authored counts',()=>{const c=loadContent(),core=c.sessions.filter(s=>!s.optional),opt=c.sessions.filter(s=>s.optional);assert.equal(core.length,10);assert.deepEqual(opt.map(s=>s.id),['track-b','track-c']);assert.equal(core.flatMap(s=>s.modules).length,24);assert.equal(core.flatMap(s=>s.modules.flatMap(m=>m.lessons)).length,45);assert.equal(opt[0].modules.length,5);assert.equal(opt[0].modules.flatMap(m=>m.lessons).length,9);assert.equal(core.reduce((n,s)=>n+s.minutes,0),1140);for(const m of opt[0].modules){assert.equal(m.status,'available');assert.ok(m.lessons.length&&m.exercises.length);}});
++test('optional track, glossary and all authored counts',()=>{const c=loadContent(),core=c.sessions.filter(s=>!s.optional),opt=c.sessions.filter(s=>s.optional);assert.equal(core.length,10);assert.deepEqual(opt.map(s=>s.id),['track-b','track-c']);assert.equal(core.flatMap(s=>s.modules).length,24);assert.equal(core.flatMap(s=>s.modules.flatMap(m=>m.lessons)).length,45);assert.equal(opt[0].modules.length,5);assert.equal(opt[0].modules.flatMap(m=>m.lessons).length,9);assert.equal(core.reduce((n,s)=>n+s.minutes,0),1185);for(const m of opt[0].modules){assert.equal(m.status,'available');assert.ok(m.lessons.length&&m.exercises.length);}});
+ 
+ import {parseIdeas} from '../ideas.mjs';
+ test('Ideas Lab loads canonical ideas without modifying curriculum',()=>{const c=loadContent();assert.ok(c.ideas.length>=11);assert.equal(new Set(c.ideas.map(i=>i.id)).size,c.ideas.length);const e=c.ideas.find(i=>i.id==='I11');assert.equal(e.category,'Portability');assert.match(e.body,/Acceptance criteria/);assert.match(e.body,/Markdown/);assert.match(e.body,/attachments/);assert.ok(c.ideas.every(i=>i.summary&&i.status));});
+diff --git a/learning/session-01/01-product-identity.md b/learning/session-01/01-product-identity.md
+index a80b6f3..c52da68 100644
+--- a/learning/session-01/01-product-identity.md
++++ b/learning/session-01/01-product-identity.md
+@@ -1,32 +1,400 @@
+ # Module 01 — Product identity
+ ## Lesson 1.1 — What is Thunderbolt?
+-Thunderbolt is an open-source AI workspace, not itself a large language model. It aims to let users work with compatible models, agents and tools. Think of a general-purpose workspace rather than only a coding IDE or a model gateway. Start with https://www.thunderbolt.io/ and follow its current documentation links. Treat feature availability as documented, tested, planned or unknown; verify before publishing.
+-
+-```mermaid
+-flowchart TD
+- U[User] --> T[Thunderbolt workspace]
+- T --> M[Compatible models]
+- T --> A[External agents]
+- T --> X[Connected tools]
++
++By the end of this lesson you'll be able to explain Thunderbolt to a friend in two sentences, and correct the most common misunderstanding about it.
++
++Imagine you help run a neighbourhood tool library. Members borrow drills and ladders the way they'd borrow books, and a handful of volunteers keep it going. This month, three jobs have landed on you.
++
++There's a grant application, and it needs the best writing you can get. There's a folder of member feedback to summarize, full of names and complaints that you would rather not hand to an outside company. And there's the weekly note to volunteers, which you've written forty times and would happily never think about again.
++
++An AI assistant could help with all three. But notice that they don't want the *same* assistant. The grant wants the strongest writer available. The feedback wants one that keeps things close to home. The weekly note just needs one that remembers how you like it done.
++
++### The trouble with an all-in-one app
++
++Most AI apps arrive as a sealed unit. The company that makes the app also chooses the AI inside it, and keeps your conversations on its own computers. That's convenient, and for many people it's exactly right.
++
++The seal starts to matter when your needs change. Suppose another company releases something better for grant writing. You can switch, but your conversations and carefully worded instructions live in the app you're leaving. You start again somewhere new, or you pay for two apps and keep pasting between them.
++
++> **Thunderbolt breaks the seal. It gives you the place to work, and lets you decide which AI does the answering.**
++
++That's the idea to hold on to. Everything in this chapter grows from it.
++
++### A place to work, and something to do the thinking
++
++So there are two separate things here, and each has a name.
++
++The place is a **workspace**: the app you open, type into and organize your work in. Thunderbolt is a workspace.
++
++The thing that reads your question and writes the answer is a **model**. You've probably met some by name: GPT, Claude, Gemini, DeepSeek. Thunderbolt isn't one of them. It connects to them.
++
++You can see the separation the first time you open the app with nothing set up:
++
++![Thunderbolt's empty chat screen. In the centre it says Connect your AI, with a button reading Use my own provider and a second option, Continue with email, marked Waitlist.](../../assets/screenshots/intro-chapter/connect.webp)
++
++*Thunderbolt before any AI is connected. There's nowhere to type yet, because there's nothing to answer you.*
++
++If you've used an email program, you already know this arrangement. A program such as Thunderbird is where you read, write and file your mail. The account behind it might be Gmail, or your employer's. You can add a second account without changing programs. It's a fitting comparison, too: Thunderbolt comes from Thunderbird Technologies Corporation, the company behind Thunderbird, with funding from Mozilla.
++
++The comparison has a limit worth knowing. Switch email accounts and your messages read the same. Switch models and the *answers* change, because some models write better, some are faster, and some make more mistakes. Choosing the model is a real decision, and Lesson 2 will help you make it.
++
++#### Try it: change the AI, watch the workspace
++
++Before you read the table, make a guess. If you change which AI answers, what happens to your saved chats?
++
++| If the AI is… | The writer | Your question |
++| --- | --- | --- |
++| A cloud model | a large model run by a company | travels to that company |
++| A model on your computer | a smaller model on your own machine | stays on your computer |
++| A coding agent | a separate program, such as Claude Code, using its own model | travels to wherever that program runs, and on to its model |
++
++In every case, these stay in Thunderbolt: your chats and your projects, your saved instructions, the window you work in.
++
++The third choice, a coding agent, is a bit different from the other two. For now, think of an **agent** as an AI that can carry out steps as well as talk. Lesson 4 shows what that really means.
++
++### What using it looks like
++
++Day to day, it looks like a chat app. Here is a picture from Thunderbolt's own website, where somebody is making a poster for a space-themed book club called Night School.
++
++![A Thunderbolt chat inside a project called Night School. The user asked for a poster headline, tagline and captions based on a web article. The reply gives them, cites the web page, and the model name DeepSeek V4.1 Flash appears beside the message box.](../../assets/screenshots/intro-chapter/official.webp)
++
++*Image: Thunderbolt marketing screenshot, thunderbolt.io, cropped.*
++
++Look at three spots. On the left, the chats for this book club sit together under *Night School*. In the middle is an ordinary request and its answer, with a small label naming the web page it used. And at the bottom right, beside the message box, is a name: *DeepSeek V4.1 Flash*. That's the model that wrote this answer. Click it and you can pick another.
++
++That small menu is the whole idea of the product, sitting beside the message box.
++
++### Who it's for
++
++The makers say plainly that they built Thunderbolt for **organizations that want to run it on their own servers**: a clinic, a law office or a public agency that can't let its work pass through somebody else's system.
++
++Individuals can use it as well. There are desktop apps for Mac, Windows and Linux, a version that runs in the browser, and one for the terminal. The software is free and **open source**, which means anyone may read its code, check what it does, and change it. That's also why someone like you can one day contribute a feature.
++
++It's young, though. It was announced in April 2026, and at the end of that year its version number still began with zero. The phone apps weren't in the public app stores yet. You're learning something that's still being built.
++
++### Check your understanding
++
++A friend looks over your shoulder and says, “Oh, so it's Mozilla's version of ChatGPT?” What would you tell them? Write it the way you'd say it.
++
++*When you have an answer, compare it with “Your explanation” under Answers at the end of this lesson.*
++
++### Two quick ones
++
++**Question 1.** You switch a chat from one model to another. What is most likely to change?
++
++- A. The chats in your sidebar
++- B. The quality and style of the answers
++- C. The project the chat belongs to
++
++**Question 2.** You install Thunderbolt on a new computer, open it, and find nowhere to type a question. What's the likeliest reason?
++
++- A. The installation failed
++- B. You need to pay for Thunderbolt
++- C. No AI has been connected yet
++
++### Answers
++
++**Your explanation.** “Not quite. ChatGPT is an app and an AI from the same company. Thunderbolt is only the app, and you choose which AI goes inside it. You could even use one that runs on your own computer.” Did yours say that the app and the AI are *separate*? Then you have it. If you described Thunderbolt as “an AI”, reread “A place to work” above, because the next lesson depends on it.
++
++**Question 1: B.** The model does the writing, so the writing changes. The rest belongs to the workspace. If you chose something else: Ask yourself who owns that thing: the workspace or the model? Chats and projects belong to the workspace. Try again.
++
++**Question 2: C.** With no model behind it, the app has nothing that could answer. If you chose something else: Look again at the first picture in this lesson. What is that screen asking for?
++
++## Lesson 1.2 — Why use Thunderbolt?
++
++By the end you'll be able to say what Thunderbolt gives you, what it asks of you in return, and whether it suits a particular person.
++
++#### First, from memory
++
++What's the difference between a workspace and a model? Say it aloud before you look.
++
++*When you have an answer, compare it with “First, from memory” under Answers at the end of this lesson.*
++
++It would be easy to sell you Thunderbolt with a list of features: projects, memory, reusable instructions, links to your email. But open ChatGPT or Claude and you'll find projects, memory, reusable instructions and connected apps there too. A feature list won't tell you why anyone would choose this one.
++
++A better question is *who gets to decide?* In a typical AI app, the company has already settled which models you can use, where your conversations are kept, and what the thing may connect to. Thunderbolt hands you those decisions. Its website groups them into three promises.
++
++### Choose your AI
++
++Go back to the tool library. For the grant, you could pick a top commercial model and accept paying a little for it. For the member feedback, you could pick a model that runs entirely on your own laptop. Both jobs happen in the same app, a menu apart.
++
++There's a longer-term benefit as well. If a company raises its price or retires the model you like, you change one setting and carry on. Your chats and instructions don't move.
++
++Here's what it asks of you. **Someone has to supply the AI, and usually that's you.** The common way is an **API key**: a long secret code from a company like OpenAI or Anthropic that lets another app use its models and bill your account for the amount you use. Treat it like a password.
++
++This catches many people out: paying for ChatGPT or Claude every month generally doesn't cover this. The subscription pays for their app. Use through a key is a separate account with separate charges. (Some of Claude's higher plans do include a monthly key allowance, so check yours.)
++
++The free way is a model on your own machine, called a **local model**. It costs nothing per question, but it needs a reasonably capable computer, and models small enough to fit are generally weaker than the big commercial ones.
++
++### Bring your tools
++
++A model on its own knows only what it learned in training and what you type. It can't see your calendar or today's news. Thunderbolt lets you connect such things: Google or Microsoft accounts, a web search service, or more specialized systems like a company's document library.
++
++So instead of copying five emails into a chat, you can ask, “Which volunteers haven't replied about Saturday?” and the assistant can go and look.
++
++What it asks of you is judgment. Connecting a tool gives the AI access to it. Once you've added a tool server and switched it on, its tools run whenever the model calls for them, and you aren't asked each time. Your control is the on/off switch. Connect what the work needs, and be slower to connect anything that can change or delete things.
++
++### Keep your independence
++
++This promise is the one people get wrong most often, so take it slowly. Two facts first:
++
++- Your chats are stored **on your own device first**. If you turn on syncing to use several devices, they're scrambled before they leave, so the server holding the copy can't read them.
++- The code is open, and an organization can run the whole system on its own servers.
++
++From this, many people conclude that whatever they type stays private. That doesn't follow. Asking where a chat is *kept* is one question. Asking where it *goes to be answered* is another.
++
++Think of a letter. You keep your copy in a drawer at home, locked. The letter still went to the person you posted it to. If you ask a model run by a company in the cloud, your question goes to that company, however safely your own copy is stored.
++
++#### Try it: where does the question go?
++
++The member feedback contains names. Pick an AI, guess where that text would travel, then check.
++
++**A company's model, with my key.** It goes to that company. The provider receives the full text, names included, and handles it under its own terms. Before sending member feedback this way you would read those terms, or remove the names. Who pays: you, at the provider's rates.
++
++**A local model.** It stays on your computer. Nobody else receives it. The price is a weaker model. For summarizing complaints, that may be perfectly fine. Who pays: nobody, beyond your own hardware.
++
++**A model on our own server.** It stays inside the organization's own network. This is the case Thunderbolt was built for. It takes someone with the skills to run it. Who pays: the organization, for its own computers.
++
++**A model marked Private.** It goes to a sealed area of an outside computer. Models marked Private run where even the operator of the machine can't read the request, and the app checks the seal before sending. The text does leave your device, but in locked form. Who pays: whoever holds the account for that service.
++
++> **Where it's kept and where it's answered are separate questions. The model you choose decides the second one.**
++
++### Side by side
++
++|  | Thunderbolt | A typical hosted app |
++| --- | --- | --- |
++| Which model | Your choice, chat by chat, from many companies or your own computer | The company's own range |
++| Where chats are kept | Your device, plus an encrypted synced copy if you want one | The company's servers |
++| Getting started | Supply an AI first | Sign in and type |
++| Cost | App is free. You pay for the AI you use, or run a local one | Often a free tier, then a monthly fee |
++| When something breaks | You, or whoever runs it for you, sort out the setup | The company runs everything |
++
++### What isn't there yet
++
++You'll explain Thunderbolt more convincingly if you know its rough edges. As of version 0.1.182:
++
++- You can't edit a message once it's sent, or ask for a fresh version of a reply that worked. You send a follow-up.
++- Search finds words, not meanings. Look for “cost” and you'll miss the chat where you wrote “price”.
++- A project can't hold a shared set of documents. You attach files to the chat that needs them.
++- Syncing between devices is still labelled a preview, and attached files don't sync.
++- The app reports usage events to its makers unless you switch that off in Preferences. The documentation says these never include what you typed or the replies.
++
++### Would you recommend it?
++
++There's no trick here. Good advice sometimes means recommending something else.
++
++**Question 1.** **Your aunt** wants to ask cooking questions on her phone. She hates setting things up.
++
++- A. Good fit
++- B. Suggest something else
++
++**Question 2.** **A clinic** has its own IT staff, and patient notes may not leave its servers.
++
++- A. Good fit
++- B. Suggest something else
++
++**Question 3.** **A freelancer** pays for two AI subscriptions and keeps pasting the same client brief into both. She's comfortable with settings.
++
++- A. Worth trying
++- B. Suggest something else
++
++**Question 4.** **A journalist** wants to protect a source. He installs Thunderbolt and connects a large commercial model with his key. Is his question now kept from other companies?
++
++- A. Yes
++- B. No
++
++#### Your turn
++
++Think of one real task from your own week. Which matters most for it: the best possible answer, keeping the text off other companies' computers, or low effort? Which kind of AI would you choose, and would you use Thunderbolt for it at all?
++
++*When you have an answer, compare it with “Your turn” under Answers at the end of this lesson.*
++
++### Answers
++
++**First, from memory.** The workspace is the app where you type, organize and save. The model is what reads the question and writes the answer. Thunderbolt is a workspace.
++
++**Question 1: B.** A hosted app is a better answer today. She'd gain nothing she cares about, and the phone apps aren't in public stores yet. If you chose something else: What would she gain by choosing a model? What would she have to do first? Weigh those two.
++
++**Question 2: A.** This is who Thunderbolt was built for, as long as the model also runs on their servers. They'd still need their own legal and security review. If you chose something else: They have the staff to run it, and a firm rule about where text may travel. Reread “Who it's for” in Lesson 1.
++
++**Question 3: A.** One project could hold the brief, with a choice of models beside it. Warn her that her subscriptions probably won't carry over: she'd pay by use through keys instead. If you chose something else: Her complaint is that her work is split between two sealed apps. What did Lesson 1 say about that?
++
++**Question 4: B.** His chats are kept on his device, but each question goes to that company. He needs a local model, and for something this serious, advice from a security specialist. If you chose something else: You've found the most common mistake. Where is it kept? Where does it go to be answered?
++
++**Your turn.** A specific task, one priority you put first, a model choice that follows from it, and something you gave up. “I'd use a local model for my health notes, and accept clumsier writing” is a strong answer. “Thunderbolt, because it's private” isn't yet: private from whom, using which model?
++
++## Lesson 1.3 — Exploring Thunderbolt
++
++In this lesson you'll set Thunderbolt up, learn your way around, and finish one small piece of real work. Have the app open beside you if you can. If not, the pictures show each step.
++
++#### First, from memory
++
++You're about to use a cloud model with your own key. Where will your chat be kept, and where will your question go?
++
++*When you have an answer, compare it with “First, from memory” under Answers at the end of this lesson.*
++
++### Before you begin: choose your AI
++
++You need one of these. If you're unsure, take the first; you can add the others later.
++
++| Route | What you need | Good to know |
++| --- | --- | --- |
++| A company's model | An account and API key with OpenAI, Anthropic or similar. For OpenRouter, which offers many companies' models, you can sign in instead | Usually pay for what you use. Set a spending limit on the company's site first |
++| A local model | The free program Ollama, with one model downloaded in it, and Thunderbolt's desktop app | No charge per question. Slower on older computers |
++| Your organization's | The address and sign-in from whoever runs it | Models may already be there. Skip to “A tour of the main screen” |
++
++In the pictures below, the model is called *Request Recorder*. It's a stand-in used to make this lesson, not a real AI, and you can't download it. Where you see that name, you'll see your own model.
++
++### Step 1. Get in
++
++Download the desktop app from [thunderbolt.io/download](https://www.thunderbolt.io/download/), or open [app.thunderbolt.io](https://app.thunderbolt.io/) in a browser. Choose the desktop app if you can, since some providers won't connect from a browser. The first screen is a welcome.
++
++![The welcome screen: Private, Customizable, Open Source, a checkbox to agree to the privacy policy and terms, and a Continue button.](../../assets/screenshots/intro-chapter/welcome.webp)
++
++*You may recognize these three lines. They're Lesson 2's three promises in different words.*
++
++Read the two linked documents, and if you're happy with them, tick the box and continue. You'll then be offered two ways forward. **Use my own provider** needs no Thunderbolt account. **Continue with email** asks for a place on Thunderbolt's own service, which has a waiting list. Choose your own provider. The setup screens will offer to connect one, and if you skip that, Step 2 shows how to do it later.
++
++### Step 2. Give it an AI
++
++Click the gear at the top of the sidebar, choose **Connections**, then the **+** button.
++
++![Settings, Connections page, with a New Connection panel listing MCP server, OpenAI-compatible model provider, Anthropic, Brave, Exa, Google, Microsoft, OpenAI, OpenRouter and others, each labelled Models, Search, Productivity or Memory.](../../assets/screenshots/intro-chapter/connections.webp)
++
++*The grey labels on the right tell you what each connection provides: models, web search, your work accounts, or memory.*
++
++**For a company's model**, choose its name, then sign in or paste your key.
++
++**For a local model**, choose *OpenAI-compatible model provider*. The name is confusing, because OpenAI isn't involved. Its way of passing messages became a common standard, and Ollama speaks it too. Name the connection “My computer”, enter `http://localhost:11434/v1` as the address, and leave the key empty. The word *localhost* means “this same machine”.
++
++Now open **Models** in the same sidebar, press **+**, pick your connection, tick the model you want, and press **Add models**.
++
++![Settings, Models page, with an Add Model panel. The connection My computer is selected and one model is ticked in the list below it.](../../assets/screenshots/intro-chapter/addmodel.webp)
++
++*First the connection, then the models it offers.*
++
++Why two steps instead of one? A **provider** is whoever runs the models, and one provider usually offers several. The connection is how you reach the provider. The model is which of its AIs you'd like. You connect once and can add as many models as you want.
++
++### Step 3. A tour of the main screen
++
++Click the speech bubble at the top to return to your chats. Match each number with its description below.
++
++![Thunderbolt's new chat screen with numbered markers on its eight main parts.](../../assets/screenshots/intro-chapter/chat-numbered.webp)
++
++1. **Agent menu.** Who handles the chat. Leave it on Thunderbolt for now.
++2. **Project menu.** Which project this chat belongs to, if any.
++3. **Projects and chats.** Your saved work, with chats grouped under their projects.
++4. **Message box.** Type here. Press / to see your skills. When it's empty, the round button starts a voice conversation.
++5. **Model menu.** Which AI writes the answer. You can change it part-way through a chat.
++6. **Add.** Attach a file, or reach your connections.
++7. **Skill shortcuts.** One-click versions of the skills you use most.
++8. **Settings.** The gear. The magnifying glass beside it searches your past work.
++
++Most of the time you'll only use the message box. The two menus to understand are **5**, the model, and **1**, the agent. They sound alike, and Lesson 4 is largely about the difference. For now, leave the agent set to *Thunderbolt*.
++
++### Step 4. Do something real
++
++Ask an AI for a volunteer notice with no background and you'll get a generic one. You could explain your organization every time, or you could explain it once.
++
++That's what a **project** is for: a folder of related chats, with instructions that every chat in it follows. In the sidebar, open the menu beside **Projects**, choose **New project** and name it *Tool Library*. Then right-click its name (or use its **⋯** menu), choose **Edit**, and add instructions like these:
++
++```text
++We are a volunteer-run tool library. Write in Canadian English. Use plain language. Never include a member's full name in anything you draft.
+ ```
+-Simplified conceptual diagram, not official architecture.
+-
+-## Lesson 1.2 — Three pillars
+-- Choose your AI: model flexibility and less dependency on one provider.
+-- Bring your tools: compatible agents, skills and integrations can extend tasks.
+-- Keep your independence: open source, local-first storage and self-hosting options can provide more control.
+-
+-## Lesson 1.3 — Features versus benefits
+-| Feature | Potential customer benefit |
+-|---|---|
+-| Open source | Transparency and customization |
+-| Multiple providers | Model choice |
+-| Local models | Local inference when configured appropriately |
+-| MCP | Connect compatible tools and data |
+-| Self-hosting | Infrastructure control |
+-| Encrypted synchronization | Protection of supported synchronized content |
+-
+-Local-first storage does not guarantee that cloud model requests stay local. Verify each feature and its conditions in the claim register.
++
++![Project settings window with name, description and the instructions filled in.](../../assets/screenshots/intro-chapter/project.webp)
++
++Notice what makes these good instructions. Each one is true of *everything* you'll do in this project, and each is specific enough that you could check whether it was followed. “Be professional” would fail that test.
++
++Now start a new chat inside the project and send:
++
++```text
++Draft a note to volunteers: Saturday drop-off now starts at 10 a.m.
++```
++
++Read the answer against your instructions. Is it plain? Did it invent a street address or a contact you never gave? Models fill gaps with plausible guesses, so checking for invented details is the habit that matters most. If something's off, send a follow-up: “Take out the phone number. We don't have one.”
++
++### Step 5. Save the way you like it done
++
++Suppose you want every volunteer note to follow the same pattern: what changed, what to do, who to contact. You wouldn't put that in the project, because it would get in the way when you're working on the grant. You want it available when needed. That's a **skill**: saved instructions with a name.
++
++Go to the gear, then **Skills**, then **+**. You'll fill in a name, a short version of the name for typing (its *slug*), a description, and the instructions.
++
++![The Skills settings page listing built-in skills such as Research and Daily Brief, with a new skill called Volunteer Update open on the right showing its description and instructions.](../../assets/screenshots/intro-chapter/skill.webp)
++
++*A finished skill beside some of the built-in ones.*
++
++Take care over the description. It's how the AI decides *on its own* whether this skill fits what you've asked. “Volunteer stuff” gives it little to go on. “Use when I ask for a message to our volunteers about schedules, events or changes” tells it when to act.
++
++To use the skill yourself, type `/volunteer-update` in the message box and then your request.
++
++#### Project, skill or memory?
++
++There's a third place for lasting information. **Memory** is a short document about you that all your chats can see. To choose between the three, ask *when* the information should apply.
++
++| Put it in | When it applies | For example |
++| --- | --- | --- |
++| Project | Always, but only for this work | “We are a volunteer-run tool library.” |
++| Skill | Only for this kind of task | “Lead with what changed.” |
++| Memory | Everywhere, because it's about you | “I prefer metric units.” |
++
++### Where would you put it?
++
++**Question 1.** “This is the kitchen renovation. Our budget is $18,000.”
++
++- A. Project
++- B. Skill
++- C. Memory
++
++**Question 2.** “When I share meeting notes, list the decisions first, then who owes what.”
++
++- A. Project
++- B. Skill
++- C. Memory
++
++**Question 3.** “I'm colour-blind, so don't rely on red and green in charts.”
++
++- A. Project
++- B. Skill
++- C. Memory
++
++### Step 6. Find it again next month
++
++Press **Ctrl K**, or **Cmd K** on a Mac, and type a word you remember using.
++
++![The search box with the word drill typed, showing one matching message with the word highlighted.](../../assets/screenshots/intro-chapter/search.webp)
++
++Remember that it matches words, not meanings. This works best if you name things in your messages the way you'll later think of them.
++
++### If something goes wrong
++
++| What you see | What it means | What to do |
++| --- | --- | --- |
++| “API key not configured” | This device has no key for that model | Add it under Connections. Keys never copy between devices |
++| It says it can't search the web | No search service is connected | Connect one, such as Exa, Brave or Tavily |
++| “Context Window Exceeded” | The conversation is too long for this model | Start a new chat. Lesson 4 explains why |
++| “Too many requests” | The provider wants you to slow down | Wait a little. Retrying at once makes it worse |
++
++#### Practise with your own work
++
++Now do it without the script, using something you actually need this week. Nothing confidential for a first try.
++
++- [ ] Create a project with two or three instructions you could check
++- [ ] Ask for something you need, and find one thing to correct
++- [ ] Turn a repeated request into a skill with a clear description
++- [ ] Find an old message with Ctrl K or Cmd K
++- [ ] Open Preferences and decide about usage reporting
++
++Official guides: [Chat](https://www.thunderbolt.io/docs/using/chat/), [Projects](https://www.thunderbolt.io/docs/using/projects/), [Skills](https://www.thunderbolt.io/docs/using/skills/), [Memory](https://www.thunderbolt.io/docs/using/memory/), [Connections](https://www.thunderbolt.io/docs/using/connections/).
++
++### Answers
++
++**First, from memory.** It's kept on your device. The question goes to the company that runs the model.
++
++**Question 1: A.** It matters to every chat about the renovation and to nothing else. If you chose something else: Would you want this mentioned while planning a birthday party? Or only when you do one kind of task?
++
++**Question 2: B.** It's a way of doing one kind of task, whatever the subject. If you chose something else: It applies only when you share meeting notes, but across all your projects. Which one is called on when needed?
++
++**Question 3: C.** It's about you, and it's true everywhere. If you chose something else: Is there any project where this would stop being true?
+ 
+ ## Exercise 01 — First impressions
+ Spend ten minutes exploring the homepage independently. Answer in your own words:
+diff --git a/learning/session-01/02-product-ecosystem.md b/learning/session-01/02-product-ecosystem.md
+index 2e5378c..c4f674c 100644
+--- a/learning/session-01/02-product-ecosystem.md
++++ b/learning/session-01/02-product-ecosystem.md
+@@ -1,20 +1,233 @@
+ # Module 02 — Product ecosystem
+-## Lesson 1.4 — Follow the request through the stack
+-### Objectives and prerequisites
+-20 minutes including practice. Complete Product identity first. Distinguish a workspace, an agent harness, a model endpoint and a tool.
+-### The four roles
+-A workspace is the environment where you organize chats and give instructions. A large language model (LLM) predicts tokens, small units of text or other encoded input, to generate a response. Inference is the computation that produces those tokens using an already-trained model. The harness prepares the request, manages the conversation and may coordinate tool calls. An integration exposes a particular operation or data source. One program can perform multiple roles.
+-A provider operates a model endpoint; a gateway may offer a common API across providers. An API is an agreed interface between programs, not a user subscription. A context window limits how much encoded information the model can consider at once; visible history and actual model context are not necessarily identical.
+-### Synthetic shipping example
+-You ask for a summary of three fictional shipments. The workspace collects your message; the harness includes relevant instructions and data; the model generates a proposed summary. If a tool is exposed, the model may request a lookup and the harness executes the authorized operation, then returns its result for further inference. The model does not directly query your ERP by virtue of being intelligent.
+-![Conceptual workspace, harness, optional gateway and model layers](../../assets/diagrams/layers.svg)
+-These roles overlap and the illustration is not an upstream component map.
+-### Thunderbolt connection
+-The official introduction and Connections guide document a built-in assistant and a route to compatible external agents. The latter may select its own model and tools rather than the workspace model selector. This is documented, not personally tested. Compare the two routes before recommending one.
+-### Common misconception
+-A single interface does not imply a single execution environment or one billing account. A model gateway is not automatically an agent harness.
+-### Key takeaway
+-Trace responsibility rather than counting product logos. See [official introduction](https://www.thunderbolt.io/docs/) and [Connections](https://www.thunderbolt.io/docs/using/connections).
++## Lesson 1.4 — How Thunderbolt works
++
++You'll follow one message from your keyboard to the AI and back. By the end you'll be able to explain models, providers, tools and agents, and use them to work out why something isn't behaving.
++
++#### First, from memory
++
++In Lesson 3 you met a project, a skill and a memory. When does each one apply? And what's the difference between a provider and a model?
++
++*When you have an answer, compare it with “First, from memory” under Answers at the end of this lesson.*
++
++Something in Lesson 3 should strike you as odd. You typed about a dozen words about Saturday drop-off. You didn't mention Canadian English, or that you're a volunteer group. Yet the model could follow those rules. How did it know?
++
++To find out, we connected Thunderbolt to a stand-in that does nothing except write down whatever it receives. Then we sent that same message from the Tool Library project. The message was 67 characters long.
++
++**Take a guess.** Roughly how much text did Thunderbolt send along with those 67 characters?
++
++- Nothing extra
++- A few sentences
++- About a page
++- Several pages
++
++### The model remembers nothing
++
++All that extra text is there because of a surprising fact. **A model has no memory between messages.** It doesn't know you, your project, or what you asked a minute ago. Each time, it starts blank, reads whatever it's given, and writes a reply.
++
++So the workspace has a bigger job than showing a chat window. Every time you press Send, Thunderbolt packs an envelope with everything the model will need. The contents of that envelope are called the **context**.
++
++#### Open the envelope
++
++These excerpts come from the real one. Read each layer, and look for the two things *you* wrote in Lesson 3.
++
++**Who the assistant is** (from Thunderbolt)
++
++```text
++You are Thunderbolt's executive assistant, using the **Request Recorder** model.
++```
++
++Thunderbolt introduces the job and names the model. Several general rules follow, such as never inventing information.
++
++**Your project** (from you)
++
++```text
++# Project: Tool Library
++We are a volunteer-run tool library. Write in Canadian English. Use plain language. Never include a member's full name in anything you draft.
++```
++
++Your own words, copied in exactly.
++
++**The list of skills** (from Thunderbolt and you)
++
++```text
++- research: Use this skill when the user wants an exhaustive, multi-source deep dive…
++- volunteer-update: Use when I ask for a message to our volunteers about schedules, events or changes.
++```
++
++One line per skill. Yours sits among the built-in ones. Now you can see why the description matters so much.
++
++**The date and time** (from Thunderbolt)
++
++```text
++Current date/time: Monday, December 28, 2026
++```
++
++A model has no clock. Without this line it couldn't work out what “Saturday” means.
++
++**The tools it may ask for** (from Thunderbolt)
++
++```text
++skill · save_memory · search_project_chats · run_office_script · and 8 more
++```
++
++A menu of actions. We come to these next.
++
++**Your message** (from you)
++
++```text
++Draft a note to volunteers: Saturday drop-off now starts at 10 a.m.
++```
++
++All 67 characters of it.
++
++There's your answer about Canadian English. The model didn't remember your project. Thunderbolt put your instructions in the envelope, as it will every single time.
++
++Did you spot what happened to your skill? Only its *description* was sent. The instructions themselves stayed behind. That keeps the envelope small, but it means the model knows the skill exists without knowing what it says. If it wants the rest, it has to ask.
++
++### The model can ask for things
++
++A model can only produce text. It can't open a file, search your chats or check a calendar. What it *can* do is reply, in effect, “Before I answer, please run this for me.” That's a **tool call**. A **tool** is an action the app is prepared to carry out for the model, and the envelope includes a list of them.
++
++Follow what happened with the volunteer note.
++
++#### One message, step by step
++
++1. **You press Send.** (You) Your message goes no further than the app for the moment. `Draft a note to volunteers…`
++2. **Thunderbolt packs the envelope.** (Thunderbolt) It adds your project instructions, the skill list, the tools and the date, and sends it to the model.
++3. **The model asks for something.** (Model) It has seen that a skill called volunteer-update fits this request, but hasn't seen what it says. So instead of answering, it returns a tool call. `skill { "name": "volunteer-update" }`
++4. **Thunderbolt does the work.** (Thunderbolt) It looks up the skill on your device and sends the envelope again, now with the result added. `Write a short message to volunteers. Lead with what changed, then what they need to do, then who to contact…`
++5. **The model writes.** (Model) With the full instructions in front of it, it needs nothing more, so it replies with the finished note.
++6. **You read the answer.** (You) Two trips to the model took place. You saw one reply. (Our stand-in was set up to make this tool call; a real model decides for itself. The messages shown are the ones Thunderbolt exchanged.)
++
++In the app, all of this shrinks to one quiet line, *Completed 1 step*. Click such a line whenever you want to see what was done on the way to an answer.
++
++![A chat with the message about Saturday drop-off, an expanded line reading Completed 1 step with Skill listed under it, and then the stand-in's reply.](../../assets/screenshots/intro-chapter/step.webp)
++
++*The same exchange in Thunderbolt. The reply is the stand-in's placeholder; a real model would write the note here.*
++
++Look at who did what. The model *decided*. Thunderbolt *acted*. That division is a safety feature: the model can only use the tools it's been offered, and only through the app.
++
++### What an agent is
++
++You now have everything you need for a word that is often made to sound mysterious.
++
++> **An agent is a model, plus instructions, plus tools, run in a loop: decide, act, look at the result, and repeat until the job is done.**
++
++One question might take a single trip around the loop. “Compare our loans with last year's and draft a report” might take ten. Thunderbolt has its own built-in agent, simply called *Thunderbolt*, and that's what you've been using. Settings is even organized this way. Look at the middle heading:
++
++![The settings sidebar with three groups: Agents; What agents use, containing Skills, Memory, Connections, Models and Search; and Settings, containing Preferences and Devices.](../../assets/screenshots/intro-chapter/settings.webp)
++
++*“What agents use”: skills, memory, connections, models and search. Before Lesson 1 this was probably jargon. Now it's a parts list.*
++
++### Why long chats become slow and costly
++
++Next we sent a follow-up: “Make it shorter.” If the model remembers nothing, how could it know what “it” is?
++
++By now you can predict it. Thunderbolt sent the *whole conversation again*: your first message, the tool request, the result, the reply, and then “Make it shorter.” Every turn resends all the turns before it.
++
++That explains three things at once. Long chats cost more, since providers charge by how much text is read as well as written. Each model has a limit on how much it can take in, its **context window**, and passing it causes the “Context Window Exceeded” error from Lesson 3. And starting a new chat for a new topic is a good habit, because it empties the envelope.
++
++### Swapping the whole agent
++
++So far, choosing a *model* has meant changing who does the thinking inside Thunderbolt's own agent. The menu at the top left goes further. It hands the entire chat to a different agent, such as Claude Code, Codex, or one your company has built.
++
++![The Choose agent menu open at the top of a chat, listing Thunderbolt and Add Agent.](../../assets/screenshots/intro-chapter/agent.webp)
++
++That agent is a separate program with its own loop. It arrives with its own model and its own tools, much as a contractor turns up with their own van. Thunderbolt becomes the window you talk through.
++
++|  | Thunderbolt's agent | An outside agent |
++| --- | --- | --- |
++| Model | The one you pick | Its own. The model menu disappears |
++| Tools | Built-in ones, plus your connections | Its own. It can't use your connections |
++| Your skills and project instructions | Used | Passed along to it |
++| Your memory and other chats | Available, if you allow it | Not available to it |
++| Permission | Connected tools run without asking each time | When it asks to act, you get a prompt in the chat |
++
++#### Two abbreviations you can now read
++
++These connections work across products because of two shared standards. Their names look alike, but they do opposite jobs.
++
++**MCP**, the Model Context Protocol, gives your agent *more tools*. You add a wiki or a ticket system, and its actions join the list in the envelope.
++
++**ACP**, the Agent Client Protocol, brings in *a different agent* altogether. MCP hands your worker a new tool. ACP changes the worker.
++
++### The road the envelope takes
++
++One part is left: how the envelope reaches the provider. Lesson 2 told you *who* receives it. The route depends on which version of Thunderbolt you use.
++
++- **Desktop app:** it goes straight from your computer to the provider, unless you turn on a setting called Use Cloud Proxy.
++- **Browser, signed in:** it passes through your Thunderbolt server, because many providers don't accept requests straight from a web page. The documentation says the server doesn't store your key.
++- **Browser, not signed in:** the page contacts the provider itself, which works only with providers that allow it.
++- **Local model:** it never leaves your machine.
++
++Syncing is a separate system. It copies your chats to your other devices in encrypted form, and it leaves out your keys and your MCP tool servers on purpose. That small fact explains many “it works on my laptop but not my phone” puzzles.
++
++### Work out what's wrong
++
++Understanding shows when you can explain something you haven't seen before. Settle on your own answer before you read the choices.
++
++**Question 1.** You connect your company wiki by MCP. It works in your usual chats. In a chat using Claude Code, the agent says it has no wiki. Why?
++
++- A. The wiki connection has failed
++- B. An outside agent uses its own tools, not your connections
++- C. The model is too small
++
++**Question 2.** You add a model and its key on your laptop. The model appears on your phone, but can't be used there.
++
++- A. Keys never sync, so the phone needs its own
++- B. The phone has run out of space
++- C. The provider blocks phones
++
++**Question 3.** In a project chat you ask, “What did we decide about cost?” It finds nothing, though you settled it last week in another chat. In that chat you wrote “pricing”.
++
++- A. Projects can't see their other chats
++- B. The model forgot
++- C. The search looks for matching words
++
++**Question 4.** After two hours in one chat, replies get slower and dearer, although your questions are short.
++
++- A. Your account is being charged twice
++- B. Each turn resends the whole conversation
++- C. The model is learning about you
++
++### Now explain it yourself
++
++Choose a question you'd really ask, and explain what happens from Send to answer. Do it twice: once for a relative who has never used AI, and once for a developer. Don't scroll up until you've tried.
++
++*When you have an answer, compare it with “Explain it yourself” under Answers at the end of this lesson.*
++
++### Where this leads
++
++You said you'd like to work on Thunderbolt's own features one day. Look at three items from its [public roadmap](https://www.thunderbolt.io/roadmap/), all planned for early 2027 and none available yet, and notice that you can already read them.
++
++- **Create your own agents.** You know what goes into one: a model, instructions, tools and a loop.
++- **Token and cost tracking.** You know why cost climbs as a chat grows.
++- **Background agents.** The same loop, started by a schedule or an event instead of the Send button. Which raises a good question: who approves its actions if you aren't there?
++
++If a question like that last one interests you, you're ready for the next chapter.
++
++Official guides: [Connections and agents](https://www.thunderbolt.io/docs/using/connections/), [Customize](https://www.thunderbolt.io/docs/customize/), [FAQ](https://www.thunderbolt.io/docs/faq/). For the code itself: [architecture notes on GitHub](https://github.com/thunderbird/thunderbolt/tree/main/docs/internals/architecture).
++
++### Answers
++
++**First, from memory.** A project applies to all its chats, a skill to one kind of task, memory everywhere. A provider runs models; a model is one particular AI that it offers.
++
++**Take a guess.** Several pages. About 13,750 characters of instructions, over 2,100 words, plus descriptions of 12 tools. Your message was a tiny part of what the model read.
++
++**Question 1: B.** You changed the worker, and this one brought its own tools. You'd add the wiki on Claude Code's side. If you chose something else: It still works elsewhere, so the connection is fine. What changes when you swap the agent rather than the model?
++
++**Question 2: A.** The model entry syncs and the secret doesn't. Enter the key once on the phone. If you chose something else: Part of the information arrived and part didn't. Which part would you be careful about copying?
++
++**Question 3: C.** “Cost” and “pricing” mean the same to you, but the search only compares words. Ask again with the word you used. If you chose something else: The model never remembered in the first place, and a project can search its other chats. So how does that search work?
++
++**Question 4: B.** The envelope keeps growing. Start a new chat and carry over only what matters. If you chose something else: What goes into the envelope besides your latest question?
++
++**Explain it yourself.** **For a relative.** “Thunderbolt is the app I type into. When I ask something, it bundles my question with notes about who I am and what I'm working on, and sends the bundle to an AI that I picked. Sometimes the AI asks the app to look something up first. Then it writes an answer. The AI forgets everything afterwards, so the app sends the notes again every time.”
++
++**For a developer.** “It's a local-first client with a built-in agent. Each turn it assembles a system prompt, tool definitions and the message history, and sends them to the selected model. Tool calls are run by the client and fed back until the model returns a final answer. MCP adds tools to that agent. ACP lets you replace it with an external one, which brings its own model and tools.”
++
++Check yours for four parts: the app, the bundle, the model, and the loop. If one's missing, that's the section to reread.
++
+ ## Exercise 01 — Trace a task
+ 1. Draw the four roles for a fictional inventory exception report and identify which role checks stock.
+ 2. Explain how the same visible workspace might use a different inference route.
+diff --git a/learning/session-01/session.json b/learning/session-01/session.json
+index 95a831c..9bd466a 100644
+--- a/learning/session-01/session.json
++++ b/learning/session-01/session.json
+@@ -4,20 +4,18 @@
+   "phase": "Phase 1 — Product discovery",
+   "description": "90–120 minutes. No prerequisites. Read one module at a time; answer in your own words and seek feedback before advancing.",
+   "order": 1,
+-  "minutes": 120,
++  "minutes": 165,
+   "modules": [
+     {
+       "id": "module-01",
+       "title": "Product identity",
+       "order": 1,
+-      "minutes": 15,
++      "minutes": 60,
+       "status": "available",
+       "file": "01-product-identity.md",
+       "diagrams": {
+-        "lesson-1.1": [
+-          "workspace.svg"
+-        ],
+         "discussion": [
++          "workspace.svg",
+           "layers.svg",
+           "routes.svg",
+           "protocols.svg",
