@@ -2,6 +2,8 @@
 
 **Current focus:** [Portfolio-first priorities and workstream register](docs/PROJECT_FOCUS.md). Phase 1 firsthand learning and D01–D05 take precedence over optional tooling and innovation.
 
+**Writing, changing or reviewing a lesson?** Start with [AGENTS.md](AGENTS.md). It lists the educational standards to read first. They are provisional until the owner approves them.
+
 Independent work samples by Andel O'Bryan for a potential technical content, product marketing and community engagement contract.
 
 **Current phase:** Phase 1 — Product discovery (ready to begin).  

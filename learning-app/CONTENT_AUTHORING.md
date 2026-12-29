@@ -1,5 +1,7 @@
 # Instructor agent: content authoring
 
+> **Writing, changing or reviewing a lesson?** Start with [AGENTS.md](../AGENTS.md). It lists the educational standards to read first. They are provisional until the owner approves them. This file covers the file format only. The objectives and takeaways headings in the example below show syntax, not a recommended lesson shape.
+
 GitHub learning Markdown is the single source of truth. Do not write lesson prose into application code. Do not mark the owner's lessons or exercises complete.
 
 ## New session / module

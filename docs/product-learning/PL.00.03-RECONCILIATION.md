@@ -1,5 +1,7 @@
 # PL.00.03 — Curriculum reconciliation
 
+> **Still current:** the curriculum decisions below. **Proposed for replacement by PL.00.04:** the lesson standards, template and scoring that came with this checkpoint. The [originals are kept](history/PL.00.03/LESSON-QUALITY-STANDARDS.md).
+
 Status: recommended study overlay for owner review; no lesson or app change. Date: 2026-12-28.
 
 ## Provenance and decision

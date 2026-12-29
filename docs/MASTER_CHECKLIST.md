@@ -121,3 +121,10 @@ Track B does not block original D01–D05 acceptance or initial presentation.
 - [ ] Owner reviews and approves first article and recorded demo.
 - [ ] Repeat L1–L9 for remaining 12 features using curriculum matrix; no automatic completion credit.
 - [ ] Coordinator reviews evidence and private portfolio readiness.
+
+## Product Learning (PL)
+Tracked in the [Product Learning checklist](product-learning/MASTER-CHECKLIST.md). These items don't complete any phase above.
+- [x] IM.00.04 Prepare the educational standards and reference chapter in a draft PR.
+- [ ] QA.00.04 Independent check of the integration.
+- [ ] Owner studies the reference chapter and decides on the standards.
+- [ ] Owner decides on PRs #23 and #24.

@@ -1,5 +1,7 @@
 # Lesson acceptance checklist and rubric
 
+> **Proposed for retirement by PL.00.04, pending owner approval. Kept as history.** Don't score or approve a lesson with this. Use [LESSON-QUALITY-STANDARDS.md](LESSON-QUALITY-STANDARDS.md).
+
 Status: proposed editorial gate. Rate the **lesson**, not the owner's answers or app completion.
 
 ## Score with evidence

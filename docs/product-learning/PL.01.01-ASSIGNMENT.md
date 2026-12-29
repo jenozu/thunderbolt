@@ -1,5 +1,7 @@
 # PL.01.01 — First introductory lesson (assignment only)
 
+> **Historical. Don't start work from this.** It was carried out in PR #23. PL.00.04 proposes replacing the result and the 14/18 gate below, pending owner approval. See [supersession](SUPERSESSION-PR-23-24.md).
+
 Status: prepared for owner review; **do not execute under PL.00.03**.
 
 ## Bounded target

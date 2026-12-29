@@ -1,0 +1,79 @@
+package_path	package_sha256	result	repository_path
+README.md	f88b32c144bcb52ce2979b3d7c7586ce160fcf909e99f9085e8c47602921cceb	not stored (superseded by integration record)	
+chapter/html/img/addmodel.webp	1cedbef9705daf0aa2f6f08a6cb8b41d18dffa802b5353b4169927c4ab287eb0	identical	docs/product-learning/reference-chapter/html/img/addmodel.webp
+chapter/html/img/agent.webp	4a5b808276298255b3d9b5f34878afb6f6e4c2de77457d7ac37edc584b8b6587	identical	docs/product-learning/reference-chapter/html/img/agent.webp
+chapter/html/img/chat-numbered.webp	f5f4791dae1f1a54fa32c7c880b9f53bba5f2d1080e9123e028236cf15012b81	identical	docs/product-learning/reference-chapter/html/img/chat-numbered.webp
+chapter/html/img/chat.webp	3c7b00fe33d698b926a656d0000417de695e4db0a5a0afc7d3304c08708f35ed	identical	docs/product-learning/reference-chapter/html/img/chat.webp
+chapter/html/img/connect.webp	8e6a470f1d7e80999908d7d30d32e38fb7d7d0e6a4f463b792651999524795d3	identical	docs/product-learning/reference-chapter/html/img/connect.webp
+chapter/html/img/connections.webp	5678042ab6d5cc8888ac875c977d73e809e461f70d9792d0313cd68c7b19c014	identical	docs/product-learning/reference-chapter/html/img/connections.webp
+chapter/html/img/official.webp	1bddd09aa5629f7122c7ad6b06ab51b422578702d6699abb9d2302a62b8a8f19	withheld (placeholder stored)	docs/product-learning/reference-chapter/html/img/official.webp
+chapter/html/img/project.webp	76a0343e07d6d1c38aa1295835468590ad17fa1f2b9c164d0ed3f9d7e8c3b8a8	identical	docs/product-learning/reference-chapter/html/img/project.webp
+chapter/html/img/search.webp	39586191068e0f9aa061f2152d119164b61cf1583d936cb22e0a7221d2e03ca7	identical	docs/product-learning/reference-chapter/html/img/search.webp
+chapter/html/img/settings.webp	db3012f8030046f9ac2f1f4fe482c260682139a2a1c84aeb6e6dc2329fcde235	identical	docs/product-learning/reference-chapter/html/img/settings.webp
+chapter/html/img/skill.webp	db8f22c6c113c2528b469ee80ebdb548d632099dd966959feeb45b8412669438	identical	docs/product-learning/reference-chapter/html/img/skill.webp
+chapter/html/img/step.webp	39b3a36920ec80f742d0b13ca7c980808a337b590710b2efc4155737f76a7925	identical	docs/product-learning/reference-chapter/html/img/step.webp
+chapter/html/img/welcome.webp	0c0b4090cee37ffccf29207016eb3c85df10172383e30854c8bd8a8b76c7bdea	identical	docs/product-learning/reference-chapter/html/img/welcome.webp
+chapter/html/index.html	86db87bea69eda6043320fb69c9cacf56008c18025f90f16afa254d4cc271226	identical	docs/product-learning/reference-chapter/html/index.html
+chapter/interactive/interactions.json	80be26145dd2dec0b6a2746d37ebe54c73b0f18d0ccdbd303fd6cb51f3eab306	identical	docs/product-learning/reference-chapter/interactive/interactions.json
+chapter/markdown/lesson-1-what-is-thunderbolt.md	943827cdad9adfa6cbfa61ebed1f8b57ab2189e5c01e229be5203b859f468d24	identical	docs/product-learning/reference-chapter/markdown/lesson-1-what-is-thunderbolt.md
+chapter/markdown/lesson-2-why-use-thunderbolt.md	6117154d4d8cb74963eb692c87ab5e962c8181cb9b53bcebeeaaba5728a99d04	identical	docs/product-learning/reference-chapter/markdown/lesson-2-why-use-thunderbolt.md
+chapter/markdown/lesson-3-exploring-thunderbolt.md	7d39a5498fe8f94a2a346b14a721e8dac3d61af3e92197eae5b3741b84decd7d	identical	docs/product-learning/reference-chapter/markdown/lesson-3-exploring-thunderbolt.md
+chapter/markdown/lesson-4-how-thunderbolt-works.md	0871d27ff32f88a60a48e54d5c04734dc04ebe0180cd435852ffa0341a786c11	identical	docs/product-learning/reference-chapter/markdown/lesson-4-how-thunderbolt-works.md
+chapter/original-assets/chapter-cover-diagram.svg	4a2bddc7d83e77363188e53ac4039153559745b86f816439b7229e0c4df0ed98	identical	docs/product-learning/reference-chapter/original-assets/chapter-cover-diagram.svg
+chapter/original-assets/screenshots-png/addmodel.png	7829477754850a97c4c6434fefbe9331183b24e11a0be00ecf294f40dd5b55f4	identical	docs/product-learning/reference-chapter/original-assets/screenshots-png/addmodel.png
+chapter/original-assets/screenshots-png/agent.png	ac6dde8b8f7257207980f88325f6f05b51d6afe0432bb172e792deb08457e8d4	identical	docs/product-learning/reference-chapter/original-assets/screenshots-png/agent.png
+chapter/original-assets/screenshots-png/chat.png	ee42db25a6f615c795c8ffa1d71db121299b3fd18e62d08ef51c87c748680494	identical	docs/product-learning/reference-chapter/original-assets/screenshots-png/chat.png
+chapter/original-assets/screenshots-png/connect.png	61d57cb97651fe0da725352e0dcab98bcd8c8bee3754a0ecbaaa156b0dd1bef9	identical	docs/product-learning/reference-chapter/original-assets/screenshots-png/connect.png
+chapter/original-assets/screenshots-png/connections.png	05fb69749f1eb908ac4c21a920ef332acc7242b575401765aa4a65149b289928	identical	docs/product-learning/reference-chapter/original-assets/screenshots-png/connections.png
+chapter/original-assets/screenshots-png/local-model-form-unused.png	b5c3a4b8a1c55d65d1db383988c9ea4652f1f6ffd984cd5b09408351ab190c84	identical	docs/product-learning/reference-chapter/original-assets/screenshots-png/local-model-form-unused.png
+chapter/original-assets/screenshots-png/memory-unused.png	b46443581618369adb8da968f665226a9565eb39648b544a2fb147117c530c5c	identical	docs/product-learning/reference-chapter/original-assets/screenshots-png/memory-unused.png
+chapter/original-assets/screenshots-png/preferences-unused.png	bf2fe524cbb97e0c8d25b37a1ecfcf0c6fd283b2f431e464eb3ccc4fefff8b8b	identical	docs/product-learning/reference-chapter/original-assets/screenshots-png/preferences-unused.png
+chapter/original-assets/screenshots-png/project.png	256d8fa628114e1c6703347427dcbdb49fe5a8b795696b006b11019c5f7fce49	identical	docs/product-learning/reference-chapter/original-assets/screenshots-png/project.png
+chapter/original-assets/screenshots-png/search.png	0f6967ee41f8e25d4fd55f79b3865833f5430737a0569cfc9643cb0f9761ff8a	identical	docs/product-learning/reference-chapter/original-assets/screenshots-png/search.png
+chapter/original-assets/screenshots-png/settings.png	2f2e8f1b9a67280e668f1199457b820eaf12746c5384c9bd6a880266c500455d	identical	docs/product-learning/reference-chapter/original-assets/screenshots-png/settings.png
+chapter/original-assets/screenshots-png/skill.png	0b6aa911e7afc9f39a4814db7533819aee47214726e51df0204646fc2f5216e4	identical	docs/product-learning/reference-chapter/original-assets/screenshots-png/skill.png
+chapter/original-assets/screenshots-png/slash-menu-unused.png	50931d2783066bce01778df9c43f5b809397e214e1b728cec3709414d6245e4f	identical	docs/product-learning/reference-chapter/original-assets/screenshots-png/slash-menu-unused.png
+chapter/original-assets/screenshots-png/step.png	4efff39cd726d3d1b4503664a13ccc1e32cd6c262386c259e4a6a8b8efaf451a	identical	docs/product-learning/reference-chapter/original-assets/screenshots-png/step.png
+chapter/original-assets/screenshots-png/welcome.png	bacf76dbb3efca1412d80a8cae1ee7904c289a9b8d3115c25de02f42b8ad85f1	identical	docs/product-learning/reference-chapter/original-assets/screenshots-png/welcome.png
+chapter/original-assets/thunderbolt-marketing-desktop-light.webp	91fc8c1abd1e9ea6893db3233cd79d693a58115a33f54480f9d5e4d51c48cfbc	withheld (image rights)	
+evidence/README.md	a105a579f37e3037c1a45129b19cb6f8cb1244b878dbbe774b405424ad645818	identical	docs/product-learning/verification/intro-chapter/evidence/README.md
+evidence/captures/run-1-original/cap-01.json	222d2fdedb6c23da5502588e5fba88610b95c5556f89f054443598f694855a5b	identical	docs/product-learning/verification/intro-chapter/evidence/captures/run-1-original/cap-01.json
+evidence/captures/run-1-original/cap-02.json	4fb4310e21a9b5c56ea5f184725a1d691ed41cde714fc2ed462e683ff0c276d0	identical	docs/product-learning/verification/intro-chapter/evidence/captures/run-1-original/cap-02.json
+evidence/captures/run-1-original/cap-03.json	c503a50ab92d53c86af3a495b43b63d07229f6b3a931130518dcf1aa8b1aa412	identical	docs/product-learning/verification/intro-chapter/evidence/captures/run-1-original/cap-03.json
+evidence/captures/run-1-original/earlier-cap-01.json	e0cbeef224c3f9afe3ad2f91547eb8fd7bbc1e1a3b8de980ed165038160b9912	identical	docs/product-learning/verification/intro-chapter/evidence/captures/run-1-original/earlier-cap-01.json
+evidence/captures/run-1-original/earlier-cap-02.json	4e361ff520a609b8e40eb94b805b338259e8a73342b92b71a237195fae8a4702	identical	docs/product-learning/verification/intro-chapter/evidence/captures/run-1-original/earlier-cap-02.json
+evidence/captures/run-2-no-key/request-01.json	9ab0fee1d185400b87177ea73553686554adf42352210be50a92d65cf64303e0	identical	docs/product-learning/verification/intro-chapter/evidence/captures/run-2-no-key/request-01.json
+evidence/captures/run-2-no-key/request-02.json	ff5873f5a688ce655cd94eb9583064b2564b77be266c17bf08fc8bbf238acd1c	identical	docs/product-learning/verification/intro-chapter/evidence/captures/run-2-no-key/request-02.json
+evidence/captures/run-2-no-key/request-03.json	6f9a4367fdd3c4759f75111079b72da761773fdeecd7d19a8ae186d25b70cf77	identical	docs/product-learning/verification/intro-chapter/evidence/captures/run-2-no-key/request-03.json
+evidence/captures/run-2-with-key/request-01.json	8591303a3cdb6b9a0144c898d8787d750879894a2eb25179973b0b7af5e362fc	identical	docs/product-learning/verification/intro-chapter/evidence/captures/run-2-with-key/request-01.json
+evidence/captures/run-2-with-key/request-02.json	d145589ecb353092f3f91ebf957ae846726527c12d634745b19027cc1287836f	identical	docs/product-learning/verification/intro-chapter/evidence/captures/run-2-with-key/request-02.json
+evidence/captures/run-2-with-key/request-03.json	6df0ded3b8c5eff167b425410cb1bdd61d3ac1dff7c254c805a861eb56b1a49b	identical	docs/product-learning/verification/intro-chapter/evidence/captures/run-2-with-key/request-03.json
+evidence/reproduce/recorder.mjs	f057db4e4b27edbd07bb715cb9fd599408d2a640096850921be450b772051224	identical	docs/product-learning/verification/intro-chapter/evidence/reproduce/recorder.mjs
+evidence/reproduce/summarize.py	a4763fdd656de342a254e40d8ba72681341a01024fb911849b735fa78de293e0	identical	docs/product-learning/verification/intro-chapter/evidence/reproduce/summarize.py
+evidence/reproduce/walkthrough.py	0ffe3683b7bcf00399fef2fda2bbc310c147b5c2b71825c4a1243ac3acaa9003	identical	docs/product-learning/verification/intro-chapter/evidence/reproduce/walkthrough.py
+integration/hub-ready/01-product-identity.md	8127c3250a84f39d3e1cca8196e3149416a04a7aa2702134054fae46cb5f02d4	not stored (reproducible from patch)	
+integration/hub-ready/02-product-ecosystem.md	dfedd7de6de7ac82c1a76c566de09d1c348e9a31b2ce72e5ce9872d62f746aaa	not stored (reproducible from patch)	
+integration/hub-ready/session.json	5ab3604e6160c9f7c7405e56ca3c28ebd084cf2131f9f3c1fc0e18f19c09f9d4	not stored (reproducible from patch)	
+integration/phase-1-content.patch	a0a50a030ed439ba6170d6b2dfb024087ecb970ce4e6ab3469581644b0d6a44e	withheld (text-only subset stored)	docs/product-learning/verification/intro-chapter/integration-trial/phase-1-content.text-only.patch
+integration/trial-screenshots/hub-1440px-lesson-1.1.webp	1d643f0404ca88cb7d4cd35cdba26f3db263500f1144a770924afc44562fafd4	withheld (image rights)	
+integration/trial-screenshots/hub-1440px-lesson-1.2.webp	f815db744dc375ea58690534e1509d7d15a9b01fa45a7daaa93db5698ea40186	identical	docs/product-learning/verification/intro-chapter/integration-trial/hub-1440px-lesson-1.2.webp
+integration/trial-screenshots/hub-1440px-lesson-1.3.webp	a1cb9f05b89cc10a6143cdc328d8960cd288cb1ef12e74d6ea2c9374283c7cfe	identical	docs/product-learning/verification/intro-chapter/integration-trial/hub-1440px-lesson-1.3.webp
+integration/trial-screenshots/hub-1440px-lesson-1.4.webp	4ba0bfb832b7611fcb58937af77db8eabc38122d787e1001e4c840dad15440ff	identical	docs/product-learning/verification/intro-chapter/integration-trial/hub-1440px-lesson-1.4.webp
+integration/trial-screenshots/hub-390px-lesson-1.1.webp	5eda9ae6d02aa2cb196b03bdd37a7852bca6280f4187fe30f02196c3cdf58e2a	withheld (image rights)	
+integration/trial-screenshots/hub-390px-lesson-1.2.webp	572b5f1e95ed9b53e05332e8d9f2d19ba89375e0930f4de5f3c197ac740588d4	identical	docs/product-learning/verification/intro-chapter/integration-trial/hub-390px-lesson-1.2.webp
+integration/trial-screenshots/hub-390px-lesson-1.3.webp	8b91ad19cad6a563c65fa1d421605b6e75fec2a9a2adc27e23183bf535eda301	identical	docs/product-learning/verification/intro-chapter/integration-trial/hub-390px-lesson-1.3.webp
+integration/trial-screenshots/hub-390px-lesson-1.4.webp	bed168a142cedd1bc279417793d9798e3a558008d94c196519895366f85a4fbc	identical	docs/product-learning/verification/intro-chapter/integration-trial/hub-390px-lesson-1.4.webp
+notes/PROPOSED-WORDING-EDITS.md	8c6c8f1da7cfa90511918a9be3bf6f4bc894fc7b1f9d122b6987fe5663246de5	identical	docs/product-learning/verification/intro-chapter/PROPOSED-WORDING-EDITS.md
+notes/SOURCES.md	39d0125d3561abc3c481ae396a307576d195f21dc5127e7b11c7a2245fd9786c	identical	docs/product-learning/verification/intro-chapter/SOURCES.md
+notes/TEACHING-NOTES.md	e58c90ac7c29affb576fa1f003ffc8cc1aeda941d8ad47fc40cdde91f580b08a	identical	docs/product-learning/verification/intro-chapter/TEACHING-NOTES.md
+notes/TECHNICAL-VERIFICATION.md	31afee1ef31b173f8b3668abdcb4cd329b80114d01ebcf9569cdc78992d9ec74	identical	docs/product-learning/verification/intro-chapter/TECHNICAL-VERIFICATION.md
+repository-files/AGENTS.md	bc28c891bca120c64dda2a045c0bbebfd82eeba8721cd6d46d2532f2d3dc414c	edited (see integration record)	AGENTS.md
+repository-files/CLAUDE.md	336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49	identical	CLAUDE.md
+repository-files/docs/product-learning/AGENT-LESSON-BRIEF.md	68b36ab4d83f85497eefb379bfd7b160962eef4dac85acca3e7025e25f7058b9	edited (see integration record)	docs/product-learning/AGENT-LESSON-BRIEF.md
+repository-files/docs/product-learning/EDUCATIONAL-PHILOSOPHY.md	f47a9fb92c382c0475144d67b96744f7629e04dab75056fd0a0ebb8d34f8da7a	edited (see integration record)	docs/product-learning/EDUCATIONAL-PHILOSOPHY.md
+repository-files/docs/product-learning/EDUCATIONAL-SKILLS-REGISTER.md	e51e2c025151e13650c64e17fb8d421b88ce78019fea9c3ac2ad643e3d15c9b5	edited (see integration record)	docs/product-learning/EDUCATIONAL-SKILLS-REGISTER.md
+repository-files/docs/product-learning/LESSON-AUTHORING-GUIDE.md	bb2f559d1a170600367549b86049faa01c29be4a516861791430adbc03622295	edited (see integration record)	docs/product-learning/LESSON-AUTHORING-GUIDE.md
+repository-files/docs/product-learning/LESSON-QUALITY-STANDARDS.md	362dafdee3989d681afc7db0cfae861ff758a4c7e20f46e63ef13239798cb5d1	edited (see integration record)	docs/product-learning/LESSON-QUALITY-STANDARDS.md
+repository-files/docs/product-learning/LESSON-TEMPLATE.md	784e1b5aeada8b67874aace7a2ebfba056ad1dfbc60e1492781143a7e19260bc	edited (see integration record)	docs/product-learning/LESSON-TEMPLATE.md
+repository-files/docs/product-learning/PL.00.04-INTEGRATION-HANDOFF.md	87ec9ca9ec236b2688beeb8ccda0efaa2766415981723d1a7dced68b405e7e34	edited (see integration record)	docs/product-learning/PL.00.04-INTEGRATION-HANDOFF.md
+repository-files/docs/product-learning/REFERENCE-CHAPTER.md	89cc7801da59cc86ce15e027aae15627641a227d24c9080dae8331567a407187	edited (see integration record)	docs/product-learning/REFERENCE-CHAPTER.md
